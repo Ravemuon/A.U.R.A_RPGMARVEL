@@ -1,0 +1,498 @@
+/* Correções de compatibilidade e posicionamento do resumo mecânico. */
+/* Fallbacks explícitos para navegadores sem unidades dinâmicas de viewport. */
+.nav-shell:not(.nav-closed){
+  height:100vh!important;
+  min-height:0;
+  -webkit-overflow-scrolling:touch;
+}
+.nav-shell:not(.nav-closed) #tabs{
+  -webkit-overflow-scrolling:touch;
+  overscroll-behavior-y:contain;
+}
+@supports (height:100dvh){
+  .nav-shell:not(.nav-closed){height:100dvh!important}
+}
+
+/* Em larguras intermediárias, o menu fica sobreposto e não rouba
+   a largura necessária ao painel de identificação + resumo mecânico. */
+@media screen and (min-width:761px) and (max-width:1180px){
+  .nav-shell:not(.nav-closed){
+    position:fixed!important;
+    top:0!important;left:0!important;right:auto!important;bottom:0!important;
+    width:272px!important;
+    height:100vh!important;
+    height:100dvh!important;
+    max-height:none!important;
+    z-index:1000!important;
+  }
+  .app,body.nav-hidden .app{
+    width:100%!important;
+    max-width:none!important;
+    padding:18px 20px 26px!important;
+  }
+  #view-character > .grid > .character-details-card{
+    grid-column:span 8!important;
+  }
+  #view-character > .grid > .mechanics-card{
+    grid-column:span 4!important;
+  }
+}
+
+/* Em telas estreitas, os dois painéis passam a ocupar linhas separadas. */
+@media screen and (max-width:760px){
+  .nav-shell:not(.nav-closed){
+    width:88vw!important;
+    max-width:272px!important;
+    height:100vh!important;
+    height:100dvh!important;
+  }
+  .app,body.nav-hidden .app{
+    width:100%!important;
+    padding:12px!important;
+  }
+  #view-character > .grid > .character-details-card,
+  #view-character > .grid > .mechanics-card{
+    grid-column:span 12!important;
+  }
+}
+
+/* Melhor comportamento de toque e foco em Chrome, Firefox, Edge e Safari. */
+.nav-shell #tabs{touch-action:pan-y}
+.nav-toggle:focus-visible,.tab:focus-visible,
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{
+  outline:2px solid var(--gold);
+  outline-offset:2px;
+}
+
+/* ===== Bloco original preservado ===== */
+
+/* Poderes: escolhas em painel amplo, catálogo logo abaixo. */
+#view-powers > .grid{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr)!important;
+  align-items:start;
+  gap:16px;
+}
+#view-powers > .grid > .card{
+  grid-column:1/-1!important;
+  width:100%;
+  min-width:0;
+}
+#selectedPowers{
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  gap:12px;
+  margin-top:12px;
+}
+#selectedPowers > .listitem{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  align-items:start;
+  gap:18px;
+  padding:17px 18px;
+  min-height:112px;
+  border:1px solid rgba(100,200,215,.28);
+  border-left:3px solid var(--accent,#64c8d7);
+  border-radius:12px;
+  background:linear-gradient(110deg,rgba(27,49,70,.82),rgba(12,24,39,.96));
+}
+#selectedPowers > .listitem > div:first-child{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:8px;
+  min-width:0;
+}
+#selectedPowers > .listitem strong{
+  display:block;
+  font-size:16px;
+  line-height:1.35;
+  color:#f4f8fc;
+  overflow-wrap:anywhere;
+}
+#selectedPowers > .listitem .sub{
+  display:block;
+  white-space:normal;
+  line-height:1.5;
+  overflow-wrap:anywhere;
+  color:#b8c9d9;
+}
+#selectedPowers > .listitem .pill{
+  white-space:normal;
+  line-height:1.35;
+}
+#selectedPowers > .listitem .actions{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:flex-end;
+  align-items:center;
+  gap:7px;
+  max-width:260px;
+}
+#selectedPowers > .listitem .actions .btn{
+  min-height:36px;
+  padding:8px 11px;
+}
+#view-powers #powerCatalog{
+  max-height:min(68vh,780px);
+  overflow:auto;
+  overscroll-behavior:contain;
+}
+#view-powers .toolbar{
+  display:grid;
+  grid-template-columns:minmax(180px,1.4fr) repeat(2,minmax(150px,1fr));
+  gap:10px;
+}
+#view-powers .toolbar > *{min-width:0;width:100%}
+
+/* Navegação aberta: todas as páginas recebem a largura restante do viewport.
+   A navegação deixa de sobrepor o conteúdo em desktop e tablets horizontais. */
+@media screen and (min-width:761px){
+  .app{
+    box-sizing:border-box!important;
+    width:calc(100% - var(--AURA-sidebar-width,272px))!important;
+    max-width:none!important;
+    margin-left:var(--AURA-sidebar-width,272px)!important;
+    padding:18px clamp(12px,2vw,30px) 26px!important;
+  }
+  body.nav-hidden .app{
+    width:100%!important;
+    margin-left:0!important;
+  }
+  .nav-shell:not(.nav-closed){
+    position:fixed!important;
+    inset:0 auto 0 0!important;
+    width:var(--AURA-sidebar-width,272px)!important;
+    height:100vh!important;
+    height:100dvh!important;
+  }
+  /* Mantém os grids das páginas fluidos dentro da área útil. */
+  .view,.view > .grid,.view .card{min-width:0;max-width:100%}
+}
+@media screen and (min-width:761px) and (max-width:1050px){
+  :root{--AURA-sidebar-width:220px}
+  .nav-shell:not(.nav-closed){width:220px!important}
+  .app{width:calc(100% - 220px)!important;margin-left:220px!important;padding:14px!important}
+  body.nav-hidden .app{width:100%!important;margin-left:0!important}
+  .grid{gap:10px}
+  .card{padding:13px}
+}
+
+/* Celular: navegação aberta vira painel no fluxo da página, sem cobrir os campos.
+   Menu tem rolagem própria e conteúdo continua acessível abaixo dele. */
+@media screen and (max-width:760px){
+  .app,body.nav-hidden .app{
+    box-sizing:border-box!important;
+    width:100%!important;
+    margin:0!important;
+    padding:10px!important;
+  }
+  .nav-shell:not(.nav-closed){
+    position:relative!important;
+    inset:auto!important;
+    display:flex!important;
+    flex-direction:column!important;
+    width:100%!important;
+    max-width:none!important;
+    height:auto!important;
+    max-height:56dvh!important;
+    padding:9px!important;
+    margin:0 0 12px!important;
+    overflow:hidden!important;
+    border:1px solid rgba(126,163,190,.24);
+    border-radius:13px;
+    box-shadow:0 8px 24px #0006;
+  }
+  .nav-shell:not(.nav-closed) .nav-toggle{
+    flex:0 0 auto;
+    min-height:42px;
+  }
+  .nav-shell:not(.nav-closed) #tabs{
+    display:flex!important;
+    flex:1 1 auto;
+    flex-direction:column!important;
+    align-items:stretch!important;
+    width:100%!important;
+    max-height:calc(56dvh - 68px)!important;
+    min-height:0!important;
+    overflow-x:hidden!important;
+    overflow-y:auto!important;
+    padding:6px!important;
+    margin-top:7px!important;
+    -webkit-overflow-scrolling:touch;
+  }
+  .nav-shell:not(.nav-closed) #tabs .tab{
+    width:100%!important;
+    flex:0 0 auto!important;
+    text-align:left!important;
+    white-space:normal!important;
+    min-height:38px;
+  }
+  .nav-shell.nav-closed{
+    position:fixed!important;
+    top:10px!important;
+    right:10px!important;
+    left:auto!important;
+    width:46px!important;
+    height:46px!important;
+    margin:0!important;
+    z-index:1100!important;
+  }
+  .top{min-width:0}
+  .topactions{min-width:0}
+  .topactions .btn{min-width:0;overflow-wrap:anywhere}
+  .grid,.formgrid{grid-template-columns:minmax(0,1fr)!important}
+  .grid > *, .formgrid > *,
+  .span-8,.span-7,.span-6,.span-5,.span-4,.span-3,
+  .formgrid .f2,.formgrid .f3,.formgrid .f4,.formgrid .f5,
+  .formgrid .f6,.formgrid .f7,.formgrid .f8,.formgrid .f9{
+    grid-column:1/-1!important;
+  }
+  #view-powers > .grid{grid-template-columns:minmax(0,1fr)!important}
+  #selectedPowers > .listitem{
+    grid-template-columns:minmax(0,1fr);
+    gap:12px;
+    padding:14px;
+  }
+  #selectedPowers > .listitem .actions{
+    justify-content:flex-start;
+    max-width:none;
+    width:100%;
+  }
+  #view-powers .toolbar{grid-template-columns:minmax(0,1fr)}
+  #view-powers .toolbar input,
+  #view-powers .toolbar select{width:100%;min-width:0;font-size:16px}
+  #view-powers #powerCatalog{max-height:58dvh}
+  .tablewrap{width:100%;overflow-x:auto}
+  input,select,textarea{font-size:16px}
+}
+@media screen and (max-width:390px){
+  .app{padding:7px!important}
+  .card{padding:11px!important}
+  #selectedPowers > .listitem{padding:12px}
+  #selectedPowers > .listitem .actions .btn{flex:1 1 auto}
+}
+@media(prefers-reduced-motion:reduce){
+  #selectedPowers > .listitem{transition:none!important}
+}
+
+/* ===== Bloco original preservado ===== */
+
+/* Identidade visual Marvel + A.U.R.A.: vermelho heroico, dourado e HUD ciano. */
+:root{
+  color-scheme:dark;
+  --bg:#050b16;
+  --panel:#0d1929;
+  --panel2:#13243a;
+  --line:#29445d;
+  --text:#edf7ff;
+  --muted:#9bb1c6;
+  --red:#c6283b;
+  --red2:#761d2d;
+  --gold:#f0bd56;
+  --green:#62d6a0;
+  --yellow:#f1c86b;
+  --blue:#68b8f4;
+  --cyan:#55dff5;
+  --cyan2:#1aa9cc;
+  --danger:#ff7f8b;
+  --shadow:0 16px 42px #0008;
+}
+html{background:var(--bg);scrollbar-color:#31516b #081321}
+body{
+  color:var(--text);
+  background:
+    radial-gradient(ellipse at 12% -8%,#8b1d3528,transparent 34rem),
+    radial-gradient(ellipse at 92% 4%,#16a9cb1c,transparent 38rem),
+    linear-gradient(145deg,#050b16 0%,#091525 52%,#07101d 100%);
+}
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  opacity:.17;
+  background-image:
+    linear-gradient(#4ccce50d 1px,transparent 1px),
+    linear-gradient(90deg,#4ccce50d 1px,transparent 1px);
+  background-size:34px 34px;
+  mask-image:linear-gradient(to bottom,black,transparent 82%);
+}
+.top{
+  position:relative;
+  padding:14px 16px;
+  border:1px solid #29445d;
+  border-top:2px solid var(--red);
+  border-radius:16px;
+  background:linear-gradient(110deg,#101b2bF2,#0b1727F2 65%,#0d2435F2);
+  box-shadow:0 12px 34px #0005,inset 0 1px #ffffff0a;
+}
+.top::after{
+  position:absolute;
+  right:17px;
+  top:5px;
+  color:#65d7e8;
+  opacity:.62;
+  font:700 8px/1.2 ui-monospace,monospace;
+  letter-spacing:.16em;
+  pointer-events:none;
+}
+.brand{min-width:0}
+.brand h1{
+  color:#f6fbff;
+  text-shadow:0 0 18px #50d9f522;
+  letter-spacing:.095em;
+}
+.brand p{
+  color:#8fb4c8;
+  font:600 10px/1.5 ui-monospace,monospace;
+  letter-spacing:.075em;
+}
+.mark{
+  position:relative;
+  flex:0 0 auto;
+  overflow:hidden;
+  border-radius:50%!important;
+  border:2px solid var(--cyan)!important;
+  color:#fff!important;
+  background:
+    radial-gradient(circle,#d8fbff 0 5%,#54dff5 7% 12%,#147b9c 14% 19%,#0b1b2d 22% 48%,#a92338 50% 54%,#101c2b 57%)!important;
+  box-shadow:0 0 0 4px #4bd9f51b,0 0 22px #4bd9f54a,inset 0 0 12px #4bd9f54a!important;
+  text-shadow:0 1px 5px #00101b;
+}
+.mark::before{
+  content:"";
+  position:absolute;
+  inset:5px;
+  border:1px solid #d6fbff9c;
+  border-radius:50%;
+  pointer-events:none;
+}
+.mark::after{
+  content:"";
+  position:absolute;
+  inset:-5px;
+  border:1px dashed #65dff5a6;
+  border-radius:50%;
+  animation:AURA-orbit 24s linear infinite;
+  pointer-events:none;
+}
+@keyframes AURA-orbit{to{transform:rotate(360deg)}}
+.nav-shell:not(.nav-closed){
+  background:linear-gradient(180deg,#091525f7,#07111ef5);
+  border-right:1px solid #2b526a;
+  box-shadow:10px 0 34px #0004;
+}
+.nav-toggle{
+  border-color:#2e8299!important;
+  background:linear-gradient(110deg,#132b40,#102238)!important;
+  box-shadow:inset 0 1px #8cecff13,0 0 18px #36cde50b;
+}
+.nav-toggle span{color:var(--cyan)!important}
+.tab{transition:background .16s ease,color .16s ease,box-shadow .16s ease}
+.tab.active{
+  background:linear-gradient(110deg,#7d1e31,#3c2635 72%,#12364a)!important;
+  color:#fff!important;
+  box-shadow:inset 0 -2px var(--gold),inset 0 0 0 1px #f0bd5633,0 0 14px #36cde511!important;
+}
+.card{
+  border-color:#29445d;
+  background:linear-gradient(145deg,#112136f5,#0b1727f5);
+  box-shadow:0 10px 28px #0003,inset 0 1px #ffffff08;
+}
+.card h2,.card h3{color:#f1f8ff}
+.eyebrow{
+  color:var(--cyan)!important;
+  font-family:ui-monospace,monospace;
+  letter-spacing:.12em;
+}
+.field input,.field select,.field textarea,
+input,select,textarea{
+  border-color:#2a4b65;
+  background-color:#081625;
+}
+.field input:focus,.field select:focus,.field textarea:focus,
+input:focus-visible,select:focus-visible,textarea:focus-visible{
+  border-color:var(--cyan)!important;
+  box-shadow:0 0 0 3px #55dff51c!important;
+}
+.btn{
+  border-color:#34536b;
+  background:linear-gradient(135deg,#1a3047,#12243a);
+}
+.btn:hover{
+  border-color:var(--cyan);
+  box-shadow:0 0 14px #55dff51a;
+}
+.btn.primary{
+  background:linear-gradient(135deg,#c52d40,#741d31)!important;
+  border-color:#e45c6d!important;
+  box-shadow:inset 0 1px #ffffff1c,0 4px 14px #a51d3533;
+}
+.btn.primary:hover{filter:brightness(1.12)}
+.btn.danger{border-color:#8d3c4b;color:#ffb7c0}
+.pill.ok{border-color:#2d9c83;background:#123d3b;color:#9ff2d4}
+.pill.warn{border-color:#8e733c;background:#3a301c;color:#f5d58b}
+.storage-status{
+  border-color:#28677c;
+  background:linear-gradient(110deg,#0c2537,#102237);
+  color:#a9eaf4;
+}
+.storage-status:before{
+  background:var(--cyan);
+  box-shadow:0 0 0 3px #55dff51b,0 0 10px #55dff5a1;
+}
+.metric,.stat,.resource,.mechanic-tile,.movement-grid>div{
+  border-color:#29465e;
+  background:linear-gradient(145deg,#102137,#0b1929);
+}
+.notice.info{
+  border-color:#28647b;
+  background:#0c2635;
+}
+a{color:#77dff0}
+button:focus-visible,summary:focus-visible{
+  outline:2px solid var(--cyan)!important;
+  outline-offset:3px;
+}
+@media(prefers-reduced-motion:reduce){
+  .mark::after{animation:none}
+  .tab{transition:none}
+}
+@media print{
+  body{background:#fff!important}
+  body::before,.top::after,.mark::after{display:none!important}
+  .top,.card{box-shadow:none!important}
+}
+
+/* ===== Bloco original preservado ===== */
+
+/* Modos de escala ativos na ficha principal */
+#activeScaleBanner{display:none;margin:12px 0;padding:14px 16px;border:1px solid var(--line,#31516b);border-left:4px solid #55c8e8;border-radius:12px;background:linear-gradient(110deg,rgba(16,46,67,.96),rgba(8,18,32,.96));}
+#activeScaleBanner strong{display:block;font-size:1.05rem;margin-bottom:4px;color:#fff}
+#activeScaleBanner span{color:#b9d2e4;font-size:.88rem}
+body.AURA-scale-x #activeScaleBanner,body.AURA-scale-k #activeScaleBanner{display:block}
+/* A ficha mecânica permanece visível em todas as escalas; Rank X/K não apagam atributos. */
+body.AURA-scale-x .mechanics-card,body.AURA-scale-k .mechanics-card{display:block!important;opacity:1!important;visibility:visible!important}
+body.AURA-scale-x .mechanics-card,body.AURA-scale-k .mechanics-card{outline:1px solid rgba(229,189,112,.38)}
+body.AURA-scale-x .mechanics-card:after,body.AURA-scale-k .mechanics-card:after{content:"Valores de manifestação / referência — consulte as regras da escala ativa";display:block;margin-top:12px;padding:9px 12px;border:1px solid var(--line);border-radius:9px;color:var(--muted);font-size:12px;background:#0a1220}
+body.AURA-scale-x [data-field="rank"],body.AURA-scale-x [data-field="rankCap"],body.AURA-scale-k [data-field="rank"],body.AURA-scale-k [data-field="rankCap"]{pointer-events:none;opacity:.45}
+body.AURA-scale-x #rankPill{background:#7650a8;color:white}
+body.AURA-scale-k #rankPill{background:#a45b24;color:white}
+
+/* ===== Bloco original preservado ===== */
+
+/* Auditoria crítica V3.1: páginas independentes, conteúdo contido e campos sem overflow. */
+#view-identity,#view-costume,#view-character,#view-scales{width:100%;max-width:100%;min-width:0;}
+#view-identity>.grid,#view-costume>.grid,#view-biography>.grid{width:100%;max-width:100%;min-width:0;margin-inline:0;}
+#view-identity .card,#view-costume .card,#view-identity .field,#view-costume .field{min-width:0;max-width:100%;}
+#view-identity textarea,#view-identity input,#view-identity select,#view-costume textarea,#view-costume input,#view-costume select{width:100%;max-width:100%;min-width:0;}
+#view-identity textarea,#view-costume textarea{resize:vertical;overflow-wrap:anywhere;}
+#view-identity .formgrid,#view-costume .formgrid{grid-template-columns:repeat(12,minmax(0,1fr));}
+#view-identity .card.span-12,#view-costume .card.span-12{grid-column:1/-1;}
+#view-identity .identity-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px;min-width:0;}
+#view-identity .form-divider{margin-top:18px;}
+#activeScaleBanner{width:100%;max-width:100%;min-width:0;overflow-wrap:anywhere;}
+@media(max-width:700px){#view-identity .formgrid,#view-costume .formgrid{grid-template-columns:repeat(6,minmax(0,1fr));}#view-identity .field.f12,#view-costume .field.f12{grid-column:1/-1;}#view-identity .field.f6,#view-costume .field.f6{grid-column:span 3;}}
+@media print{body.print-dossier #view-identity{display:block!important;margin-top:18px;break-before:page;}#view-identity,#view-costume{overflow:visible!important;width:100%!important;}#view-identity .card,#view-costume .card{break-inside:avoid;box-shadow:none!important;}}

@@ -1,0 +1,265 @@
+/* A.U.R.A. 4.4 — paleta oficial Grafite / Aço / Stark Red / Âmbar / Prata / Azul elétrico.
+   Camada exclusivamente visual. Não altera IDs, campos, dados ou regras do RPG. */
+:root{
+  color-scheme:dark;
+  --aura-graphite:#101419;
+  --aura-steel:#202830;
+  --aura-stark-red:#B83232;
+  --aura-amber:#D99A35;
+  --aura-silver:#DCE5EC;
+  --aura-electric-blue:#3989B8;
+
+  /* Variáveis legadas mantidas para compatibilidade com os estilos existentes. */
+  --bg:var(--aura-graphite);
+  --panel:var(--aura-steel);
+  --panel2:#171e25;
+  --line:#394650;
+  --text:var(--aura-silver);
+  --muted:#9EADB8;
+  --red:var(--aura-stark-red);
+  --red2:#842626;
+  --gold:var(--aura-amber);
+  --green:var(--aura-electric-blue);
+  --yellow:var(--aura-amber);
+  --blue:var(--aura-electric-blue);
+  --cyan:var(--aura-electric-blue);
+  --cyan2:#2E7198;
+  --danger:var(--aura-stark-red);
+  --accent:var(--aura-electric-blue);
+  --aura-accent:var(--aura-electric-blue);
+  --aura-accent-strong:#2E7198;
+  --aura-cyan:var(--aura-electric-blue);
+  --aura-surface:#171e25;
+  --aura-surface-raised:var(--aura-steel);
+  --aura-border:var(--line);
+  --shadow:0 14px 34px #0007;
+  --aura-radius:14px;
+}
+
+html{scroll-behavior:smooth;scroll-padding-top:18px}
+body{
+  color:var(--text)!important;
+  background:var(--bg)!important;
+  background-image:radial-gradient(ellipse at 12% 0%,#3989b812 0,transparent 34%),linear-gradient(150deg,#101419 0%,#141b21 58%,#101419 100%)!important;
+}
+.app{color:var(--text)}
+a,.view a,#view-database a{color:var(--aura-electric-blue)}
+a:hover,.view a:hover{color:var(--aura-silver)}
+
+/* Cabeçalho e marca. */
+.top{
+  color:var(--text)!important;
+  background:linear-gradient(112deg,#202830 0%,#171e25 58%,#101419 100%)!important;
+  border:1px solid #46535d!important;
+  border-left:4px solid var(--aura-stark-red)!important;
+  box-shadow:var(--shadow),inset 0 1px #ffffff0b!important;
+}
+.brand .mark,.brand .mark.aura-mark{
+  color:var(--aura-silver)!important;
+  background:linear-gradient(145deg,#B83232,#842626)!important;
+  border:1px solid var(--aura-amber)!important;
+  outline:1px solid #D99A3580!important;
+  box-shadow:0 6px 20px #0006,inset 0 1px #ffffff30!important;
+}
+.brand h1,.view h1{color:var(--aura-silver)!important}
+.brand p,.muted,.sub,.tiny.muted{color:var(--muted)!important}
+
+/* Navegação, em todas as larguras. */
+.nav-shell:not(.nav-closed){
+  color:var(--text)!important;
+  background:linear-gradient(180deg,#202830 0%,#151c22 100%)!important;
+  border-right:1px solid #46535d!important;
+  box-shadow:12px 0 36px #0008!important;
+}
+.nav-shell:not(.nav-closed) #tabs{
+  background:#101419!important;
+  border:1px solid #394650!important;
+}
+.nav-toggle,.nav-shell.nav-closed .nav-toggle{
+  color:var(--aura-silver)!important;
+  background:linear-gradient(135deg,#303b44,#202830)!important;
+  border:1px solid #53616b!important;
+}
+.nav-toggle span{color:var(--aura-amber)!important}
+.tab,#tabs .tab{
+  color:var(--muted)!important;
+  background:transparent!important;
+  border:1px solid transparent!important;
+  border-radius:9px!important;
+  font-family:inherit!important;
+}
+.tab:hover,#tabs .tab:hover{
+  color:var(--aura-silver)!important;
+  background:#303b44!important;
+  border-color:#53616b!important;
+}
+.tab.active,#tabs .tab.active,.tab[aria-selected="true"]{
+  color:#fff!important;
+  background:linear-gradient(110deg,#B83232,#842626)!important;
+  border-color:#D99A35!important;
+  box-shadow:inset 0 -3px var(--aura-amber),0 4px 14px #0005!important;
+}
+
+/* Todas as guias compartilham tipografia e hierarquia. */
+.view,.view *{font-family:inherit;box-sizing:border-box}
+.view{color:var(--text)!important;font-size:1rem;line-height:1.55}
+.view h1,.view h2,.view h3,.view h4,
+.card h2,.card h3,.dossier-panel h3{
+  color:var(--aura-silver)!important;
+  font-family:inherit!important;
+  letter-spacing:normal;
+}
+.view h2,.card h2{font-size:1.2rem;line-height:1.3;font-weight:800}
+.view h3,.card h3{font-size:1.04rem;line-height:1.35;font-weight:800}
+.view h4{font-size:.96rem;line-height:1.35;font-weight:750}
+.view .eyebrow,.eyebrow,.form-divider{color:var(--aura-amber)!important}
+.view .muted,.view .sub,.view .tiny.muted{color:var(--muted)!important}
+
+/* Cartões, painéis, expansões, laboratório e banco de dados. */
+.card,.dossier-panel,.dossier-cover,.catalog-item,.audit-item,.listitem,
+.passive-note-card,.lab-shell>.card,.annotation-grid>.field,
+#view-database .card,#view-database article,#view-database .panel,
+#view-database .database-card{
+  color:var(--text)!important;
+  background:linear-gradient(155deg,#202830 0%,#171e25 100%)!important;
+  border:1px solid #394650!important;
+  border-radius:var(--aura-radius)!important;
+  box-shadow:var(--shadow),inset 0 1px #ffffff08!important;
+}
+.dossier-cover{border-top:3px solid var(--aura-stark-red)!important}
+.form-divider{
+  border-color:#394650!important;
+  border-left:4px solid var(--aura-stark-red)!important;
+  background:linear-gradient(90deg,#202830,#171e25)!important;
+}
+.notice,.protocol,.source-record,.aura-output,.metric,.list-item,
+.hero-fact,.storage-status,.mechanics-card,.mechanic-tile,.resource,.stat,
+.identity-chip,.gallery-item,.suit-card,.aura-preset-panel,.aura-inventory-catalog{
+  color:var(--text)!important;
+  background:#171e25!important;
+  border-color:#394650!important;
+}
+.notice.info,.notice.success{border-left-color:var(--aura-electric-blue)!important}
+.notice.warn,.pill.warn{border-left-color:var(--aura-amber)!important}
+
+/* Campos e controles. */
+input,select,textarea,.control,.readonly-value,
+.view input:not([type=checkbox]):not([type=radio]),.view select,.view textarea,
+#view-database input:not([type=checkbox]):not([type=radio]),
+#view-database select,#view-database textarea{
+  color:var(--aura-silver)!important;
+  background:#101419!important;
+  border:1px solid #46535d!important;
+  border-radius:9px;
+  font-family:inherit!important;
+}
+input::placeholder,textarea::placeholder{color:#84939e!important;opacity:1}
+input:focus,select:focus,textarea:focus,
+.view input:focus,.view select:focus,.view textarea:focus,
+#view-database input:focus,#view-database select:focus,#view-database textarea:focus{
+  outline:2px solid var(--aura-electric-blue)!important;
+  outline-offset:1px;
+  border-color:var(--aura-electric-blue)!important;
+  box-shadow:0 0 0 3px #3989b82b!important;
+}
+input[type=checkbox],input[type=radio]{accent-color:var(--aura-electric-blue)}
+
+/* Botões: azul para ações usuais, vermelho para ação principal/perigosa. */
+.btn,.view button.btn,#view-database .btn{
+  color:var(--aura-silver)!important;
+  background:linear-gradient(145deg,#303b44,#202830)!important;
+  border:1px solid #53616b!important;
+  border-radius:9px!important;
+}
+.btn:hover,.view button.btn:hover,#view-database .btn:hover{
+  border-color:var(--aura-electric-blue)!important;
+  box-shadow:0 0 12px #3989b82b!important;
+}
+.btn.primary,.view button.primary,#view-database .btn.primary{
+  color:#fff!important;
+  background:linear-gradient(135deg,#3989B8,#2E7198)!important;
+  border:1px solid #70b3d8!important;
+  box-shadow:0 4px 14px #0005!important;
+}
+.btn.danger,.view .btn.danger,#view-database .btn.danger{
+  color:#fff!important;
+  background:linear-gradient(135deg,#B83232,#842626)!important;
+  border-color:#D15B5B!important;
+}
+
+/* Destaques e estados sem introduzir cores fora da identidade 4.4. */
+.pill,.badge,.source-chip,.identity-chip{
+  color:var(--aura-silver)!important;
+  background:#26343e!important;
+  border:1px solid #53616b!important;
+}
+.pill.ok,.storage-status[data-state=success]{
+  color:#c8e5f4!important;background:#1b3443!important;border-color:var(--aura-electric-blue)!important;
+}
+.pill.warn{color:#f1d6a8!important;background:#3a3021!important;border-color:var(--aura-amber)!important}
+.pill.danger,.storage-status[data-state=error]{
+  color:#f2c5c5!important;background:#3b2022!important;border-color:var(--aura-stark-red)!important;
+}
+.barline{background:#394650!important}
+.progress{background:#101419!important}
+.progress>*{background:var(--aura-electric-blue)!important}
+.hero-attribute{background:#202830!important;border-color:#46535d!important;border-top-color:var(--aura-stark-red)!important}
+.hero-attribute .name,.hero-attribute .def{color:var(--muted)!important}
+.hero-attribute .value{color:var(--aura-amber)!important}
+.turn-now{background:var(--aura-amber)!important;color:#101419!important}
+.roll-die,.roll-result,.initiative-active,.turn-spotlight{
+  color:var(--text)!important;background:#202830!important;border-color:var(--aura-electric-blue)!important;
+}
+.site-footer{color:var(--text)!important;background:#171e25!important;border-color:#394650!important}
+.site-footer a,.footer-links a{color:var(--aura-electric-blue)!important}
+.footer-brand strong{color:var(--aura-silver)!important}
+.footer-brand strong span{color:var(--aura-amber)!important;border-color:var(--aura-amber)!important}
+
+/* Acessibilidade, estados de foco e responsividade. */
+button:focus-visible,summary:focus-visible,a:focus-visible{
+  outline:2px solid var(--aura-amber)!important;outline-offset:3px;
+}
+@media(max-width:760px){
+  .view h2{font-size:1.1rem}
+  .card,.dossier-panel,.dossier-cover{border-radius:12px!important}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+@media print{
+  .site-footer,.aura-inventory-catalog,.aura-preset-panel{background:white!important;color:#111!important;box-shadow:none!important}
+  .site-footer a{color:#222!important}
+}
+
+/* Dossiê/biografia: retratos em miniatura, sem ocupar a largura da página. */
+#view-identity #characterGallery.gallery-grid{
+  display:grid!important;
+  grid-template-columns:repeat(auto-fill,minmax(140px,180px))!important;
+  justify-content:start!important;
+  align-items:start!important;
+  gap:10px!important;
+}
+#view-identity #characterGallery .gallery-item{
+  width:100%!important;
+  min-width:0!important;
+  max-width:180px!important;
+  padding:8px!important;
+  overflow:hidden!important;
+}
+#view-identity #characterGallery .gallery-item img{
+  display:block!important;
+  width:100%!important;
+  height:140px!important;
+  min-height:0!important;
+  max-height:140px!important;
+  object-fit:contain!important;
+  object-position:center!important;
+  border-radius:8px!important;
+}
+@media(max-width:560px){
+  #view-identity #characterGallery.gallery-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  }
+  #view-identity #characterGallery .gallery-item{max-width:none!important}
+  #view-identity #characterGallery .gallery-item img{
+    height:115px!important;max-height:115px!important;
+  }
+}

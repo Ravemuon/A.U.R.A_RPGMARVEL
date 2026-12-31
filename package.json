@@ -1,0 +1,12 @@
+{
+  "name": "aura-marvel-multiverse-rpg",
+  "private": true,
+  "version": "4.3.0",
+  "description": "A.U.R.A. — Advanced Unified Reasoning Architecture | Marvel Multiverse RPG | Terra-2030",
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/serve.mjs",
+    "build": "node scripts/build.mjs",
+    "preview": "node scripts/serve.mjs --preview"
+  }
+}

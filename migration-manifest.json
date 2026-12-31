@@ -1,0 +1,71 @@
+{
+  "application": "A.U.R.A. — Advanced Unified Reasoning Architecture",
+  "campaign": "Terra-2030",
+  "version": "4.3.0",
+  "projectBase": "Último pacote modular produzido nesta conversa; fonte HTML original V3.0 preservada em legacy/.",
+  "source_file": "AURA_Terra-616_2030_v3.0-original.html",
+  "source_sha256": "95d202ae664eabcbe2369a11db407f33f64b15b2e6357b08efe97c05fae646ae",
+  "source_html_bytes": 617910,
+  "storage_key": "marvel_multiverse_rpg_v4",
+  "script_mode": "Scripts clássicos mantidos para preservar o escopo global e a ordem de execução do motor original.",
+  "catalog_entries": {
+    "origins": 41,
+    "occupations": 18,
+    "traits": 68,
+    "tags": 62,
+    "powers": 389,
+    "conditions": 15,
+    "profiles": 128,
+    "items": 101,
+    "narrativePowers": 21,
+    "narrativeLimitations": 8
+  },
+  "translated_labels": {
+    "origins": "41/41",
+    "occupations": "18/18",
+    "traits": "68/68",
+    "tags": "62/62",
+    "powers": "389/389"
+  },
+  "local_presets": {
+    "character_portraits": 11,
+    "costumes": 10,
+    "format": "SVG local"
+  },
+  "modules": [
+    "navigation/order.js",
+    "navigation/controls-and-summary.js",
+    "scales/scale-record.js",
+    "scales/scale-mode.js",
+    "scales/rank-k-catalog.js",
+    "scales/rank-xk-runtime.js",
+    "presets/character-presets.js",
+    "costumes/wardrobe.js",
+    "inventory/item-catalog.js",
+    "catalogs/custom-content-transfer.js"
+  ],
+  "migration_policy": [
+    "aditiva",
+    "idempotente",
+    "retrocompatível",
+    "não destrutiva",
+    "preserva propriedades desconhecidas"
+  ],
+  "notes": [
+    "A tradução dos rótulos não implica tradução oficial licenciada nem alteração dos nomes originais usados nos dados.",
+    "Descrições completas e efeitos mecânicos ausentes do resumo de referência não foram inventados.",
+    "Dados de navegador não são sincronizados pelo Netlify estático.",
+    "Rank K usa a base mecânica 6 sem substituir o campo de Rank original.",
+    "Rank X registra contadores e consequências que continuam sujeitos à entrada e decisão do Narrador."
+  ],
+  "validation": {
+    "build": "npm run build aprovado",
+    "script_parse": "scripts clássicos parseados sem erro",
+    "html_ids": 453,
+    "duplicate_ids": 0,
+    "missing_local_script_or_stylesheet_refs": 0,
+    "http_smoke": "HTTP 200 para página, CSS, scripts e imagens SVG principais",
+    "browser_e2e": "não executado integralmente"
+  },
+  "release_notes": "V4.3.0 inclui relatório técnico, backup e validações estáticas. Esta versão usa o pacote modular disponível nesta conversa e a fonte HTML V3.0; não inclui alterações locais não anexadas da cópia V4.0."
+}

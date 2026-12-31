@@ -2,13 +2,14 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8"><meta name="theme-color" content="#090e17"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>J.A.R.V.I.S. — Marvel Multiverse RPG | Terra-2030 v2.0</title>
+<title>A.U.R.A. — Advanced Unified Reasoning Architecture | Marvel Multiverse RPG | Terra-2030 V3.0</title>
 <style>
 :root{color-scheme:dark;--bg:#0d1119;--panel:#151c28;--panel2:#1b2635;--line:#2b394b;--text:#edf2f7;--muted:#9eacbd;--red:#c63e4d;--red2:#8d2638;--gold:#e5bd70;--green:#71c49a;--yellow:#eac56f;--blue:#77b7dd;--danger:#f08080;--shadow:0 14px 38px #0005}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 10% 0%,#263447 0,transparent 38%),var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,Segoe UI,Arial,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}a{color:var(--gold)}.app{max-width:1520px;margin:auto;padding:22px}.top{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:20px}.brand{display:flex;align-items:center;gap:14px}.mark{width:54px;height:54px;border:2px solid var(--gold);border-radius:14px;display:grid;place-items:center;font-weight:1000;color:var(--gold);font-size:22px;box-shadow:inset 0 0 0 4px #e5bd7018}.brand h1{font-size:20px;letter-spacing:.07em;margin:0}.brand p{color:var(--muted);font-size:12px;margin:2px 0 0}.topactions{display:flex;gap:8px;flex-wrap:wrap}.btn{border:1px solid var(--line);background:#202b3b;color:var(--text);padding:9px 13px;border-radius:9px;font-weight:650}.btn:hover{border-color:var(--gold);filter:brightness(1.1)}.btn.primary{background:linear-gradient(135deg,var(--red),var(--red2));border-color:#d75b6a}.btn.ghost{background:transparent}.btn.danger{border-color:#73323a;color:#ffb2b8}.btn.small{font-size:12px;padding:6px 9px}.tabs{display:flex;gap:5px;overflow:auto;border-bottom:1px solid var(--line);margin-bottom:20px;padding-bottom:8px}.tab{white-space:nowrap;border:0;background:transparent;color:var(--muted);padding:10px 14px;border-radius:8px;font-weight:700}.tab.active{background:#682b3b;color:#fff;box-shadow:inset 0 -2px var(--gold)}.view{display:none}.view.active{display:block}.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}.span-12{grid-column:span 12}.span-8{grid-column:span 8}.span-7{grid-column:span 7}.span-6{grid-column:span 6}.span-5{grid-column:span 5}.span-4{grid-column:span 4}.span-3{grid-column:span 3}.card{background:linear-gradient(145deg,#1a2432,#131b27);border:1px solid var(--line);border-radius:14px;padding:17px;box-shadow:var(--shadow);min-width:0}.card h2,.card h3{margin:0 0 12px}.card h2{font-size:17px}.card h3{font-size:14px;color:var(--gold);letter-spacing:.03em}.eyebrow{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);font-weight:800;margin-bottom:5px}.muted{color:var(--muted)}.tiny{font-size:12px}.row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.between{justify-content:space-between}.stack{display:grid;gap:10px}.field{display:grid;gap:5px;min-width:0}.field label{font-size:12px;font-weight:700;color:#bdc8d5}.field input,.field select,.field textarea,.control{width:100%;border:1px solid var(--line);background:#0e1621;color:var(--text);padding:10px 11px;border-radius:8px;outline:none}.field textarea{min-height:90px;resize:vertical}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px #e5bd7015}.formgrid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:10px}.f2{grid-column:span 2}.f3{grid-column:span 3}.f4{grid-column:span 4}.f6{grid-column:span 6}.f8{grid-column:span 8}.f12{grid-column:span 12}.statrow{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}.stat{background:#101925;border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center}.stat .v{font-size:25px;font-weight:850;color:white}.stat .k{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}.stat input{width:65px;text-align:center;background:#0c121c;border:1px solid var(--line);color:#fff;padding:5px;border-radius:7px;font-size:19px;font-weight:800}.metric{display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid #293546}.metric:last-child{border:0}.metric strong{font-variant-numeric:tabular-nums;font-size:17px}.pill{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);border-radius:999px;padding:3px 8px;font-size:11px;color:#d5dfeb;background:#1b2939}.pill.ok{border-color:#39765d;color:#9de1bc}.pill.warn{border-color:#8a6e35;color:#f3d58d}.pill.bad{border-color:#87444c;color:#ffb0b6}.pill.custom{border-color:#5c4a91;color:#d5c6ff}.list{display:grid;gap:7px}.listitem{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;padding:10px;border:1px solid var(--line);border-radius:9px;background:#101925}.listitem strong{font-size:13px}.listitem .sub{display:block;color:var(--muted);font-size:11px;margin-top:2px}.listitem .actions{display:flex;gap:5px;flex-shrink:0}.progress{height:8px;background:#0c131e;border-radius:20px;overflow:hidden;border:1px solid var(--line)}.progress>i{display:block;height:100%;background:linear-gradient(90deg,var(--red),var(--gold));width:0}.notice{padding:11px 12px;border:1px solid #806a39;background:#3a301d66;border-radius:9px;color:#f3d99d;font-size:12px}.notice.info{border-color:#416783;background:#172d3e;color:#b9ddf2}.notice.danger{border-color:#85424b;background:#3d1d27;color:#ffc0c4}.notice.success{border-color:#39765d;background:#183328;color:#b2ebca}.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:10px}table{width:100%;border-collapse:collapse;min-width:570px}th,td{padding:9px 10px;text-align:left;border-bottom:1px solid #293546;font-size:12px;vertical-align:top}th{color:var(--gold);background:#111a26;position:sticky;top:0}tr:last-child td{border-bottom:0}.switch{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted)}.switch input{accent-color:var(--red);width:17px;height:17px}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.toolbar input,.toolbar select{min-width:150px;flex:1;background:#101925;border:1px solid var(--line);color:var(--text);padding:9px 10px;border-radius:8px}.catalog{max-height:650px;overflow:auto;display:grid;gap:7px;padding-right:4px}.catalog-item{display:grid;grid-template-columns:1fr auto;gap:10px;padding:10px;border:1px solid var(--line);border-radius:9px;background:#101925}.catalog-item .meta{font-size:11px;color:var(--muted);margin-top:3px}.empty{border:1px dashed #43546b;border-radius:12px;padding:25px;text-align:center;color:var(--muted)}.resource{background:#101925;border:1px solid var(--line);border-radius:10px;padding:12px}.resource .number{font-size:28px;font-weight:900}.resource input{width:85px}.footer{color:#7f8da0;font-size:11px;padding:24px 4px;text-align:center}.hide{display:none!important}.checkline{display:flex;align-items:center;gap:8px;font-size:12px}.checkline input{accent-color:var(--red)}.barline{height:1px;background:var(--line);margin:12px 0}.dangertext{color:#ffabb2}.goldtext{color:var(--gold)}.navbadge{font-size:10px;color:#aebdd0;border:1px solid #3b4b60;border-radius:6px;padding:2px 5px}.dice{display:flex;gap:7px}.die{background:#0d1622;border:1px solid var(--gold);border-radius:9px;min-width:53px;text-align:center;padding:9px;font-size:20px;font-weight:900}.die small{display:block;font-size:9px;color:var(--muted);letter-spacing:.05em}.statusgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.statusrow{display:flex;justify-content:space-between;gap:8px;align-items:center;border-bottom:1px solid #283547;padding:7px 0}.statusrow:last-child{border:0}.charselect{min-width:190px;background:#101925;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:9px}.modalback{position:fixed;inset:0;background:#000a;display:none;align-items:center;justify-content:center;padding:20px;z-index:50}.modalback.open{display:flex}.modal{width:min(720px,100%);max-height:85vh;overflow:auto;background:#172231;border:1px solid var(--gold);border-radius:15px;padding:20px;box-shadow:0 30px 80px #0009}.modal h2{margin-top:0}.sourcefoot{font-size:11px;color:var(--muted);margin-top:9px}
 @media(max-width:900px){.span-8,.span-7,.span-6,.span-5,.span-4,.span-3{grid-column:span 12}.statrow{grid-template-columns:repeat(3,minmax(0,1fr))}.top{align-items:flex-start;flex-direction:column}.app{padding:13px}}
 @media(max-width:560px){.f2,.f3,.f4,.f6,.f8{grid-column:span 6}.f12{grid-column:span 12}.statrow{grid-template-columns:repeat(2,minmax(0,1fr))}.topactions{width:100%}.topactions .btn{flex:1}}
 @media print{#inventoryAddPanel{display:none!important}body{background:white;color:#111}.topactions,.tabs,.no-print,.footer{display:none!important}.app{max-width:none;padding:0}.view{display:none!important}#view-character{display:block!important}.card{box-shadow:none;border:1px solid #aaa;background:white;color:#111;break-inside:avoid}.muted,.field label,.card h3,.eyebrow{color:#444}.field input,.field select,.field textarea{background:white;color:#111;border-color:#bbb}.stat .v{color:#111}.listitem,.stat,.resource{background:white;color:#111;border-color:#bbb}.metric{border-color:#ddd}}
+
 .control#adultStatus{min-height:41px;display:flex;align-items:center;font-weight:750}.field .checkline{min-height:41px;color:#bdc8d5}.mechanics-card{background:linear-gradient(150deg,#1d2939,#121a26);}
 .mechanics-rank{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 14px;margin:12px 0;background:linear-gradient(110deg,#512735,#25283a);border:1px solid #80505a;border-radius:11px}
 .mechanics-rank>div:first-child{display:grid;gap:2px}.mechanics-rank strong{font-size:34px;line-height:1;color:#fff}.rank-meta{display:grid;text-align:right;gap:4px;font-size:11px;color:#e8c6ca}
@@ -19,6 +20,8 @@
 .movement-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:9px}.movement-grid>div{display:grid;gap:2px;text-align:center;padding:8px 3px;background:#101925;border:1px solid var(--line);border-radius:8px}.movement-grid strong{font-size:20px}.movement-grid span{font-size:10px}
 .mechanics-breakdown{margin-top:13px;border:1px solid var(--line);border-radius:9px;background:#101925}.mechanics-breakdown summary{cursor:pointer;padding:10px 12px;color:#d8e2ee;font-size:12px;font-weight:750}.breakdown-list{display:grid;gap:7px;padding:0 10px 10px}.breakdown-item{display:grid;grid-template-columns:1fr auto;gap:3px 10px;padding:8px;border-bottom:1px solid #283547;font-size:11px}.breakdown-item:last-child{border:0}.breakdown-item span{color:var(--muted)}.breakdown-item strong{font-variant-numeric:tabular-nums}.breakdown-item small{grid-column:1/-1;color:#8395aa;font-size:10px}.pending-section{background:#342d1d55;border:1px solid #66542f;border-radius:9px;padding:10px}.pending-section h3{color:#e9ca85}
 @media(max-width:560px){.defense-grid{gap:3px}.defense-grid>div{padding:7px 1px}.mechanics-rank{align-items:flex-start}.rank-meta{max-width:48%}}
+
+
 .audit-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .audit-stat{border:1px solid var(--line);background:var(--panel2);border-radius:12px;padding:13px;display:flex;flex-direction:column;gap:4px;min-width:0}
 .audit-stat span{font-size:12px;color:var(--muted);font-weight:650}
@@ -36,6 +39,8 @@
 .audit-item[open] .audit-chevron{transform:rotate(45deg)}
 .audit-detail{padding:0 14px 13px 58px;color:var(--muted);font-size:12px;line-height:1.55}
 @media(max-width:650px){.audit-summary{grid-template-columns:1fr}.audit-stat{display:grid;grid-template-columns:1fr auto;align-items:center}.audit-stat small{grid-column:1}.audit-tools{grid-template-columns:1fr}.audit-item summary{grid-template-columns:28px minmax(0,1fr) auto}.audit-chevron{display:none}.audit-item summary .pill{font-size:10px}.audit-detail{padding-left:50px}}
+
+
 /* Atualização de usabilidade e leitura */
 .storage-status{display:inline-flex;align-items:center;gap:7px;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:#101925;color:var(--muted);font-size:11px;font-weight:700;white-space:nowrap}
 .storage-status:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 3px #71c49a18}
@@ -67,8 +72,12 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
   body.print-dossier textarea{min-height:45px}
   body.print-dossier .hero-quickfacts{display:flex!important}
 }
+
+
 .direct-adjustments{border-top:1px solid var(--line);padding-top:12px}
 .direct-adjustments input{max-width:100%}
+
+
 .test-subtabs,.passive-tabs{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0 12px;padding-bottom:9px;border-bottom:1px solid var(--line)}
 .test-subtab,.passive-tab{border:1px solid var(--line);background:var(--panel2);color:var(--muted);border-radius:9px;padding:9px 13px;font-weight:750;cursor:pointer}
 .test-subtab.active,.passive-tab.active{background:#682b3b;color:#fff;border-color:#8b4657;box-shadow:inset 0 -2px var(--gold)}
@@ -82,12 +91,16 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .passive-add-row{display:flex;align-items:end;gap:10px;margin-top:15px;padding-top:14px;border-top:1px solid var(--line)}
 .passive-add-row .field{flex:1;min-width:0}
 @media(max-width:720px){.passive-list{grid-template-columns:1fr}.passive-add-row{align-items:stretch;flex-direction:column}.passive-add-row .btn{width:100%}.test-subtab,.passive-tab{flex:1}}
+
+
 .inventory-editor{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--panel)}
 .d20-roll{display:flex;align-items:center;gap:16px;padding:8px 2px}
 .d20-face{display:flex;align-items:center;justify-content:center;width:76px;height:76px;border:2px solid var(--accent);border-radius:16px;font-size:30px;font-weight:850;background:var(--panel2);font-variant-numeric:tabular-nums}
 .d20-total{display:block;font-size:30px;line-height:1.15;font-variant-numeric:tabular-nums}
 #view-biography textarea{min-height:110px}
 #view-inventory .notice{margin-top:12px}
+
+
 /* === Atualização visual: interface tática cinematográfica === */
 :root{color-scheme:dark;--bg:#090d16;--panel:#111a29;--panel2:#172337;--line:#2d4057;--text:#f2f5fb;--muted:#a9b7ca;--red:#e04d62;--red2:#8e2946;--gold:#f0c879;--green:#79d5a7;--yellow:#f2ca77;--blue:#80c8f0;--violet:#ad9cff;--shadow:0 18px 48px #0007;--radius:18px}
 body{background:radial-gradient(ellipse at 12% -8%,#4c1f3a 0,transparent 30%),radial-gradient(ellipse at 92% 0%,#183e58 0,transparent 30%),linear-gradient(145deg,#090d16,#0d1421 55%,#090d16);background-attachment:fixed}
@@ -130,6 +143,8 @@ button,summary{touch-action:manipulation}[hidden]{display:none!important}
 @media(max-width:560px){.app{padding:10px}.top{gap:10px}.brand{gap:9px}.mark{width:42px;height:42px}.tabs{position:relative;top:auto;overflow-x:auto;flex-wrap:nowrap}.tab{white-space:nowrap}.identity-summary{grid-template-columns:1fr 1fr}.suit-card{grid-template-columns:1fr}.suit-thumb{width:100%;height:190px}.gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 @media print{body{background:white!important;color:#111!important}.card{background:white!important;color:#111!important;box-shadow:none!important;border:1px solid #bbb!important}.tabs,.no-print,.quick-actions,.btn{display:none!important}.view{display:block!important}.identity-chip,.listitem,.suit-card{background:white!important;color:#111!important;border:1px solid #bbb!important}}
+
+
 /* Ajustes de organização e novas abas */
 #view-dice20{display:none!important}
 .annotation-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
@@ -137,6 +152,7 @@ button,summary{touch-action:manipulation}[hidden]{display:none!important}
 .size-reference{font-size:11px;color:var(--muted);line-height:1.5;margin-top:5px}
 .health-lost{font-size:.78rem;color:var(--muted);margin-top:5px}
 @media(max-width:650px){.annotation-grid{grid-template-columns:1fr}}
+
 /* MARVEL THEME — camada visual; preserva integralmente os módulos e estilos funcionais */
 :root{
  --bg:#080d18;--panel:#101a2b;--panel2:#17243a;--line:#344761;
@@ -193,6 +209,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 @media(max-width:900px){.tabs{top:0}.top{padding:15px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
 @media print{.top{background:white!important;color:#111;border:1px solid #777}.top:after{display:none}.mark{background:#ed1d24!important;color:#fff!important}.tabs{position:static}}
+
+
 /* Revisão de layout: densidade, alinhamento e responsividade */
 :root{--content-max:1480px}
 .app{width:min(100% - 36px,var(--content-max));padding:clamp(14px,2vw,28px);margin-inline:auto}
@@ -238,6 +256,8 @@ button.btn,.btn{min-height:34px;padding:7px 11px;line-height:1.25}
 .footer-inner>small{grid-column:1/-1;color:var(--muted);font-size:11px;border-top:1px solid var(--line);padding-top:10px}
 @media(max-width:850px){.app{width:100%;padding:12px}.tabs{overflow-x:auto;flex-wrap:nowrap}.db-controls{grid-template-columns:1fr 1fr}.db-controls input{grid-column:1/-1}.db-results{grid-template-columns:1fr}.footer-inner{grid-template-columns:1fr}}
 @media(max-width:520px){.grid{gap:10px}.card{padding:13px}.statusgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.loss-actions input{width:70px}.db-controls{grid-template-columns:1fr}.db-controls input{grid-column:auto}}
+
+
 /* ===== Revisão visual profissional ===== */
 :root{--bg:#090e17;--panel:#111b29;--panel2:#172538;--line:#31445b;--text:#f3f6fb;--muted:#aab8c9;--glass:rgba(19,30,45,.82);--glass2:rgba(25,39,57,.76);--shadow:0 16px 42px rgba(0,0,0,.28)}
 body{background:radial-gradient(ellipse at 12% -8%,rgba(54,91,125,.30),transparent 42%),radial-gradient(ellipse at 95% 8%,rgba(126,45,61,.15),transparent 34%),var(--bg)}
@@ -276,6 +296,8 @@ body{background:radial-gradient(ellipse at 12% -8%,rgba(54,91,125,.30),transpare
 .direct-adjustments input{max-width:100%}
 @media(max-width:850px){.hero-identity-card{grid-template-columns:1fr}.hero-identity-card .hero-image-preview{min-height:170px}.character-details-card{grid-column:span 12}.mechanics-card{grid-column:span 12}}
 @media(max-width:560px){.app{padding:10px}.card{padding:13px}.grid{gap:9px}.hero-identity-card{padding:12px}.hero-identity-heading{flex-wrap:wrap}}
+
+
 /* Revisão profissional · navegação contextual e espaçamento lateral */
 .creation-selection-summary{display:grid;gap:4px;padding:11px 13px;margin:8px 0 12px;border:1px solid rgba(126,153,183,.2);border-radius:9px;background:rgba(5,12,21,.28)}.creation-selection-summary strong{color:var(--gold);font-size:13px}
 .section-guide{position:sticky;top:8px;z-index:12;display:flex;align-items:center;gap:7px;flex-wrap:nowrap;overflow-x:auto;margin:0 clamp(8px,1.4vw,22px) 14px;padding:9px clamp(10px,1.6vw,22px);border:1px solid rgba(126,153,183,.22);border-radius:12px;background:rgba(12,19,30,.91);backdrop-filter:blur(14px);box-shadow:0 8px 24px #0003;scrollbar-width:thin}
@@ -303,6 +325,8 @@ body{background:radial-gradient(ellipse at 12% -8%,rgba(54,91,125,.30),transpare
 .tab{padding-inline:clamp(9px,1.1vw,14px)}
 @media(max-width:720px){.section-guide{top:3px;margin-inline:4px;padding:8px}.hero-identity-card .hero-image-preview,.hero-identity-card .hero-image-preview img,.hero-identity-card .hero-image-preview .default-portrait{height:190px;min-height:190px}.section-guide .guide-label{display:none}}
 @media print{.section-guide{display:none!important}.hero-identity-card{background:white!important}}
+
+
 /* Portabilidade e refinamento responsivo — revisão geral */
 html{scroll-behavior:smooth;scroll-padding-top:84px}
 body{min-width:320px;overflow-x:hidden}
@@ -318,14 +342,17 @@ body{min-width:320px;overflow-x:hidden}
   font-size: 11px;
   padding: 6px 8px;
 }
+
 .rankx-note .checkline {
   gap: 6px;
   align-items: flex-start;
 }
+
 .rankx-note strong {
   font-size: 11px;
   line-height: 1.3;
 }
+
 .rankx-note small {
   display: block;
   font-size: 9px;
@@ -361,7 +388,8 @@ input,select,textarea{scroll-margin-top:90px}
  .topactions .btn{flex-basis:100%}
 }
 @media(hover:none){.tab,.btn,button{min-height:40px}}
-/* MARVEL RPG v2.1 · camada visual incremental (sem alterar IDs, campos ou dados) */
+
+/* MARVEL RPG V3.1 · camada visual incremental (sem alterar IDs, campos ou dados) */
 :root{
  color-scheme:dark;
  --bg:#080f1b;--panel:#111c2b;--panel2:#17263a;--line:#293d55;
@@ -418,8 +446,10 @@ button,input,select,textarea{max-width:100%}
 @media(max-width:560px){.app{padding:9px}.topactions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.topactions .storage-status{grid-column:1/-1;justify-content:center}.topactions .btn{min-width:0;padding:8px 7px;font-size:11px}.charselect{grid-column:1/-1;width:100%}.tabs{max-width:100%;white-space:nowrap}.field input,.field select,.field textarea{font-size:16px}.modalback{padding:8px}.modal{max-height:92vh;padding:14px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 @media(forced-colors:active){.tab.active,.btn.primary{border:2px solid ButtonText}.pill,.storage-status{border:1px solid ButtonText}}
-/* ===== Versão 3.0 · MARVEL field interface / J.A.R.V.I.S. ===== */
-:root{--bg:#07080b;--panel:#111318;--panel2:#1a1e25;--line:#363c46;--text:#f7f7f8;--muted:#b2b6bf;--gold:#f2f2f2;--red:#e62429;--red2:#a70e1a;--glass:rgba(16,19,24,.94);--glass2:rgba(25,29,36,.88);--shadow:0 16px 42px rgba(0,0,0,.44);--jarvis:#69d7ea}
+
+
+/* ===== Versão 3.0 · MARVEL field interface / A.U.R.A. ===== */
+:root{--bg:#07080b;--panel:#111318;--panel2:#1a1e25;--line:#363c46;--text:#f7f7f8;--muted:#b2b6bf;--gold:#f2f2f2;--red:#e62429;--red2:#a70e1a;--glass:rgba(16,19,24,.94);--glass2:rgba(25,29,36,.88);--shadow:0 16px 42px rgba(0,0,0,.44);--AURA:#69d7ea}
 html{scroll-behavior:smooth;scroll-padding-top:88px}
 body{background:radial-gradient(ellipse at 8% 0%,rgba(230,36,41,.18),transparent 34%),radial-gradient(ellipse at 94% 4%,rgba(105,215,234,.10),transparent 30%),#07080b;color:var(--text)}
 .app{max-width:1640px;padding:clamp(10px,1.8vw,26px)}
@@ -429,11 +459,11 @@ body{background:radial-gradient(ellipse at 8% 0%,rgba(230,36,41,.18),transparent
 .brand h1{font-size:clamp(15px,1.5vw,21px);letter-spacing:.09em}.brand p{color:#c7d4da;letter-spacing:.04em}
 .card{background:linear-gradient(145deg,rgba(24,27,33,.97),rgba(12,14,18,.98));border:1px solid rgba(235,240,246,.12);border-radius:13px;box-shadow:0 12px 32px rgba(0,0,0,.33);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
 .card h2{color:#fff;font-size:clamp(15px,1.25vw,18px);letter-spacing:.005em}.card h3{color:#ff686d}
-.eyebrow,.goldtext,.metric strong,.sourcefoot{color:var(--jarvis)}
+.eyebrow,.goldtext,.metric strong,.sourcefoot{color:var(--AURA)}
 .btn{border:1px solid #464c57;border-radius:8px;background:linear-gradient(180deg,#292d35,#181b21);color:#f6f7f9;box-shadow:0 2px 5px #0005}.btn:hover{border-color:var(--red);background:#3a2024}.btn.primary{background:linear-gradient(135deg,#e62429,#9d101b);border-color:#fb565c;color:#fff;box-shadow:0 6px 18px #e6242930}.btn.danger{border-color:#a8343b;background:#401c22;color:#ffc4c7}
 .tabs{background:rgba(9,11,15,.96);border:1px solid #383e49;border-radius:11px;padding:7px;box-shadow:0 8px 24px #0008;backdrop-filter:blur(14px)}
 .tab{color:#bac0c9;border-radius:7px}.tab.active{color:#fff;background:linear-gradient(120deg,#a80e19,#e62429);box-shadow:inset 0 -2px #fff6,0 4px 12px #e6242933}
-.field label{color:#d0d4db}.field input,.field select,.field textarea,.control,.toolbar input,.toolbar select,.charselect{border-color:#3c424d;background:#0c0e12;color:#fafafa;border-radius:8px}.field input:focus,.field select:focus,.field textarea:focus,.toolbar input:focus,.toolbar select:focus{border-color:var(--jarvis);box-shadow:0 0 0 3px #69d7ea20}
+.field label{color:#d0d4db}.field input,.field select,.field textarea,.control,.toolbar input,.toolbar select,.charselect{border-color:#3c424d;background:#0c0e12;color:#fafafa;border-radius:8px}.field input:focus,.field select:focus,.field textarea:focus,.toolbar input:focus,.toolbar select:focus{border-color:var(--AURA);box-shadow:0 0 0 3px #69d7ea20}
 .pill{background:#20242b;border-color:#4a505a;color:#ecedf0}.pill.ok{border-color:#38866f;color:#a9f0d5}.pill.warn{border-color:#98742d;color:#f5d990}.pill.bad{border-color:#a84349;color:#ffc1c5}
 .stat,.resource,.catalog-item,.listitem{background:#101319;border-color:#383e48}.stat .v{color:#fff}.stat .k{color:#aab2bd}
 .mechanics-card{background:radial-gradient(ellipse at 95% 0,rgba(230,36,41,.20),transparent 48%),linear-gradient(155deg,#20242b,#101318 75%);border-color:rgba(230,36,41,.55)}
@@ -444,25 +474,27 @@ body{background:radial-gradient(ellipse at 8% 0%,rgba(230,36,41,.18),transparent
 .hero-identity-card .hero-image-preview .default-portrait{width:100%;height:160px;max-height:160px}
 .hero-identity-copy{padding:4px 8px}.hero-identity-heading h2{font-size:clamp(21px,2.5vw,32px)}
 .gallery-grid{grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:9px}.gallery-item img,.gallery-item video{max-height:150px;object-fit:contain}
-.power-filter-settings{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:-3px 0 12px;padding:9px 11px;border:1px solid #343b45;border-left:3px solid var(--jarvis);border-radius:8px;background:#0c1116}.power-filter-settings .switch{color:#ecf2f4;font-weight:650}.power-filter-settings input{accent-color:var(--red);width:17px;height:17px}
+.power-filter-settings{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:-3px 0 12px;padding:9px 11px;border:1px solid #343b45;border-left:3px solid var(--AURA);border-radius:8px;background:#0c1116}.power-filter-settings .switch{color:#ecf2f4;font-weight:650}.power-filter-settings input{accent-color:var(--red);width:17px;height:17px}
 .power-actions{justify-items:end;min-width:118px}
-.jarvis-footnotes{display:grid;gap:5px;margin-top:14px;padding:10px 12px 9px;border-top:1px solid rgba(105,215,234,.3);border-left:2px solid rgba(105,215,234,.65);background:linear-gradient(90deg,rgba(30,65,72,.16),rgba(8,12,16,.18));color:#b8c6ca;font-size:11px;line-height:1.5;text-align:left}
-.jarvis-footnotes-title{font-size:9px;font-weight:850;letter-spacing:.14em;text-transform:uppercase;color:var(--jarvis)}.jarvis-footnotes p,.jarvis-footnotes .sourcefoot,.jarvis-footnotes .size-reference,.jarvis-footnotes .notice{margin:0;font-size:11px}.jarvis-footnotes .size-reference{border-left:0;padding:0;background:none}
+.AURA-footnotes{display:grid;gap:5px;margin-top:14px;padding:10px 12px 9px;border-top:1px solid rgba(105,215,234,.3);border-left:2px solid rgba(105,215,234,.65);background:linear-gradient(90deg,rgba(30,65,72,.16),rgba(8,12,16,.18));color:#b8c6ca;font-size:11px;line-height:1.5;text-align:left}
+.AURA-footnotes-title{font-size:9px;font-weight:850;letter-spacing:.14em;text-transform:uppercase;color:var(--AURA)}.AURA-footnotes p,.AURA-footnotes .sourcefoot,.AURA-footnotes .size-reference,.AURA-footnotes .notice{margin:0;font-size:11px}.AURA-footnotes .size-reference{border-left:0;padding:0;background:none}
 .notice.info{border-color:#326574;background:#10242a;color:#b7eaf0}.notice.success{border-color:#39765d;background:#142920;color:#b2ebca}
 .tablewrap{border-color:#3d434e}table{min-width:540px}th{background:#191e25;color:#9fe8f2}td{border-color:#303640}
-.section-guide{background:rgba(8,12,16,.96);border-color:#34424a}.section-guide a{background:#171c22;border-color:#38424a;color:#d5e8eb}.section-guide .guide-label{color:var(--jarvis)}
+.section-guide{background:rgba(8,12,16,.96);border-color:#34424a}.section-guide a{background:#171c22;border-color:#38424a;color:#d5e8eb}.section-guide .guide-label{color:var(--AURA)}
 .footer{color:#8d949d}.site-footer{border-top:1px solid #373d46}
-button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--jarvis);outline-offset:2px}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--AURA);outline-offset:2px}
 @media(max-width:900px){.top{align-items:flex-start}.hero-identity-card{grid-template-columns:minmax(115px,150px) minmax(0,1fr)}.mechanics-card{grid-column:span 12}.grid>.span-8,.grid>.span-7,.grid>.span-6,.grid>.span-5,.grid>.span-4,.grid>.span-3{grid-column:span 12}}
-@media(max-width:650px){html{scroll-padding-top:12px}.app{padding:8px}.top{display:grid;gap:11px;padding:11px}.brand{min-width:0}.brand h1{font-size:15px}.brand p{font-size:10px}.topactions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.topactions .storage-status,.topactions .charselect{grid-column:1/-1;justify-content:center;width:100%}.topactions .btn{font-size:11px;min-height:38px;padding:7px 5px}.tabs{position:sticky;top:0;z-index:40;overflow-x:auto;flex-wrap:nowrap;max-width:100%;margin:0 0 12px;border-radius:9px}.tab{font-size:11px;padding:8px 10px}.grid{gap:8px}.card{padding:11px;border-radius:11px}.hero-identity-card{grid-template-columns:116px minmax(0,1fr);gap:9px;padding:10px;align-items:start}.hero-identity-card .hero-image-preview,.hero-identity-card .hero-image-preview img,.hero-identity-card .hero-image-preview .default-portrait{width:116px;height:130px;min-height:130px;max-height:130px}.hero-identity-copy{padding:0}.hero-identity-heading{gap:5px}.hero-identity-heading h2{font-size:19px}.hero-quickfacts{gap:4px!important}.hero-quickfacts>*{font-size:10px;padding:4px 6px!important}.gallery-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.gallery-item{padding:5px}.gallery-item img{max-height:110px}.toolbar{display:grid;grid-template-columns:1fr;gap:7px}.toolbar input,.toolbar select{width:100%;min-width:0;font-size:16px}.power-filter-settings{display:grid;gap:5px}.power-filter-settings .switch{align-items:flex-start}.catalog{max-height:60vh}.catalog-item{grid-template-columns:minmax(0,1fr) auto;gap:7px;padding:8px}.power-actions{min-width:88px}.catalog-item .meta{overflow-wrap:anywhere}.formgrid{gap:8px}.f2,.f3,.f4,.f6,.f8{grid-column:span 6}.f12{grid-column:span 12}.statrow{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.stat{padding:7px 4px}.stat .v{font-size:20px}.stat input{width:58px;font-size:17px}.tablewrap{max-width:100%}.modalback{padding:6px}.modal{max-height:94dvh;padding:12px;width:100%}.section-guide{position:relative;top:auto;margin:0 0 9px;padding:7px}.section-guide a{font-size:10px}.jarvis-footnotes{padding:8px 9px;margin-top:10px}.statusgrid{grid-template-columns:1fr 1fr}}
+@media(max-width:650px){html{scroll-padding-top:12px}.app{padding:8px}.top{display:grid;gap:11px;padding:11px}.brand{min-width:0}.brand h1{font-size:15px}.brand p{font-size:10px}.topactions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.topactions .storage-status,.topactions .charselect{grid-column:1/-1;justify-content:center;width:100%}.topactions .btn{font-size:11px;min-height:38px;padding:7px 5px}.tabs{position:sticky;top:0;z-index:40;overflow-x:auto;flex-wrap:nowrap;max-width:100%;margin:0 0 12px;border-radius:9px}.tab{font-size:11px;padding:8px 10px}.grid{gap:8px}.card{padding:11px;border-radius:11px}.hero-identity-card{grid-template-columns:116px minmax(0,1fr);gap:9px;padding:10px;align-items:start}.hero-identity-card .hero-image-preview,.hero-identity-card .hero-image-preview img,.hero-identity-card .hero-image-preview .default-portrait{width:116px;height:130px;min-height:130px;max-height:130px}.hero-identity-copy{padding:0}.hero-identity-heading{gap:5px}.hero-identity-heading h2{font-size:19px}.hero-quickfacts{gap:4px!important}.hero-quickfacts>*{font-size:10px;padding:4px 6px!important}.gallery-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.gallery-item{padding:5px}.gallery-item img{max-height:110px}.toolbar{display:grid;grid-template-columns:1fr;gap:7px}.toolbar input,.toolbar select{width:100%;min-width:0;font-size:16px}.power-filter-settings{display:grid;gap:5px}.power-filter-settings .switch{align-items:flex-start}.catalog{max-height:60vh}.catalog-item{grid-template-columns:minmax(0,1fr) auto;gap:7px;padding:8px}.power-actions{min-width:88px}.catalog-item .meta{overflow-wrap:anywhere}.formgrid{gap:8px}.f2,.f3,.f4,.f6,.f8{grid-column:span 6}.f12{grid-column:span 12}.statrow{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.stat{padding:7px 4px}.stat .v{font-size:20px}.stat input{width:58px;font-size:17px}.tablewrap{max-width:100%}.modalback{padding:6px}.modal{max-height:94dvh;padding:12px;width:100%}.section-guide{position:relative;top:auto;margin:0 0 9px;padding:7px}.section-guide a{font-size:10px}.AURA-footnotes{padding:8px 9px;margin-top:10px}.statusgrid{grid-template-columns:1fr 1fr}}
 @media(max-width:380px){.hero-identity-card{grid-template-columns:92px minmax(0,1fr)}.hero-identity-card .hero-image-preview,.hero-identity-card .hero-image-preview img,.hero-identity-card .hero-image-preview .default-portrait{width:92px;height:112px;min-height:112px;max-height:112px}.hero-identity-heading h2{font-size:17px}.topactions .btn{font-size:10px}.catalog-item{grid-template-columns:1fr}.power-actions{justify-items:start;display:flex;flex-direction:row;flex-wrap:wrap}.f2,.f3,.f4,.f6,.f8{grid-column:span 12}}
 @media(hover:none){.btn:hover{transform:none;filter:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important}}
-@media(forced-colors:active){.tab.active,.btn.primary,.jarvis-footnotes{border:1px solid ButtonText}}
-@media print{body{background:#fff;color:#111}.top,.tabs{position:static;box-shadow:none}.jarvis-footnotes{background:#fff;color:#333;border-color:#777}.jarvis-footnotes-title{color:#222}.hero-identity-card{background:#fff!important}.hero-identity-card .hero-image-preview{height:100px;min-height:100px}.hero-identity-card .hero-image-preview img{height:100px}}
+@media(forced-colors:active){.tab.active,.btn.primary,.AURA-footnotes{border:1px solid ButtonText}}
+@media print{body{background:#fff;color:#111}.top,.tabs{position:static;box-shadow:none}.AURA-footnotes{background:#fff;color:#333;border-color:#777}.AURA-footnotes-title{color:#222}.hero-identity-card{background:#fff!important}.hero-identity-card .hero-image-preview{height:100px;min-height:100px}.hero-identity-card .hero-image-preview img{height:100px}}
+
 </style>
-<style id="jarvis-redesign-v4">
-/* J.A.R.V.I.S. · interface v4 — camada visual sem alterar dados ou lógica */
+
+<style id="AURA-redesign-v4">
+/* A.U.R.A. · interface v4 — camada visual sem alterar dados ou lógica */
 :root{--bg:#070d16;--panel:#101b2a;--panel2:#152438;--line:#2a4058;--text:#edf4fb;--muted:#9eafc2;--gold:#e8bd68;--accent:#64c8d7;--glass:rgba(15,27,42,.94);--shadow:0 18px 48px rgba(0,0,0,.30)}
 html{scroll-behavior:smooth}body{background:radial-gradient(ellipse at 70% -20%,rgba(55,111,142,.22),transparent 45%),linear-gradient(145deg,#070d16,#0b1421 58%,#080e18);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
 .app{max-width:none;width:auto;margin:0 0 0 244px;padding:26px clamp(18px,2.5vw,42px) 40px}
@@ -471,9 +503,9 @@ html{scroll-behavior:smooth}body{background:radial-gradient(ellipse at 70% -20%,
 .brand h1{font-size:clamp(17px,1.6vw,23px);letter-spacing:.12em}.brand p{font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:#91a9bc}
 .topactions{justify-content:flex-end}.btn{border-radius:10px;border-color:#36516a;background:#17283b;color:var(--text);transition:transform .18s,border-color .18s,background .18s}.btn:hover{transform:translateY(-1px);border-color:var(--accent);background:#1b3449}.btn.primary{background:linear-gradient(135deg,#24546a,#18384e);border-color:#43849a;color:#f4fbff}
 .tabs{position:fixed;z-index:50;left:14px;top:14px;bottom:14px;width:210px;display:flex;flex-direction:column;align-items:stretch;gap:5px;overflow-y:auto;overflow-x:hidden;padding:14px 10px;margin:0;border:1px solid rgba(126,163,190,.20);border-radius:18px;background:rgba(8,17,28,.96);box-shadow:0 18px 55px rgba(0,0,0,.42);backdrop-filter:blur(18px)}
-.tabs:before{content:"J.A.R.V.I.S.  /  MENU";display:block;padding:6px 10px 13px;color:var(--gold);font-size:10px;font-weight:900;letter-spacing:.16em;border-bottom:1px solid rgba(126,163,190,.18);margin-bottom:5px}
+.tabs:before{content:"A.U.R.A.  /  MENU";display:block;padding:6px 10px 13px;color:var(--gold);font-size:10px;font-weight:900;letter-spacing:.16em;border-bottom:1px solid rgba(126,163,190,.18);margin-bottom:5px}
 .tab{width:100%;text-align:left;white-space:normal;padding:10px 12px;border:1px solid transparent;border-radius:9px;color:#a9bbce;font-size:12px;font-weight:750;line-height:1.25;transition:.18s}.tab:hover{color:#fff;background:#14263a;border-color:#263f58}.tab.active{color:#fff;background:linear-gradient(100deg,rgba(42,100,122,.62),rgba(24,48,70,.82));border-color:rgba(100,200,215,.34);box-shadow:inset 3px 0 var(--gold)}
-.view{animation:jarvisEnter .22s ease-out}.view.active{display:block}@keyframes jarvisEnter{from{opacity:.55;transform:translateY(5px)}to{opacity:1;transform:none}}
+.view{animation:AURAEnter .22s ease-out}.view.active{display:block}@keyframes AURAEnter{from{opacity:.55;transform:translateY(5px)}to{opacity:1;transform:none}}
 .card{background:linear-gradient(145deg,rgba(19,34,51,.98),rgba(12,23,37,.98));border:1px solid rgba(119,153,181,.22);border-radius:16px;padding:clamp(14px,1.4vw,22px);box-shadow:0 12px 34px rgba(0,0,0,.20);min-width:0}.card h2{font-size:clamp(16px,1.3vw,20px);letter-spacing:.015em;color:#f2f7fc}.card h3{color:#dce9f3}.eyebrow{color:var(--accent);font-size:10px;font-weight:850;letter-spacing:.15em;text-transform:uppercase}.pill{border:1px solid rgba(232,189,104,.35);background:rgba(232,189,104,.08);color:#f1cf8a;border-radius:999px}
 .grid{gap:14px}.formgrid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:12px}.field{min-width:0;display:flex;flex-direction:column;gap:6px}.field label{font-size:11px;font-weight:800;letter-spacing:.035em;color:#b8c9d9}.field input,.field select,.field textarea,.control{width:100%;max-width:100%;min-width:0;box-sizing:border-box;border:1px solid #304860;border-radius:9px;background:#0a1624;color:#edf4fb;padding:9px 11px;outline:none;box-shadow:inset 0 1px 2px rgba(0,0,0,.16);transition:border-color .16s,box-shadow .16s}.field input:focus,.field select:focus,.field textarea:focus{border-color:#58b7c9;box-shadow:0 0 0 3px rgba(88,183,201,.12)}.field textarea{resize:vertical;min-height:90px;line-height:1.5}.field input::placeholder,.field textarea::placeholder{color:#71869a}.field.f2{grid-column:span 2}.field.f3{grid-column:span 3}.field.f4{grid-column:span 4}.field.f5{grid-column:span 5}.field.f6{grid-column:span 6}.field.f7{grid-column:span 7}.field.f8{grid-column:span 8}.field.f9{grid-column:span 9}.field.f12{grid-column:span 12}
 .form-divider{display:flex;align-items:center;gap:12px;margin:0 0 14px;padding:0 0 10px;border-bottom:1px solid rgba(112,151,181,.24);color:var(--gold);font-size:11px;font-weight:900;letter-spacing:.10em;text-transform:uppercase}.form-divider:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,rgba(232,189,104,.28),transparent)}
@@ -495,12 +527,13 @@ html{scroll-behavior:smooth}body{background:radial-gradient(ellipse at 70% -20%,
 @media(max-width:760px){.app{margin:0;padding:10px}.tabs{position:sticky;top:6px;bottom:auto;left:auto;width:100%;height:auto;max-height:none;flex-direction:row;align-items:center;overflow-x:auto;overflow-y:hidden;padding:7px;margin:0 0 12px;border-radius:12px}.tabs:before{display:none}.tab{width:auto;flex:0 0 auto;text-align:center;white-space:nowrap;padding:9px 11px}.top{min-height:0;padding:13px;margin-bottom:12px}.topactions{width:100%}.grid{gap:9px}.card{padding:13px}#view-biography .card>div:has(>.form-divider){padding:12px;margin-top:12px}#view-costume .costume-layout{grid-template-columns:1fr}}
 @media(max-width:560px){.formgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.field.f2,.field.f3,.field.f4,.field.f5,.field.f6,.field.f7,.field.f8,.field.f9{grid-column:span 1}.field.f12{grid-column:1/-1}#view-biography .card>div:has(>.form-divider) .formgrid{grid-template-columns:repeat(2,minmax(0,1fr))}#view-biography .card>div:has(>.form-divider) .field.f12{grid-column:1/-1}#view-biography .card>div:has(>.form-divider) .field textarea{min-height:100px}.brand h1{font-size:16px}.topactions .btn{flex:1 1 auto}}
 @media(prefers-reduced-motion:reduce){.view{animation:none}*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+
 </style>
 </head>
 <body>
 <div class="app">
 <header class="top">
-  <div class="brand"><div class="mark">M</div><div><h1>MARVEL MULTIVERSE RPG</h1><p>INTERFACE TÁTICA · STARK INDUSTRIES · J.A.R.V.I.S. · MARVEL MULTIVERSE RPG</p></div></div>
+  <div class="brand"><div class="mark">M</div><div><h1>MARVEL MULTIVERSE RPG</h1><p>INTERFACE TÁTICA · STARK INDUSTRIES · A.U.R.A. · MARVEL MULTIVERSE RPG</p></div></div>
   <div class="topactions no-print"><span id="storageStatus" class="storage-status" role="status" aria-live="polite">Carregando dados…</span><select class="charselect" id="characterSelect" aria-label="Personagem ativo"></select><button class="btn" id="newCharacter">＋ Personagem</button><button class="btn" id="duplicateCharacter">Duplicar</button><button class="btn danger" id="deleteCharacter">Excluir</button><button class="btn" id="exportCharacter">Exportar</button><button class="btn" id="exportAll">Backup geral</button><button class="btn" id="importButton">Importar</button><input id="importFile" type="file" accept="application/json,.json" class="hide" aria-label="Selecionar arquivo JSON para importar"><button class="btn" id="printButton">Imprimir ficha, biografia e passivas</button></div>
 </header>
 <div class="nav-shell no-print"><button type="button" class="nav-toggle" id="navToggle" aria-expanded="true" aria-controls="tabs">☰ Navegação <span id="navToggleLabel">Recolher</span></button><nav class="tabs no-print" id="tabs" aria-label="Abas da ficha">
@@ -521,6 +554,7 @@ html{scroll-behavior:smooth}body{background:radial-gradient(ellipse at 70% -20%,
   <button class="tab" data-view="database">Banco de Dados</button>
   <button class="tab" data-view="audit">Auditoria</button>
 </nav></div>
+
 <section class="view active" id="view-character">
   <div class="card span-12 hero-identity-card">
     <div id="heroImagePreview" class="hero-image-preview"><div class="placeholder">SEM IMAGEM</div><div><strong>Imagem do personagem</strong><div class="tiny muted">O retrato ou traje principal aparece aqui quando você adicionar imagens no Dossiê.</div></div></div>
@@ -632,9 +666,14 @@ html{scroll-behavior:smooth}body{background:radial-gradient(ellipse at 70% -20%,
       <div class="notice" style="margin-top:12px">A troca de escolhas de poder por pontos de atributo ou Traits é aplicada 1:1. A ficha não permite usar a mesma escolha duas vezes.</div>
     </div>
     <div class="card span-12"><div class="row between"><div><div class="eyebrow">Validação dinâmica</div><h2>Problemas e avisos do personagem</h2></div><button class="btn small" id="goAudit">Abrir auditoria</button></div><div id="characterWarnings" class="list"></div></div>
+
   </div>
 </section>
+
+
+
 <section class="view" id="view-identity">
+
 <div class="card span-12">
   <div class="row between">
     <div>
@@ -643,112 +682,144 @@ html{scroll-behavior:smooth}body{background:radial-gradient(ellipse at 70% -20%,
     </div>
     <span class="pill" id="costumeCount">0 trajes</span>
   </div>
+
   <div class="costume-layout">
+
     <!-- COLUNA ESQUERDA: CADASTRO -->
     <div class="costume-column">
+
       <div class="formgrid" id="costumeForm">
+
         <div class="field f12">
           <label>Nome do traje</label>
           <input id="costumeName" placeholder="Ex.: Armadura Mark..."/>
         </div>
+
         <div class="field f12">
           <label>Imagem / URL</label>
           <input id="costumeImage" placeholder="https://..."/>
         </div>
+
         <div class="field f12">
           <label>Enviar imagem do traje</label>
           <input id="costumeImageFile" type="file" accept="image/*"/>
         </div>
+
         <div class="field f12">
           <label>Material e composição</label>
           <input id="costumeMaterial" placeholder="Liga metálica, tecido, simbionte..."/>
         </div>
+
         <div class="field f12">
           <label>Fabricante / criador</label>
           <input id="costumeMaker" placeholder="Pessoa, organização ou origem"/>
         </div>
+
         <div class="field f12">
           <label>Resistências e proteções</label>
           <input id="costumeResistances" placeholder="Ex.: resistência térmica, balística..."/>
         </div>
+
         <div class="field f12">
           <label>Vulnerabilidades e limitações</label>
           <input id="costumeLimitations" placeholder="Ex.: sobrecarga, fraqueza a..."/>
         </div>
+
         <div class="field f12">
           <label>Tecnologia e recursos especiais</label>
           <input id="costumeTech" placeholder="Sensores, camuflagem, comunicação..."/>
         </div>
+
         <div class="field f12">
           <label>Descrição visual e observações</label>
           <textarea id="costumeDescription" rows="3"
             placeholder="Aparência, peças, limitações e contexto."></textarea>
         </div>
+
       </div>
     </div>
+
     <!-- COLUNA DIREITA: BÔNUS -->
     <div class="costume-column costume-bonus-column">
+
       <div class="form-divider">
         Bônus mecânicos opcionais
       </div>
+
       <div class="formgrid">
+
         <div class="field f6">
           <label>Corpo a Corpo</label>
           <input id="costumeMelee" type="number" value="0"/>
         </div>
+
         <div class="field f6">
           <label>Agilidade</label>
           <input id="costumeAgility" type="number" value="0"/>
         </div>
+
         <div class="field f6">
           <label>Resiliência</label>
           <input id="costumeResilience" type="number" value="0"/>
         </div>
+
         <div class="field f6">
           <label>Vigilância</label>
           <input id="costumeVigilance" type="number" value="0"/>
         </div>
+
         <div class="field f6">
           <label>Ego</label>
           <input id="costumeEgo" type="number" value="0"/>
         </div>
+
         <div class="field f6">
           <label>Lógica</label>
           <input id="costumeLogic" type="number" value="0"/>
         </div>
+
         <div class="field f6">
           <label>Bônus Saúde máxima</label>
           <input id="costumeHealth" type="number" value="0"/>
         </div>
+
         <div class="field f6">
           <label>Bônus Foco máximo</label>
           <input id="costumeFocus" type="number" value="0"/>
         </div>
+
         <div class="field f6">
           <label>Redução de dano</label>
           <input id="costumeDR" min="0" type="number" value="0"/>
         </div>
+
         <div class="field f6">
           <label>Bônus deslocamento</label>
           <input id="costumeSpeed" type="number" value="0"/>
         </div>
+
         <div class="field f6">
           <label>Bônus iniciativa</label>
           <input id="costumeInitiative" type="number" value="0"/>
         </div>
+
         <div class="field f6">
           <label>Redução de dano ao Foco</label>
           <input id="costumeFocusDR" min="0" type="number" value="0"/>
         </div>
+
       </div>
+
       <div class="costume-footnote">
         <strong>Nota de rodapé · Regras de aplicação</strong>
         Os bônus mecânicos são opcionais e não alteram os valores-base.
         Só entram nos cálculos quando o traje está vestido, o efeito
         está habilitado e a aprovação do Narrador foi marcada.
       </div>
+
     </div>
   </div>
+
   <!-- AÇÕES -->
   <div class="quick-actions" style="margin-top:12px">
     <button class="btn primary" id="addCostume" type="button">
@@ -758,24 +829,32 @@ html{scroll-behavior:smooth}body{background:radial-gradient(ellipse at 70% -20%,
       Limpar formulário
     </button>
   </div>
+
   <div class="barline"></div>
+
   <div class="row between">
     <h3>Traje atualmente vestido</h3>
     <span class="pill" id="equippedCostumeLabel">Nenhum</span>
   </div>
+
   <div class="notice info" id="costumeBonusSummary">
     Nenhum bônus de traje aplicado. Os valores-base permanecem intactos.
   </div>
+
   <div id="costumeList"></div>
+
   <div class="costume-general-footnote">
     <strong>Nota:</strong> É possível cadastrar vários trajes, mas somente
     um pode estar vestido por vez.
   </div>
 </div>
 </section>
+
 <section class="view" id="view-biography">
   <div class="grid">
+
     <div class="card span-12">
+
       <!-- CABEÇALHO -->
       <div class="row between">
         <div>
@@ -784,35 +863,44 @@ html{scroll-behavior:smooth}body{background:radial-gradient(ellipse at 70% -20%,
         </div>
         <span class="pill">Arquivo narrativo</span>
       </div>
+
       <p class="section-lead tiny">
         Registro completo de identidade, cronologia, origem, personalidade,
         história e referências visuais do personagem.
       </p>
+
       <div class="identity-summary" id="identitySummary"></div>
+
       <!-- 01 · IDENTIDADE E CRONOLOGIA -->
       <div>
         <div class="form-divider">01 · Identidade e cronologia</div>
+
         <div class="formgrid">
           <div class="field f3">
             <label>Idade cronológica (anos)</label>
             <input data-field="age" type="number" min="0" step="1" placeholder="Ex.: 24"/>
           </div>
+
           <div class="field f3">
             <label>Idade subjetiva / mental</label>
             <input data-field="subjectiveAge" type="number" min="0" step="1" placeholder="Automática se aplicável"/>
           </div>
+
           <div class="field f3">
             <label>Idade aparente</label>
             <input data-field="apparentAge" placeholder="Ex.: 30 anos"/>
           </div>
+
           <div class="field f3">
             <label>Data de nascimento</label>
             <input data-field="birthDate" placeholder="DD/MM/AAAA ou data aproximada"/>
           </div>
+
           <div class="field f4">
             <label>Status na campanha</label>
             <input data-field="characterStatus" placeholder="Ativo, desaparecido, aposentado..."/>
           </div>
+
           <div class="field f4">
             <label class="checkline">
               <input data-field="missedFourYears" type="checkbox"/>
@@ -820,14 +908,17 @@ html{scroll-behavior:smooth}body{background:radial-gradient(ellipse at 70% -20%,
             </label>
             <small class="muted">Marque apenas se esteve ausente durante todo o período relevante.</small>
           </div>
+
           <div class="field f4">
             <label>Tempo ausente / deslocado</label>
             <input data-field="absenceDuration" placeholder="Ex.: 4 anos, 8 meses"/>
           </div>
+
           <div class="field f12">
             <label>Observações cronológicas</label>
             <input data-field="ageNotes" placeholder="Ex.: envelhecimento suspenso"/>
           </div>
+
           <div class="field f12">
             <div class="notice info" id="ageRuleNotice" aria-live="polite">
               A idade subjetiva é calculada apenas quando a ausência de quatro anos está marcada e o campo manual está vazio. Não há alteração mecânica.
@@ -835,154 +926,190 @@ html{scroll-behavior:smooth}body{background:radial-gradient(ellipse at 70% -20%,
           </div>
         </div>
       </div>
+
       <!-- 02 · ORIGEM E LOCALIZAÇÃO -->
       <div>
         <div class="form-divider">02 · Terras e localização</div>
+
         <div class="formgrid">
           <div class="field f6">
             <label>Terra original / realidade de origem</label>
             <input data-field="originEarth" placeholder="Ex.: Terra-579, Battleworld, dimensão..."/>
           </div>
+
           <div class="field f6">
             <label>Local de origem / nascimento</label>
             <input data-field="birthplace" placeholder="Cidade, país, planeta ou dimensão"/>
           </div>
+
           <div class="field f6">
             <label>Local de criação</label>
             <input data-field="raisedIn" placeholder="Onde cresceu ou foi formado"/>
           </div>
+
           <div class="field f6">
             <label>Localização atual na campanha</label>
             <input data-field="currentLocation" placeholder="Atualize sem modificar o histórico"/>
           </div>
+
           <div class="field f12">
             <label>Histórico de deslocamentos entre Terras e localidades</label>
             <textarea data-field="locationHistory" rows="4" placeholder="Registre mudanças de universo, dimensões, cidades, bases e períodos."></textarea>
           </div>
         </div>
       </div>
+
       <!-- 03 · INSPIRAÇÕES -->
       <div>
         <div class="form-divider">03 · Super-herói favorito e inspirações</div>
+
         <div class="formgrid">
           <div class="field f4">
             <label>Super-herói favorito</label>
             <input data-field="favoriteHero" placeholder="Nome do herói"/>
           </div>
+
           <div class="field f4">
             <label>Universo / versão</label>
             <input data-field="favoriteHeroVersion" placeholder="Ex.: Terra-616, MCU..."/>
           </div>
+
           <div class="field f4">
             <label>O que admira nesse herói?</label>
             <input data-field="favoriteHeroAdmiration" placeholder="Qualidade ou atitude admirada"/>
           </div>
+
           <div class="field f6">
             <label>Motivo de ser o favorito</label>
             <textarea data-field="favoriteHeroReason" rows="3" placeholder="Uma lembrança, história, escolha ou ideal."></textarea>
           </div>
+
           <div class="field f6">
             <label>Influência na personalidade e nas escolhas</label>
             <textarea data-field="favoriteHeroInfluence" rows="3" placeholder="Como essa inspiração afeta a visão de mundo?"></textarea>
           </div>
         </div>
+
         <p class="muted tiny">
           O super-herói favorito é uma informação narrativa. Não concede bônus,
           poderes ou vantagens automaticamente.
         </p>
       </div>
+
       <!-- 04 · DESCRIÇÃO AMPLIADA -->
       <div>
         <div class="form-divider">04 · Descrição ampliada</div>
+
         <div class="formgrid">
           <div class="field f12">
             <label>Descrição geral</label>
             <textarea data-field="generalDescription" rows="5" placeholder="Resumo livre do personagem, conceito e impressão geral."></textarea>
           </div>
+
           <div class="field f6">
             <label>Comportamento</label>
             <textarea data-field="behavior" rows="4" placeholder="Como age em situações comuns, tensão ou conflito."></textarea>
           </div>
+
           <div class="field f6">
             <label>Maneirismos e hábitos</label>
             <textarea data-field="mannerisms" rows="4" placeholder="Gestos, rotinas, hábitos e pequenos padrões."></textarea>
           </div>
+
           <div class="field f6">
             <label>Voz e forma de falar</label>
             <textarea data-field="voice" rows="4" placeholder="Ritmo, vocabulário, tom e particularidades."></textarea>
           </div>
+
           <div class="field f6">
             <label>Medos e conflitos</label>
             <textarea data-field="fears" rows="4" placeholder="Conflitos internos, limites e receios."></textarea>
           </div>
+
           <div class="field f6">
             <label>Gostos e interesses</label>
             <textarea data-field="interests" rows="4" placeholder="Preferências, hobbies e curiosidades."></textarea>
           </div>
+
           <div class="field f6">
             <label>Observações adicionais</label>
             <textarea data-field="extraBiography" rows="4" placeholder="Informações que não se encaixam nos demais campos."></textarea>
           </div>
         </div>
       </div>
+
       <!-- 05 · HISTÓRIA E INTERPRETAÇÃO -->
       <div>
         <div class="form-divider">05 · História e interpretação</div>
+
         <div class="formgrid">
           <div class="field f6">
             <label>Aparência</label>
             <textarea data-field="appearance" rows="4" placeholder="Características físicas e visuais."></textarea>
           </div>
+
           <div class="field f6">
             <label>Personalidade</label>
             <textarea data-field="personality" rows="4" placeholder="Traços de personalidade e interpretação."></textarea>
           </div>
+
           <div class="field f6">
             <label>História</label>
             <textarea data-field="history" rows="5" placeholder="Histórico e acontecimentos importantes."></textarea>
           </div>
+
           <div class="field f6">
             <label>Motivações e objetivos</label>
             <textarea data-field="motivation" rows="5" placeholder="O que o personagem busca?"></textarea>
           </div>
+
           <div class="field f6">
             <label>Relações importantes</label>
             <textarea data-field="relationships" rows="4" placeholder="Aliados, família, rivais, mentores..."></textarea>
           </div>
+
           <div class="field f6">
             <label>Observações do jogador / Narrador</label>
             <textarea data-field="notes" rows="4" placeholder="Informações narrativas gerais."></textarea>
           </div>
         </div>
       </div>
+
       <!-- 06 · ANOTAÇÕES PESSOAIS -->
       <div>
         <div class="form-divider">06 · Anotações pessoais</div>
+
         <div class="formgrid">
           <div class="field f4">
             <label>Anotação pessoal 1</label>
             <textarea data-field="userNote1" rows="4" placeholder="Observações livres..."></textarea>
           </div>
+
           <div class="field f4">
             <label>Anotação pessoal 2</label>
             <textarea data-field="userNote2" rows="4" placeholder="Observações livres..."></textarea>
           </div>
+
           <div class="field f4">
             <label>Anotação pessoal 3</label>
             <textarea data-field="userNote3" rows="4" placeholder="Observações livres..."></textarea>
           </div>
         </div>
       </div>
+
       <!-- 07 · GALERIA -->
       <div>
         <div class="form-divider">07 · Galeria de referência visual</div>
+
         <div class="eyebrow">Arquivo visual do personagem</div>
         <h3>Imagens do personagem</h3>
+
         <p class="muted tiny">
           Adicione retratos, corpo inteiro, trajes, formas alternativas
           ou equipamentos. Arquivos enviados são redimensionados e
           comprimidos antes do armazenamento local.
         </p>
+
         <div class="formgrid">
           <div class="field f3">
             <label>Tipo de imagem</label>
@@ -995,44 +1122,54 @@ html{scroll-behavior:smooth}body{background:radial-gradient(ellipse at 70% -20%,
               <option>Outro</option>
             </select>
           </div>
+
           <div class="field f3">
             <label>Traje relacionado</label>
             <select id="galleryCostume">
               <option value="">Nenhum / não se aplica</option>
             </select>
           </div>
+
           <div class="field f6">
             <label>Legenda</label>
             <input id="galleryCaption" placeholder="Ex.: visual civil, armadura..."/>
           </div>
+
           <div class="field f6">
             <label>Imagem por URL</label>
             <input id="galleryUrl" placeholder="https://..."/>
           </div>
+
           <div class="field f6">
             <label>Enviar arquivo de imagem</label>
             <input id="galleryFile" type="file" accept="image/*"/>
           </div>
+
           <div class="field f12">
             <button class="btn primary" id="addGalleryUrl" type="button">
               ＋ Adicionar imagem por URL
             </button>
           </div>
         </div>
+
         <div class="gallery-grid" id="characterGallery" aria-live="polite"></div>
       </div>
+
       <!-- NOTA FINAL -->
       <div>
-        <strong>J.A.R.V.I.S. · Arquivo de personagem</strong>
+        <strong>A.U.R.A. · Arquivo de personagem</strong>
         <p class="muted tiny">
           Este dossiê possui finalidade exclusivamente narrativa e documental.
           Seu conteúdo não modifica automaticamente atributos, Rank,
           poderes, experiência ou cálculos mecânicos.
         </p>
       </div>
+
     </div>
   </div>
 </section>
+
+
 <section class="view" id="view-notes">
   <div class="grid">
     <div class="card span-12">
@@ -1063,6 +1200,7 @@ html{scroll-behavior:smooth}body{background:radial-gradient(ellipse at 70% -20%,
     </div>
   </div>
 </section>
+
 <section class="view" id="view-inventory">
   <div class="grid">
     <div class="card span-12">
@@ -1081,6 +1219,8 @@ html{scroll-behavior:smooth}body{background:radial-gradient(ellipse at 70% -20%,
     </div>
   </div>
 </section>
+
+
 <section class="view" id="view-creation">
   <div class="grid">
     <div class="card span-6"><div class="eyebrow">Passo 1</div><h2>Origem e pacote</h2><div class="field"><label>Origem principal</label><select id="creationOrigin" data-field="originId"></select></div><div class="field" style="margin-top:10px"><label for="originDescription">Descrição da origem (texto livre do jogador)</label><textarea id="originDescription" data-field="originDescription" rows="4" placeholder="Como recebeu os poderes? Qual é a fonte, contexto, transformação ou evento? Registre aqui a descrição completa da origem escolhida."></textarea></div><div id="originDetail" class="notice info" style="margin-top:10px"></div><div class="barline"></div><h3>Traços e Tags concedidos automaticamente</h3><div id="originPackage" class="list"></div><div class="barline"></div><h3>Poderes associados à origem</h3><p class="muted tiny">Os poderes listados na origem não são gratuitos: as escolhas devem ser contabilizadas primeiro dentro do orçamento total. Clique para adicioná-los.</p><div id="originPowerOptions" class="list"></div><label class="switch" style="margin-top:12px"><input type="checkbox" id="originSecondOK"> O Narrador autorizou origem adicional / exceção compatível</label><label class="switch" style="margin-top:8px"><input type="checkbox" id="originRankToggle"> Aplicar o aumento especial de Rank da origem (quando aplicável)</label><label class="switch" style="margin-top:8px"><input type="checkbox" id="werewolfFormToggle"> Lobisomem transformado (aplica aumento temporário da forma)</label><label class="switch" style="margin-top:8px"><input type="checkbox" id="secondaryMutationToggle"> Aplicar avanço de Rank por Secondary Mutation (somente com Tag Mutant e aprovação do Narrador)</label></div>
@@ -1089,6 +1229,7 @@ html{scroll-behavior:smooth}body{background:radial-gradient(ellipse at 70% -20%,
     <div class="card span-6"><div class="eyebrow">Passo 4</div><h2>Exceções e conteúdo da mesa</h2><div class="formgrid"><div class="field f6"><label>Origem adicional (opcional)</label><select id="secondOrigin"><option value="">Nenhuma</option></select></div><div class="field f6"><label>Autorização</label><select data-field="gmApproval"><option value="Não">Não autorizada</option><option value="Sim">Aprovada pelo Narrador</option></select></div><div class="field f12"><label>Exceções / decisões do Narrador</label><textarea data-field="ruleExceptions" placeholder="Descrever a regra de mesa, quem aprovou e a justificativa."></textarea></div></div><div class="barline"></div><h3>Conteúdo personalizado</h3><p class="muted tiny">Registros de mesa não alteram o catálogo oficial. Descrições são informativas; efeitos mecânicos precisam de validação do Narrador.</p><div class="formgrid"><div class="form-divider">Novo Traço (Trait)</div><div class="field f6"><label>Nome em português</label><input id="customTraitName" placeholder="Ex.: Memória excepcional"></div><div class="field f6"><label>Nome original / inglês</label><input id="customTraitEnglish" placeholder="Ex.: Exceptional Memory"></div><div class="field f6"><label>Classificação</label><select id="customTraitOrigin"><option>Personalizado</option><option>Adaptado</option></select></div><div class="field f6"><label>Descrição / resumo</label><textarea id="customTraitDescription" rows="2" placeholder="O que caracteriza este Traço?"></textarea></div><div class="field f6"><label>Efeito mecânico</label><textarea id="customTraitEffect" rows="2" placeholder="Benefício, limitação ou regra. Não invente regra oficial."></textarea></div><div class="field f6"><label>Descrição pessoal da passiva</label><textarea id="customTraitPassive" rows="2" placeholder="Como se manifesta neste personagem."></textarea></div><div class="field f6"><label>Condições de ativação</label><textarea id="customTraitConditions" rows="2"></textarea></div><div class="field f6"><label>Limitações</label><textarea id="customTraitLimitations" rows="2"></textarea></div><div class="field f12"><label>Observações</label><textarea id="customTraitNotes" rows="2"></textarea></div><div class="field f12"><button class="btn small" id="addCustomTrait" type="button">Registrar Traço personalizado</button></div><div class="form-divider">Nova Tag</div><div class="field f4"><label>Nome em português</label><input id="customTagName" placeholder="Ex.: Deslocado temporal"></div><div class="field f4"><label>Nome original / inglês</label><input id="customTagEnglish" placeholder="Ex.: Time Displaced"></div><div class="field f4"><label>Categoria</label><input id="customTagCategory" placeholder="Origem, vínculo, condição..."></div><div class="field f12"><label>Descrição narrativa / observações</label><textarea id="customTagDescription" rows="2" placeholder="Explique o significado da Tag e seu contexto."></textarea></div><div class="field f12"><button class="btn small" id="addCustomTag" type="button">Registrar Tag personalizada</button></div><div class="field f12"><label for="customTagManagerSearch">Pesquisar Tags personalizadas</label><input id="customTagManagerSearch" placeholder="Buscar por nome, categoria ou descrição..."></div><div class="field f12"><div id="customTagManagerList" class="list"></div></div><div class="form-divider">Outros registros de mesa</div><div class="field f6"><label>Origem personalizada</label><input id="customOriginName" placeholder="Nome da origem"><button class="btn small" id="addCustomOrigin" type="button">Registrar origem de mesa</button></div><div class="field f6"><label>Ocupação personalizada</label><input id="customOccupationName" placeholder="Nome da ocupação"><button class="btn small" id="addCustomOccupation" type="button">Registrar ocupação de mesa</button></div></div></div>
   </div>
 </section>
+
 <section class="view" id="view-annotations">
   <div class="grid"><div class="card span-12">
     <div class="eyebrow">Caderno do personagem</div><h2>Anotações</h2>
@@ -1108,10 +1249,12 @@ html{scroll-behavior:smooth}body{background:radial-gradient(ellipse at 70% -20%,
     </div>
   </div></div>
 </section>
+
+
 <section class="view" id="view-powers">
   <div class="grid">
     <div class="card span-5"><div class="eyebrow">Poderes escolhidos</div><h2>Conjuntos de poderes e progressões</h2><div id="selectedPowers" class="list"></div><div class="barline"></div><div class="metric"><span>Escolhas totais</span><strong id="powerBudget2">4</strong></div><div class="metric"><span>Escolhas usadas</span><strong id="powerUsed2">0</strong></div><div class="metric"><span>Conjuntos distintos</span><strong id="powerSetsCount">0</strong></div><div class="metric"><span>Bônus temático calculado</span><strong id="themeBonus2">0</strong></div><div class="notice" style="margin-top:10px">Poderes básicos não contam como conjunto. Quando um poder pertence a mais de um conjunto, a ficha registra qual conjunto foi escolhido para a contagem temática.</div><div class="barline"></div><h3>Árvore de pré-requisitos</h3><div id="powerTree" class="list"></div></div>
-    <div class="card span-7"><div class="eyebrow">Catálogo do material carregado</div><h2>Pesquisar e adicionar poderes</h2><div class="toolbar"><input id="powerSearch" placeholder="Nome ou requisito"><select id="powerSetFilter"><option value="">Todos os conjuntos</option></select><select id="powerSourceFilter"><option value="">Todas as fontes</option><option value="Índice do Capítulo 7">Índice do Capítulo 7</option><option value="Livro Básico">Livro Básico (campos detalhados)</option><option value="Apêndice B — Expansões">Apêndice B — Expansões</option></select></div><div class="power-filter-settings"><label class="switch"><input id="eligiblePowerFilter" type="checkbox" checked> Mostrar somente poderes que este personagem pode escolher agora</label><span class="tiny muted">Preferência salva no perfil do navegador · J.A.R.V.I.S.</span></div><div class="row between"><span class="muted tiny" id="powerResultsCount"></span><span class="pill warn">Efeitos não integralmente automatizados</span></div><div class="catalog" id="powerCatalog" style="margin-top:10px"></div></div>
+    <div class="card span-7"><div class="eyebrow">Catálogo do material carregado</div><h2>Pesquisar e adicionar poderes</h2><div class="toolbar"><input id="powerSearch" placeholder="Nome ou requisito"><select id="powerSetFilter"><option value="">Todos os conjuntos</option></select><select id="powerSourceFilter"><option value="">Todas as fontes</option><option value="Índice do Capítulo 7">Índice do Capítulo 7</option><option value="Livro Básico">Livro Básico (campos detalhados)</option><option value="Apêndice B — Expansões">Apêndice B — Expansões</option></select></div><div class="power-filter-settings"><label class="switch"><input id="eligiblePowerFilter" type="checkbox" checked> Mostrar somente poderes que este personagem pode escolher agora</label><span class="tiny muted">Preferência salva no perfil do navegador · A.U.R.A.</span></div><div class="row between"><span class="muted tiny" id="powerResultsCount"></span><span class="pill warn">Efeitos não integralmente automatizados</span></div><div class="catalog" id="powerCatalog" style="margin-top:10px"></div></div>
   
 <div class="card span-12">
  <div class="eyebrow">Criação livre · Conteúdo da campanha</div><h2>Criar poder personalizado</h2>
@@ -1139,6 +1282,8 @@ html{scroll-behavior:smooth}body{background:radial-gradient(ellipse at 70% -20%,
 </div>
 </div>
 </section>
+
+
 <section class="view" id="view-dice20">
   <div class="grid">
     <div class="card span-4"><div class="eyebrow">Teste alternativo · atributo</div><h2>1d12 + atributo + modificador</h2><p class="muted tiny">Rolagem simplificada/opcional da mesa. Não substitui o teste oficial d616.</p><div class="field"><label for="d12Attribute">Atributo</label><select id="d12Attribute"><option value="Melee">Corpo a Corpo (Melee)</option><option value="Agility">Agilidade</option><option value="Resilience">Resiliência</option><option value="Vigilance">Vigilância</option><option value="Ego">Ego</option><option value="Logic">Lógica</option></select><small class="muted">O valor atual do atributo será somado automaticamente.</small></div><div class="formgrid" style="margin-top:8px"><div class="field f6"><label for="d12Modifier">Modificador adicional</label><input id="d12Modifier" type="number" value="0"></div><div class="field f6"><label for="d12Target">NA (opcional)</label><input id="d12Target" type="number" placeholder="Ex.: 12"></div></div><button class="btn primary" id="rollD12" style="margin-top:10px">Rolar 1d12</button><div id="d12Result" class="notice info" style="margin-top:10px">Resultado aparecerá aqui.</div></div>
@@ -1158,6 +1303,8 @@ html{scroll-behavior:smooth}body{background:radial-gradient(ellipse at 70% -20%,
     </div>
   </div>
 </section>
+
+
 <section class="view" id="view-play">
   <div class="grid">
     <div class="card span-6"><div class="eyebrow">Recursos de jogo</div><h2>Saúde, Foco e Karma</h2><div class="statusgrid"><div class="resource"><div class="muted tiny">Saúde atual / máxima</div><div class="number" id="healthNowText">10 / 10</div><input type="number" id="healthCurrent" aria-label="Saúde atual"><div class="health-lost" id="healthLostText">Pontos de Saúde perdidos: 0</div></div><div class="resource"><div class="muted tiny">Foco atual / máximo</div><div class="number" id="focusNowText">10 / 10</div><input type="number" id="focusCurrent" aria-label="Foco atual"><div class="health-lost" id="focusLostText">Pontos de Foco perdidos: 0</div></div><div class="resource"><div class="muted tiny">Karma atual / inicial</div><div class="number" id="karmaNowText">1 / 1</div><input type="number" id="karmaCurrent" aria-label="Karma atual"></div><div class="resource"><div class="muted tiny">Redução de dano à Saúde</div><div class="number" id="damageReductionText">0</div><input type="number" id="damageReduction" min="0" aria-label="Redução de dano manual"></div><div class="resource"><div class="muted tiny">Redução de dano ao Foco</div><div class="number" id="focusReductionText">0</div><div class="tiny muted">Poder Uncanny, se selecionado</div></div></div><div id="healingFactorControl" class="notice info" style="margin-top:10px" hidden><div class="row between"><span id="healingFactorHint">Healing Factor ativo.</span><button type="button" class="btn small" id="applyHealingFactor">Aplicar regeneração</button></div><div class="field" style="margin-top:8px"><label for="healingFactorCombatantName">Combatente associado a esta ficha (para regeneração automática ao fim do turno)</label><input id="healingFactorCombatantName" placeholder="Codinome do personagem"></div></div><div class="row" style="margin-top:10px"><button class="btn small" id="spendKarmaHealth">Karma → Saúde (teste)</button><button class="btn small" id="spendKarmaFocus">Karma → Foco (teste)</button><button class="btn small" id="sleepReset">Registrar descanso / sono</button></div><div class="notice info" style="margin-top:10px">Para recuperação com Karma, use teste de Resiliência ou Vigilância contra NA 10. A recuperação é Dado Marvel × Rank; Sucesso Fantástico dobra o valor. A ação de descanso aplica somente a recuperação resumida cadastrada nesta ficha.</div><div id="resourceConditions" class="list" style="margin-top:10px"></div></div>
@@ -1195,17 +1342,21 @@ html{scroll-behavior:smooth}body{background:radial-gradient(ellipse at 70% -20%,
     <div class="card span-12"><div class="row between"><div><div class="eyebrow">Iniciativa e turnos</div><h2>Ordem de combate</h2></div><div class="row"><button class="btn small" id="addCombatant">＋ Combatente</button><button class="btn small" id="prevTurn">VOLTAR</button><button class="btn small primary" id="nextTurn">PRÓXIMO</button><button class="btn small" id="startRound">Nova rodada</button><button class="btn small danger" id="clearCombat">LIMPAR</button></div></div><div class="toolbar"><input id="combatantName" placeholder="Nome do combatente"><input id="combatantPlayer" placeholder="Jogador (opcional)"><input id="combatantInit" type="number" placeholder="Iniciativa"><select id="combatantStatus"><option value="active">Ativo</option><option value="incapacitated">Incapacitado</option><option value="defeated">Derrotado</option><option value="out">Fora de combate</option></select><label class="switch"><input id="combatantSurprised" type="checkbox"> Surpreso</label><button class="btn small" id="addCombatantConfirm">Adicionar</button></div><div class="turn-spotlight" id="initiativeSpotlight">Nenhum turno iniciado.</div><div id="initiativeTable" class="list"></div><div class="muted tiny" id="roundLabel">Rodada 0 · Nenhum turno iniciado.</div></div>
   </div>
 </section>
+
 <section class="view" id="view-library">
   <div class="grid"><div class="card span-12"><div class="eyebrow">Biblioteca pesquisável</div><h2>Catálogos do PDF e conteúdo de mesa</h2><div class="toolbar"><input id="librarySearch" placeholder="Pesquisar nome, palavra-chave ou página"><select id="libraryType"><option value="origins">Origens / espécies e variantes (41)</option><option value="occupations">Ocupações (18)</option><option value="traits">Traits (68)</option><option value="tags">Tags (62)</option><option value="powers">Poderes selecionáveis no catálogo (389)</option><option value="conditions">Condições (15)</option><option value="profiles">Índice de perfis (128)</option><option value="items">Itens no índice (101)</option><option value="narrativePowers">Poderes narrativos (21 · Narrador)</option><option value="narrativeLimitations">Limitações narrativas (8)</option><option value="custom">Adaptações de mesa</option></select></div><div class="row between"><span id="libraryCount" class="muted tiny"></span><span class="pill warn">Referência resumida · conferir livro original</span></div><div id="libraryResults" class="catalog" style="margin-top:12px"></div></div></div>
 </section>
+
 <section class="view" id="view-campaign">
   <div class="grid">
     <div class="card span-6"><div class="eyebrow">Equipe</div><h2>Equipes e afiliações</h2><div class="field"><label>Equipes e organizações</label><textarea data-field="affiliations" placeholder="Uma por linha; informe o tipo de vínculo."></textarea></div><div class="field"><label>Função dentro da equipe</label><input data-field="teamRole" placeholder="Líder, integrante, consultor..."></div><div class="field"><label>Notas de equipe</label><textarea data-field="teamNotes"></textarea></div><div class="notice info">Este módulo organiza vínculos. Não implementa automaticamente todos os bônus de equipe, manobras coletivas ou regras de sede.</div></div>
     <div class="card span-6"><div class="eyebrow">Sede</div><h2>Quartel-general</h2><div class="formgrid"><div class="field f6"><label>Nome</label><input data-field="hqName"></div><div class="field f6"><label>Localização</label><input data-field="hqLocation"></div><div class="field f6"><label>Capacidade / porte</label><input data-field="hqCapacity"></div><div class="field f6"><label>Equipe proprietária</label><input data-field="hqTeam"></div><div class="field f12"><label>Recursos, melhorias e regras</label><textarea data-field="hqDetails"></textarea></div></div></div>
     <div class="card span-6"><div class="eyebrow">Formas alternativas</div><h2>Formas e transformações</h2><div class="formgrid"><div class="field f6"><label>Nome da forma</label><input id="formName" placeholder="Ex.: Ghost Rider"></div><div class="field f6"><label>Condição de ativação</label><input id="formTrigger" placeholder="Ex.: voluntária"></div><div class="field f12"><label>Modificadores / poderes / observações</label><textarea id="formDetails"></textarea></div></div><button class="btn primary" id="addForm">Adicionar forma</button><div id="formsList" class="list" style="margin-top:10px"></div></div>
+
     <div class="card span-12"><div class="eyebrow">Narrador</div><h2>Encontros, personagens não jogadores e anotações</h2><div class="formgrid"><div class="field f6"><label>Personagens não jogadores / antagonistas</label><textarea data-field="npcs" placeholder="Nome, Patamar, recursos e notas..."></textarea></div><div class="field f6"><label>Encontros / recompensas / evolução</label><textarea data-field="sessionNotes"></textarea></div><div class="field f12"><label>Histórico de sessão</label><div id="historyLog" class="list"></div><div class="row"><input id="historyNote" class="control" placeholder="Registrar evento ou alteração"><button class="btn" id="addHistory">Registrar</button></div></div></div></div>
   </div>
 </section>
+
 <section class="view" id="view-audit">
   <div class="grid"><div class="card span-12"><div class="eyebrow">Auditoria do projeto</div><h2>Estado real de implementação</h2><div class="notice info">Cobertura dos catálogos conferida contra o PDF de referência: 37 origens/variantes, 18 ocupações, 68 Traits, 62 Tags, 389 poderes selecionáveis e 21 poderes narrativos. A auditoria separa presença e integridade do catálogo da automação de efeitos: um poder estar catalogado não significa que seu efeito contextual seja executado automaticamente. Status “Implementado” nos catálogos confirma que as entradas estão presentes; “Parcial” em outros critérios se refere à automação das regras, não à ausência de origens, Traits, Tags ou poderes.</div><div class="audit-summary" style="margin-top:16px">
   <div class="audit-stat complete"><span>Concluídos</span><strong id="auditCompleteCount">17</strong><small>Critérios atendidos integralmente</small></div>
@@ -1230,8 +1381,10 @@ html{scroll-behavior:smooth}body{background:radial-gradient(ellipse at 70% -20%,
 <div class="row between" style="margin-top:10px"><span class="muted tiny" id="auditResultCount">51 critérios exibidos</span><span class="muted tiny">Selecione um item para consultar o escopo e as limitações.</span></div>
 <div id="auditSections" class="audit-list" style="margin-top:10px"></div></div><div class="card span-6"><h2>Integridade dos catálogos</h2><div id="catalogIntegrity" class="list"></div></div><div class="card span-6"><h2>Arquivos e dados</h2><div class="list"><div class="listitem"><div><strong>Salvamento local</strong><span class="sub">Personagens e campanha no armazenamento do navegador.</span></div><span class="pill ok">Ativo</span></div><div class="listitem"><div><strong>Exportação / importação JSON</strong><span class="sub">Arquivo individual ou conjunto de dados.</span></div><span class="pill ok">Ativo</span></div><div class="listitem"><div><strong>Impressão / PDF</strong><span class="sub">Usa a função de impressão do navegador.</span></div><span class="pill ok">Ativo</span></div><div class="listitem"><div><strong>Offline</strong><span class="sub">Sem dependências ou bibliotecas externas.</span></div><span class="pill ok">Ativo</span></div></div></div><div class="card span-12"><h2>Atualização integrada · módulos adicionais</h2><div class="notice info">Esta versão acrescenta dossiê narrativo, cronologia de idade, Terras e localizações, galeria de imagens, trajes com bônus controlados, cadastro de poderes personalizados com rolagens próprias e controles de iniciativa. As regras personalizadas e os bônus de equipamento continuam exigindo validação do Narrador. Os indicadores históricos de cobertura acima descrevem a auditoria da versão anterior, não uma validação automática de todos os novos módulos.</div></div><div class="card span-12"><h2>Observações de conferência</h2><ul class="muted tiny"><li>Origem e ocupação geram Características e Tags; Traits dessas fontes não consomem a cota extra por Rank.</li><li>Os poderes indicados por uma origem não são gratuitos e devem consumir escolhas normais; a origem não é tratada como um pacote de poderes sem custo.</li><li>O cálculo de escolhas temáticas conta conjuntos diferentes; poderes básicos não entram nessa contagem.</li><li>As quatro origens de Patamar X do Apêndice D foram adicionadas como registros narrativos exclusivos do Narrador; não entram na criação padrão de jogadores. As regras especiais de Vampiro, Lobisomem, Simbionte e Espírito de Vingança precisam de decisões específicas do Narrador e não são totalmente resolvidas apenas pela troca de Rank.</li><li>Há 128 nomes e Patamares de perfis no índice, mas o PDF não traz no resumo as 128 fichas completas; somente o nome e Rank foram cadastrados.</li><li>As árvores de poder são representadas pelos pré-requisitos disponíveis no índice; os diagramas integrais e suas sete divergências não foram modelados como árvores visuais completas.</li><li>Os poderes básicos com efeitos permanentes reconhecidos pela ficha aplicam automaticamente os bônus e defesas identificados; os demais poderes permanecem catalogados e têm custo/ação/concentração registrados quando os metadados existem, mas seus efeitos específicos ainda exigem resolução contextual pelo jogador/Narrador.</li><li>O inventário reconhece uma seleção de nomes de itens do índice. Estatísticas completas de armas, armaduras, veículos e naves não foram cadastradas.</li><li>As mecânicas avançadas de expansões (equipes, HQs, Danger Room, formas, clones, simbiontes, Battleworld, Patamar X, infecção, faixas narrativas, etc.) estão parcialmente representadas como campos e controle manual, não como um motor completo de regras.</li></ul></div></div>
 </section>
+
 <div class="footer">Aplicativo local e independente · Catálogos mecânicos baseados no resumo de fã enviado pelo usuário; referências bibliográficas editoriais verificadas separadamente · Não substitui os livros oficiais ou o Demiplane.</div>
 </div>
+
 <div class="modalback" id="modalBack" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
  <div class="modal">
   <div class="row between" style="align-items:center;gap:12px">
@@ -1241,6 +1394,8 @@ html{scroll-behavior:smooth}body{background:radial-gradient(ellipse at 70% -20%,
   <div id="modalBody"></div>
  </div>
 </div>
+
+
 <section class="view" id="view-lab">
  <div class="card span-12">
   <div class="eyebrow">Criação livre · jogador e narrador</div>
@@ -1273,6 +1428,8 @@ html{scroll-behavior:smooth}body{background:radial-gradient(ellipse at 70% -20%,
   <div id="labHistory" class="lab-list" style="max-height:300px;margin-top:10px"></div>
  </div>
 </section>
+
+
 <section class="view" id="view-expansions">
  <div class="dossier-cover card span-12">
   <div class="dossier-stamp">ARQUIVO TÁTICO · CLASSIFICAÇÃO RESTRITA</div>
@@ -1281,7 +1438,7 @@ html{scroll-behavior:smooth}body{background:radial-gradient(ellipse at 70% -20%,
  </div>
  <div class="grid dossier-grid">
   <article class="card span-6 dossier-panel"><div class="eyebrow">01 · Fontes oficiais catalogadas</div><h3>Bibliografia do sistema</h3><div class="source-record"><b>Core Rulebook</b><span>Livro básico · 01 ago. 2023 · ISBN 9781302927837 · regras centrais, criação, Traits, Tags e poderes.</span></div><div class="source-record"><b>The Cataclysm of Kang</b><span>Campanha/aventura · 14 nov. 2023 · ISBN 9781302948566 · perfis, cenário e material de apoio; não classificar como expansão mecânica autônoma.</span></div><div class="source-record"><b>X-Men Expansion</b><span>Expansão de regras · 06 ago. 2024 · ISBN 9781302948580 · opções mutantes, Traits, Tags, Powers, equipes e campanha.</span></div><div class="source-record"><b>Spider-Verse Expansion</b><span>Expansão de regras · 18 mar. 2025 · ISBN 9781302948573 · Spider-Powers, Healing, Luck, Sixth Sense, clones, simbiontes, teias e façanhas.</span></div><div class="source-record"><b>Avengers Expansion</b><span>Expansão de regras · 16 set. 2025 · ISBN 9781302965136 · itens icônicos, sedes, equipes e combate em grupo.</span></div><div class="source-record"><b>Secret Wars Expansion</b><span>Expansão de regras/campanha · 18 ago. 2026 · ISBN 9781302969363 · Battleworld, Patamar X e atualizações de regras.</span></div><div class="source-record"><b>Deadpool Role-Plays the Marvel Universe</b><span>Aventura oficial · 16 jul. 2024 · ISBN 9781302960995 · aventura independente e perfis; não é expansão de regras.</span></div><div class="source-record"><b>Marvel Rivals: Timestream Adventure</b><span>Aventura oficial · 17 mar. 2026 · ISBN 9781302968687 · aventura ligada ao universo Marvel Rivals; não é apresentada como livro geral de criação.</span></div><div class="source-record"><b>Spider-Man: Midtown Mayhem</b><span>Aventura oficial · 22 set. 2026 · ISBN 9781302971441 · aventura de Spider-Man e Hulk; a descrição editorial não anuncia novo catálogo geral de criação.</span></div><div class="source-record"><b>Godzilla Sourcebook</b><span>Fonte oficial de regras/perfis · 17 nov. 2026 · ISBN 9781302971458 · regras para batalhas de kaiju e personagens Rank K; itens, mapas, sedes, veículos e 22 perfis com poderes. Integração detalhada pendente: os perfis/poderes específicos ainda não foram importados para o catálogo.</span></div>
-  <p class="notice info tiny">J.A.R.V.I.S. · O Godzilla Sourcebook é uma publicação oficial recente, posterior ao resumo em PDF usado como base. Esta ficha registra a referência e o escopo divulgado, mas não inventa poderes nem automatiza Rank K sem o texto detalhado da fonte. Consulte <a href="https://app.demiplane.com/nexus/marvelrpg/sources/godzilla-sourcebook" target="_blank" rel="noopener noreferrer">Marvel Nexus — Godzilla Sourcebook</a> e <a href="https://www.penguinrandomhouse.com/books/842735/marvel-multiverse-role-playing-game-godzilla-by-matt-forbeck/" target="_blank" rel="noopener noreferrer">editora — Godzilla Sourcebook</a>.</p>
+  <p class="notice info tiny">A.U.R.A. · O Godzilla Sourcebook é uma publicação oficial recente, posterior ao resumo em PDF usado como base. Esta ficha registra a referência e o escopo divulgado, mas não inventa poderes nem automatiza Rank K sem o texto detalhado da fonte. Consulte <a href="https://app.demiplane.com/nexus/marvelrpg/sources/godzilla-sourcebook" target="_blank" rel="noopener noreferrer">Marvel Nexus — Godzilla Sourcebook</a> e <a href="https://www.penguinrandomhouse.com/books/842735/marvel-multiverse-role-playing-game-godzilla-by-matt-forbeck/" target="_blank" rel="noopener noreferrer">editora — Godzilla Sourcebook</a>.</p>
   <p class="tiny muted">A lista de publicações e a classificação editorial são referências; a disponibilidade e a data de cada edição podem variar por território.</p></article>
   <article class="card span-6 dossier-panel"><div class="eyebrow">02 · Catálogos integrados</div><h3>Opções utilizáveis na ficha</h3><div class="metric-strip"><div><strong id="expOriginCount">—</strong><small>Origens</small></div><div><strong id="expOccupationCount">—</strong><small>Ocupações</small></div><div><strong id="expTraitCount">—</strong><small>Traits</small></div><div><strong id="expTagCount">—</strong><small>Tags</small></div><div><strong id="expPowerCount">—</strong><small>Poderes</small></div></div><p>Os catálogos mantêm nomes originais para compatibilidade com os livros e com o compêndio. As traduções de apoio não substituem os termos oficiais. Poderes de origem consomem escolhas normais, salvo regra expressa em contrário.</p><p class="notice info">Foram acrescentadas quatro origens narrativas de Patamar X do Apêndice D. Elas ficam identificadas como exclusivas do Narrador e não devem ser usadas como origens comuns de personagens de jogador.</p><button class="btn primary" type="button" data-open-library>Consultar biblioteca completa</button></article>
   <article class="card span-12 dossier-panel"><div class="eyebrow">03 · Subsistemas de expansão</div><h3>Protocolos de campanha</h3><div class="protocol-grid">
@@ -1298,11 +1455,13 @@ html{scroll-behavior:smooth}body{background:radial-gradient(ellipse at 70% -20%,
   <article class="card span-12 dossier-panel"><div class="eyebrow">05 · Pesquisa e procedência</div><h3>Etiquetas de origem do conteúdo</h3><div class="legend-row"><span class="source-chip official">Livro básico</span><span class="source-chip expansion">Expansão oficial</span><span class="source-chip adventure">Aventura / campanha</span><span class="source-chip custom">Personalizado / mesa</span><span class="source-chip unverified">Não confirmado</span></div><p>Use os campos de origem e página dos registros para rastrear a procedência. Material comunitário ou de fã deve permanecer identificado como referência secundária; não é tratado como regra oficial.</p></article>
  </div>
 </section>
+
+
 <footer class="site-footer no-print">
  <div class="footer-inner">
   <div><strong>MARVEL MULTIVERSE RPG</strong><p>Ficha de personagem · Dossiê · Consulta de regras</p></div>
   <div class="footer-links"><a href="https://www.marvel.com/rpg" target="_blank" rel="noopener noreferrer">Marvel RPG — página oficial</a><a href="https://cdn.marvel.com/u/prod/marvel/i/pdf/MARRPGP_Character_Sheet_BW_Fillable_20230802.pdf" target="_blank" rel="noopener noreferrer">Ficha oficial Marvel · PDF preenchível</a><a href="https://marketplace.roll20.net/compendium/marvel616/BookIndex" target="_blank" rel="noopener noreferrer">Compêndio oficial no Roll20</a><a href="https://app.demiplane.com/nexus/marvelrpg" target="_blank" rel="noopener noreferrer">Marvel Multiverse RPG NEXUS</a><a href="https://support.demiplane.com/hc/pt/articles/25787930060951-Jogo-de-RPG-Marvel-Multiverse-NEXUS-Perguntas-frequentes" target="_blank" rel="noopener noreferrer">Ajuda e FAQ do NEXUS</a></div>
-  <small>© 2026 — @ravemuon. Todos os direitos reservados. · Interface v3.0 · J.A.R.V.I.S.</small>
+  <small>© 2026 — @ravemuon. Todos os direitos reservados. · Interface v3.0 · A.U.R.A.</small>
  </div>
 </footer>
 <script>
@@ -1352,7 +1511,7 @@ function renderStorageState(state='saved'){
  el.dataset.state=state;
  const time=new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
  if(state==='error'){el.textContent='Falha nos dois armazenamentos · exporte backup';el.title='O navegador não confirmou a gravação no armazenamento local nem no banco ampliado. Exporte um backup JSON antes de continuar.';return;}
- if(state==='loading'){el.textContent='J.A.R.V.I.S. · sincronizando arquivo…';return;}
+ if(state==='loading'){el.textContent='A.U.R.A. · sincronizando arquivo…';return;}
  if(state==='indexeddb'){el.textContent=`Memória ampliada ativa · ${time}`;el.title='Personagens e imagens gravados no IndexedDB. A chave local antiga continua preservada como cópia compatível quando o navegador permite.';return;}
  if(state==='local-only'){el.textContent=`Salvo no navegador · ${time}`;el.title='IndexedDB não está disponível neste ambiente; a ficha permanece no armazenamento local tradicional. Faça backups externos.';return;}
  el.textContent=state==='ready'?'Dados anteriores restaurados':state==='new'?'Ficha nova · pronta para editar':`Salvamento local · ${time}`;
@@ -1481,6 +1640,7 @@ function validation(c){
 }
 function catalogFill(){const os=[...DATA.origins,...(active().customOrigins||[])].map(x=>`<option value="${esc(x.id)}">${esc(x.name)}${x.category?' — PERSONALIZADA':''}</option>`).join('');['#originSelect','#creationOrigin','#secondOrigin'].forEach(sel=>{const el=$(sel);if(!el)return;const keep=el.value;el.innerHTML=(sel==='#secondOrigin'?'<option value="">Nenhuma</option>':'<option value="">Selecione...</option>')+os;el.value=keep;});const occ=[...DATA.occupations,...(active().customOccupations||[])].map(x=>`<option value="${esc(x.id)}">${esc(x.name)}${x.category?' — PERSONALIZADA':''}</option>`).join('');['#occupationSelect','#creationOccupation'].forEach(sel=>{const el=$(sel),keep=el.value;el.innerHTML='<option value="">Selecione...</option>'+occ;el.value=keep;});const sets=[...new Set(DATA.powers.flatMap(p=>p.sets).filter(s=>s&&s!=='Basic Powers'&&s!=='None'))].sort();$('#powerSetFilter').innerHTML='<option value="">Todos os conjuntos</option>'+sets.map(s=>`<option>${esc(s)}</option>`).join('');$('#conditionSelect').innerHTML=DATA.conditions.map(x=>`<option value="${esc(x.name)}">${esc(x.name)} — ${esc(x.pt)}</option>`).join('');$('#traitAddSelect').innerHTML='<option value="">Selecione Traço</option>'+DATA.traits.map(x=>`<option value="${esc(x.name)}">${esc(x.pt||x.name)} (${esc(x.name)})</option>`).join('');$('#tagAddSelect').innerHTML='<option value="">Selecione Tag</option>'+DATA.tags.map(x=>`<option value="${esc(x.name)}">${esc(x.pt||x.name)} (${esc(x.name)})</option>`).join('');}
 function fillForm(){const c=active();$$('[data-field]').forEach(el=>{const k=el.dataset.field;if(el.type==='checkbox')el.checked=!!c[k];else if(el.tagName==='SELECT'||el.tagName==='INPUT'||el.tagName==='TEXTAREA')el.value=c[k]??(el.type==='number'?0:'');});$('#originSelect').value=c.originId||'';$('#creationOrigin').value=c.originId||'';$('#secondOrigin').value=c.secondOriginId||'';$('#occupationSelect').value=c.occupationId||'';$('#creationOccupation').value=c.occupationId||'';$('#originSecondOK').checked=!!c.secondOriginApproved;$('#originRankToggle').checked=!!c.originRankActive;$('#secondaryMutationToggle').checked=!!c.secondaryMutationApplied;$('#manualHealthModifier').value=num(c.manualModifiers?.find(m=>m.target==='HealthMax')?.value);$('#manualFocusModifier').value=num(c.manualModifiers?.find(m=>m.target==='FocusMax')?.value);}
+
 function renderAgeStatus(){
  const el=$('#adultStatus');if(!el)return;
  const raw=String(active().age??'').trim();
@@ -1491,6 +1651,7 @@ function renderAgeStatus(){
  el.textContent=adult?'Maior de idade':'Menor de idade';
  el.style.color=adult?'var(--green)':'var(--yellow)';
 }
+
 function renderHeader(){
  const c=active();
  $('#characterSelect').innerHTML=db.characters.map(x=>`<option value="${esc(x.id)}">${esc(x.codename||x.realName||'Sem nome')}</option>`).join('');
@@ -1546,6 +1707,7 @@ function editCustomTag(id){const x=active().customTagRecords.find(t=>t.id===id);
 function duplicateCustomTag(id){const c=active(),x=c.customTagRecords.find(t=>t.id===id);if(!x)return;let name=`${x.name} (cópia)`,n=2;while(c.customTags.includes(name)||DATA.tags.some(t=>t.name===name)){name=`${x.name} (cópia ${n++})`;}const copy={...x,id:uid(),name,favorite:false};c.customTagRecords.push(copy);c.customTags.push(name);save();catalogFill();renderAll();}
 function deleteCustomTag(id){const c=active(),x=c.customTagRecords.find(t=>t.id===id);if(!x||!confirm(`Excluir a Tag personalizada “${x.name}”? A anotação de passiva existente será preservada como arquivada.`))return;c.customTagRecords=c.customTagRecords.filter(t=>t.id!==id);c.customTags=c.customTags.filter(t=>t!==x.name);c.tagsManual=c.tagsManual.filter(t=>t!==x.name);save();catalogFill();renderAll();}
 function toggleFavoriteCustomTag(id){const x=active().customTagRecords.find(t=>t.id===id);if(!x)return;x.favorite=!x.favorite;save();renderCustomTagManager();}
+
 function renderTraitsTags(){
  const c=active(),granted=allTraits(c),tags=allTags(c),tb=traitsBudget(c);
  $('#grantedTraits').innerHTML=granted.length?granted.map(x=>`<div class="listitem"><div><strong>${esc(traitDisplayName(x))}</strong><span class="sub">Concedido por origem / ocupação / mesa</span></div><span class="pill">Pacote</span></div>`).join(''):'<div class="empty">Nenhum Traço concedido automaticamente.</div>';
@@ -1659,6 +1821,7 @@ function addPower(name,override=false,setChoice=null){
 }
 function removePower(i){const c=active(),removed=c.powerPicks.splice(i,1)[0];updateSurprisingPowerState(c,!!removed?.surprisingOverride);save();renderAll();}
 function renderSelectedPowers(){const c=active();$('#selectedPowers').innerHTML=c.powerPicks.length?c.powerPicks.map((p,i)=>{const info=powerAutomationInfo(p.name),auto=info.label.startsWith('Automático');return `<div class="listitem"><div><strong>${esc(p.name)}</strong><span class="sub">${esc(p.setChoice||'Basic Powers')} · ${p.originPower?'Origem':'Escolha'}${p.surprisingOverride?' · exceção Surprising Power':''}</span><span class="pill ${auto?'ok':'warn'}">${esc(info.label)}</span><span class="sub">${esc(info.text)}</span></div><div class="actions"><button class="btn small" data-power-detail="${i}">Detalhes</button><button class="btn small danger" data-remove-power="${i}">×</button></div></div>`;}).join(''):'<div class="empty">Nenhum poder selecionado.</div>';$('#powerTree').innerHTML=c.powerPicks.length?c.powerPicks.map(p=>`<div class="listitem"><div><strong>${esc(p.name)}</strong><span class="sub">Pré-requisitos: ${esc(p.prerequisites.join(', ')||'nenhum registrado')}</span></div><span class="pill ${p.prerequisites.length?'warn':'ok'}">${p.prerequisites.length?'Dependência':'Inicial'}</span></div>`).join(''):'<div class="empty">Adicione poderes para visualizar seus pré-requisitos. Árvores integrais do apêndice não estão modeladas visualmente.</div>';}
+
 function powerCanBeChosenNow(c,p){
  const selectedName=(p.level&&p.level.from===1)?`${p.name} 1`:p.name;
  if((c.powerPicks||[]).some(x=>samePowerName(x.name,selectedName)))return false;
@@ -1716,6 +1879,7 @@ function rollTest(manual=null){return performActionCheck({attr:$('#checkAttribut
 function rollD12Attribute(){const c=active(),attr=$('#d12Attribute').value,d=derived(c),die=1+Math.floor(Math.random()*12),mod=num($('#d12Modifier').value),total=die+d.a[attr]+mod,targetText=$('#d12Target').value.trim(),target=targetText===''?null:Number(targetText);$('#d12Result').innerHTML=`<div class="row"><div class="die"><small>1d12</small>${die}</div><div class="die"><small>${esc(PTATTR[attr])}</small>${d.a[attr]>=0?'+':''}${d.a[attr]}</div><div class="die"><small>MODIFICADOR</small>${mod>=0?'+':''}${mod}</div></div><p><b>Total:</b> ${die} ${d.a[attr]>=0?'+':''} ${d.a[attr]} ${mod>=0?'+':''} ${mod} = <b>${total}</b>${target!==null?` · NA ${target} · <b>${total>=target?'Sucesso':'Falha'}</b>`:''}</p><small class="muted">Rolagem alternativa da mesa; não é o d616 oficial.</small>`;return total;}
 function rollGeneralDice(){const count=Math.max(1,Math.min(20,Math.floor(num($('#generalDiceCount').value)||1))),sides=Math.max(2,num($('#generalDiceSides').value)),mod=num($('#generalDiceModifier').value),rolls=Array.from({length:count},()=>1+Math.floor(Math.random()*sides)),sum=rolls.reduce((a,b)=>a+b,0),total=sum+mod,targetText=$('#generalDiceTarget').value.trim(),target=targetText===''?null:Number(targetText);$('#generalDiceResult').innerHTML=`<p><b>Dados:</b> ${rolls.join(' + ')}</p><p><b>Conta:</b> ${count}d${sides} (${sum}) ${mod>=0?'+':''} ${mod} = <b>${total}</b>${target!==null?` · NA ${target} · <b>${total>=target?'Sucesso':'Falha'}</b>`:''}</p>`;return {rolls,total};}
 function rollAttributeTab(){return performActionCheck({attr:$('#attributeTestAttribute').value,target:num($('#attributeTestTarget').value),mod:num($('#attributeTestModifier').value),edge:num($('#attributeTestEdge').value),trouble:num($('#attributeTestTrouble').value),edgeDieChoice:num($('#attributeTestEdgeDieChoice').value),isAttack:$('#attributeTestIsAttack').checked,perception:$('#attributeTestIsPerception').checked,output:'#attributeTestResult'});}
+
 function rollPureTest(){
  const targetText=$('#pureTarget').value.trim(),target=targetText===''?null:Number(targetText);
  if(target!==null&&!Number.isFinite(target))return alert('Número-alvo inválido.');
@@ -1750,6 +1914,7 @@ function usePowerAt(i){
  alert(`Uso registrado: ${p.name}. ${cost?cost+' Foco gasto.':'Sem custo fixo de Foco identificado.'} ${isConcentration?'Concentração iniciada e acompanhada pela ficha.':''}${actionNote} O efeito contextual ainda deve ser resolvido conforme a situação de jogo.`);
 }
 function applyHealingFactorOutsideCombat(){const c=active(),d=derived(c);if(!d.powerEffects.flags.healingFactor)return alert('Healing Factor não está selecionado.');if(c.combatants.length)return alert('Em combate, a regeneração é aplicada automaticamente ao encerrar o turno do combatente associado.');const before=num(c.healthCurrent),gain=Math.max(0,d.a.Resilience),after=Math.min(d.healthMax,before+gain);c.healthCurrent=after;c.historyLog.unshift({date:new Date().toLocaleString('pt-BR'),text:`Healing Factor aplicado fora de combate: +${after-before} Saúde (Resiliência).`});save();renderPlay();alert(`Healing Factor recuperou ${after-before} ponto(s) de Saúde (Resiliência ${d.a.Resilience}); Saúde atual: ${after}/${d.healthMax}.`);}
+
 function renderCampaign(){const c=active();const kit=[['Roupas','Vestuário'],['Celular','Comunicação'],['Carteira','Pessoal']];for(const [name,type] of kit){if(!c.inventory.some(i=>i.basicKit===name))c.inventory.unshift({name,type,quantity:1,weight:'',equipped:false,details:'Kit básico sugerido; pode editar/remover.',basicKit:name});}for(const suit of (c.costumes||[])){const existing=c.inventory.find(i=>i.costumeId===suit.id);if(!existing)c.inventory.push({name:suit.name,type:'Armadura / traje',quantity:1,weight:'',equipped:!!suit.equipped,details:'Sincronizado automaticamente com Trajes e uniformes.',costumeId:suit.id});else{existing.name=suit.name;existing.equipped=!!suit.equipped;}}c.inventory=c.inventory.filter(i=>!i.costumeId||(c.costumes||[]).some(s=>s.id===i.costumeId));$('#formsList').innerHTML=c.forms.length?c.forms.map((x,i)=>`<div class="listitem"><div><strong>${esc(x.name)}</strong><span class="sub">${esc(x.trigger)} · ${esc(x.details)}</span></div><button class="btn small danger" data-remove-form="${i}">Remover</button></div>`).join(''):'<div class="empty">Nenhuma forma alternativa cadastrada.</div>';const totalWeight=c.inventory.reduce((sum,x)=>sum+Math.max(0,num(x.weight))*Math.max(1,num(x.quantity)||1),0);const count=c.inventory.reduce((sum,x)=>sum+Math.max(1,num(x.quantity)||1),0);const countEl=$('#inventoryCount');if(countEl)countEl.textContent=count;const weightEl=$('#inventoryTotalWeight');if(weightEl)weightEl.textContent=totalWeight.toFixed(2).replace('.',',')+' kg';$('#inventoryList').innerHTML=c.inventory.length?c.inventory.map((x,i)=>`<div class="listitem"><div><strong>${esc(x.name)} <span class="pill">${esc(x.type)}</span> <span class="pill">${Math.max(1,num(x.quantity)||1)}×</span> ${x.equipped?'<span class="pill ok">Em uso</span>':''}</strong><span class="sub">${x.weight!==undefined&&x.weight!==''?`Peso: ${(Math.max(0,num(x.weight))*Math.max(1,num(x.quantity)||1)).toFixed(2).replace('.',',')} kg no total · `:''}${esc(x.details)}</span></div><button class="btn small danger" data-remove-item="${i}">Remover</button></div>`).join(''):'<div class="empty">Inventário vazio. Clique em “Adicionar item” para registrar o primeiro.</div>';const mc=$('#moneyCurrency'),mb=$('#moneyBalance'),mn=$('#moneyNote');if(mc)mc.value=c.moneyCurrency||'BRL';if(mb&&document.activeElement!==mb)mb.value=Number(c.moneyBalance||0);if(mn)mn.value=c.moneyNote||'';const mh=$('#moneyHistory');if(mh)mh.innerHTML=(c.moneyHistory||[]).length?c.moneyHistory.map(x=>`<div class="listitem"><div><strong>${x.type==='in'?'+':'−'} ${esc(x.amount)} ${esc(x.currency||c.moneyCurrency||'BRL')}</strong><span class="sub">${esc(x.date)} · ${esc(x.description||'Movimentação')}</span></div></div>`).join(''):'<div class="empty">Nenhuma movimentação registrada.</div>';$('#historyLog').innerHTML=c.historyLog.length?c.historyLog.map(x=>`<div class="listitem"><div><strong>${esc(x.date)}</strong><span class="sub">${esc(x.text)}</span></div></div>`).join(''):'<div class="empty">Nenhum evento no histórico.</div>';}
 function renderAudit(){
  const items=[
@@ -1848,6 +2013,7 @@ function renderNotes(){
  $('#skillPassiveCount').textContent=`${c.skillPassives.length} habilidades`;
  $('#skillPassiveList').innerHTML=c.skillPassives.length?c.skillPassives.map((skill,i)=>`<article class="passive-note-card" data-skill-card="${esc(skill.id)}"><div class="row between"><strong>Habilidade ${i+1}</strong><button type="button" class="btn small danger" data-remove-skill-passive="${esc(skill.id)}">Remover</button></div><div class="field"><label>Nome da habilidade</label><input data-skill-name="${esc(skill.id)}" value="${esc(skill.name)}" placeholder="Nome da perícia / Skill"></div><div class="field"><label>Passiva / benefício / regra de referência</label><textarea data-skill-passive="${esc(skill.id)}" placeholder="Descreva a passiva, condições, limites e fonte da regra...">${esc(skill.passive)}</textarea></div></article>`).join(''):'<div class="empty">Nenhum Traço cadastrado. Adicione uma para criar seu espaço de anotação de passiva.</div>';
 }
+
 function renderAll(){renderHeader();fillForm();renderAgeStatus();renderAttributes();renderTraitsTags();renderDerived();renderOriginOccupation();renderSelectedPowers();renderPowerCatalog();renderNotes();renderPlay();renderCampaign();renderIdentity();}
 function openModal(title,body){$('#modalTitle').textContent=title;$('#modalBody').innerHTML=body;$('#modalBack').classList.add('open');}
 function closeModal(){$('#modalBack').classList.remove('open');}
@@ -1968,6 +2134,7 @@ function restCharacter(){
 }
 function downloadBlob(blob,name){const a=document.createElement('a');const url=URL.createObjectURL(blob);a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);}
 function slugFile(s){return String(s).normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'personagem';}
+
 /* ===== Modules added in the integrated update ===== */
 function activeCostume(c){return (c.costumes||[]).find(x=>x.equipped)||null;}
 function costumeEffects(c){
@@ -2304,9 +2471,12 @@ function bindEnhancementEvents(){
  });
  $('#characterSelect')?.addEventListener('change',()=>renderIdentity());
 }
+
 // Startup
 catalogFill();bindEvents();bindEnhancementEvents();renderAll();renderStorageState(!storageAvailable?'error':restoredData?'ready':'new');setView('character');initializeRpgVault();
-window.MARVEL_SAMPLE_CHARACTER={"version":6,"exportedAt":"2026-12-29T01:58:54.133416+00:00","character":{"id":"1c2a9b4ac64748e8","realName":"Anthony Edward Stark","codename":"Iron Man","identity":"Pública","universe":"Terra-616","alignment":"Heroic","rank":"5","rankCap":6,"size":"Average","age":"","countryOfOrigin":"Estados Unidos","languages":"Inglês","thanosDisappeared":false,"height":"1,85 m","weight":"102 kg","gender":"Masculino","team":"Vingadores","base":"Stark Tower, Nova York","originId":"high-tech-battle-suit","secondOriginId":"","occupationId":"engineer","originDescription":"High Tech: Battle Suit. Tony Stark não possui poderes inatos: suas capacidades sobre-humanas dependem de uma armadura tecnológica avançada. A origem concede Tech Reliance e, quando a armadura está em uso, a Tag Extreme Appearance. A armadura principal desta ficha é a Iron Man's Mysterium Armor, adaptada para o Rank 5.","occupationDescription":"Engineer (Engenheiro). Tony projeta, constrói e aperfeiçoa sistemas tecnológicos, armaduras, reatores de energia e inteligência artificial. O pacote da ocupação concede Lab Access, Gearhead e Inventor. Narrativamente, também é fundador e principal executivo das Stark Industries.","profession":"Inventor, engenheiro e CEO das Stark Industries","specialization":"Armaduras de combate, engenharia energética, inteligência artificial e sistemas de defesa","appearance":"Homem adulto de porte atlético, cabelo castanho-escuro e barba curta bem aparada. Costuma usar roupas caras e tecnológicas, com postura confiante. Como Iron Man, veste uma armadura vermelha e dourada de alta tecnologia, com reator luminoso no peito e emissores de energia nas mãos. A versão desta ficha é baseada na Mysterium Armor.","personality":"Brilhante, sarcástico, espirituoso, arrogante e provocador. Usa humor e confiança excessiva para controlar situações e esconder vulnerabilidades. É um inventor obsessivo, competitivo e estrategista, capaz de preparar soluções improváveis para ameaças muito superiores. Apesar do ego e da impulsividade, possui um senso profundo de responsabilidade e está disposto a se sacrificar para proteger outras pessoas. A interpretação combina a personalidade mais irreverente e emocional do MCU com a inteligência estratégica e a capacidade de preparação do Tony das HQs.","history":"Anthony Edward Stark nasceu em uma família ligada à indústria e à tecnologia. Herdou e transformou as Stark Industries, tornando-se um dos maiores inventores e empresários do mundo. Sua genialidade em engenharia permitiu criar armaduras capazes de enfrentar ameaças que normalmente estariam muito além de qualquer tecnologia humana.\n\nDepois de experiências que o confrontaram diretamente com as consequências de suas invenções, Tony passou a usar sua inteligência e seus recursos para proteger o mundo como Iron Man. Sua trajetória mistura feitos heroicos, decisões moralmente controversas, rivalidades intelectuais e uma tendência a acreditar que pode resolver sozinho problemas que exigiriam confiança nos outros.\n\nEsta versão combina o Tony Stark dos quadrinhos — especialmente sua capacidade de preparar contramedidas para adversários como Victor von Doom — com o humor, a personalidade pública e o desenvolvimento emocional do Tony do MCU. A armadura principal é a Mysterium Armor, projetada para resistir a ameaças mágicas, refletindo sua busca por soluções tecnológicas mesmo diante do sobrenatural.","motivation":"- Proteger a Terra de ameaças tecnológicas, místicas, alienígenas e cósmicas.\n- Corrigir os danos causados por suas próprias invenções e decisões.\n- Desenvolver tecnologia capaz de enfrentar inimigos que parecem impossíveis de derrotar.\n- Provar que preparação, inteligência e criatividade podem superar força bruta e poderes sobrenaturais.\n- Aprender a confiar em aliados e não carregar sozinho todas as responsabilidades.","relationships":"- Vingadores: equipe e aliados centrais.\n- Pepper Potts: parceira afetiva e figura importante em sua vida pessoal e profissional.\n- James Rhodes: amigo próximo e aliado de confiança.\n- Peter Parker: jovem herói que Tony orienta e protege, embora a relação possa variar conforme a continuidade.\n- Victor von Doom: rival intelectual e adversário recorrente; representa um dos desafios para os quais Tony desenvolve contramedidas.","notes":"CONCEITO: combinação do Tony Stark das HQs (estrategista, inventor, capaz de preparar tecnologia para enfrentar Doutor Destino) com o Tony Stark do MCU (sarcástico, carismático, impulsivo e emocionalmente marcado por suas escolhas).\n\nARMADURA PRINCIPAL: Iron Man's Mysterium Armor. O livro de referência a registra como uma armadura de Rank 5, com proteção especial contra magia. Seu perfil concede atributos Corpo a Corpo 3, Agilidade 4, Resiliência 6, Vigilância 4, Ego 5 e Lógica 5, além do Trait Fearless.\n\nAs armaduras de batalha concedem Tech Reliance e a restrição Worn; a Tag Extreme Appearance representa a presença visual da armadura. Mysterium, Salvation e Summonable são registrados na descrição do equipamento porque não aparecem como poderes selecionáveis comuns no catálogo da ficha. Os poderes selecionáveis cadastrados abaixo representam os recursos de combate presentes no perfil da armadura.\n\nA ficha representa Tony já equipado com a Mysterium Armor. A Hulkbuster e outras armaduras podem ser adicionadas posteriormente como formas ou itens separados, com aprovação do Narrador.","userNote1":"Versão híbrida: HQs + MCU. O foco é o Tony inventor e estrategista, mas com o humor, a arrogância e a humanidade da interpretação cinematográfica.","userNote2":"A Mysterium Armor é a armadura principal desta ficha. Não confundir com a Hulkbuster: esta versão é especializada em enfrentar ameaças mágicas, não em maximizar força física.","userNote3":"Rank 5. Origem: High Tech: Battle Suit. Ocupação: Engineer. Atributos conforme o perfil da Mysterium Armor no material de referência: Melee 3, Agility 4, Resilience 6, Vigilance 4, Ego 5, Logic 5.","teamRole":"Estrategista, inventor e combatente de suporte tecnológico","teamNotes":"Fornece análise tática, armamento especializado, sistemas de comunicação e contramedidas tecnológicas.","affiliations":"Vingadores; Stark Industries","hqName":"Stark Tower","hqLocation":"Manhattan, Nova York, Estados Unidos","hqCapacity":"","hqTeam":"Vingadores","hqDetails":"Torre tecnológica e sede empresarial; pode funcionar como laboratório, centro de comando e base dos Vingadores conforme a continuidade da campanha.","npcs":"J.A.R.V.I.S.; F.R.I.D.A.Y.; Pepper Potts; James Rhodes","sessionNotes":"","gmApproval":"Não","ruleExceptions":"A Mysterium Armor é tratada como a armadura de batalha principal e sua descrição segue o perfil de equipamento do material de referência. Ajustes de poderes, restrições e estatísticas adicionais devem ser aprovados pelo Narrador.","attributes":{"Melee":3,"Agility":4,"Resilience":6,"Vigilance":4,"Ego":5,"Logic":5},"attributePermanent":{},"attributeTemporary":{},"powerPicks":[{"id":"accuracy-1","name":"Accuracy 1","catalogName":"Accuracy 1","levelValue":null,"levelRange":null,"sets":["Basic Powers"],"basic":true,"starred":true,"minRank":null,"prerequisites":[],"setChoice":"Basic Powers","originPower":false,"surprisingOverride":false,"narrativeOnly":false},{"id":"elemental-burst","name":"Elemental Burst","catalogName":"Elemental Burst","levelValue":null,"levelRange":null,"sets":["Elemental Control"],"basic":false,"starred":false,"minRank":null,"prerequisites":[],"setChoice":"Elemental Control","originPower":false,"surprisingOverride":false,"narrativeOnly":false},{"id":"elemental-blast","name":"Elemental Blast","catalogName":"Elemental Blast","levelValue":null,"levelRange":null,"sets":["Elemental Control"],"basic":false,"starred":false,"minRank":2,"prerequisites":["Elemental Burst"],"setChoice":"Elemental Control","originPower":false,"surprisingOverride":false,"narrativeOnly":false},{"id":"elemental-barrier","name":"Elemental Barrier","catalogName":"Elemental Barrier","levelValue":null,"levelRange":null,"sets":["Elemental Control"],"basic":false,"starred":false,"minRank":2,"prerequisites":["Elemental Blast"],"setChoice":"Elemental Control","originPower":false,"surprisingOverride":false,"narrativeOnly":false},{"id":"elemental-barrage","name":"Elemental Barrage","catalogName":"Elemental Barrage","levelValue":null,"levelRange":null,"sets":["Elemental Control"],"basic":false,"starred":false,"minRank":4,"prerequisites":["Elemental Blast"],"setChoice":"Elemental Control","originPower":false,"surprisingOverride":false,"narrativeOnly":false},{"id":"elemental-push","name":"Elemental Push","catalogName":"Elemental Push","levelValue":null,"levelRange":null,"sets":["Elemental Control"],"basic":false,"starred":false,"minRank":3,"prerequisites":["Elemental Burst"],"setChoice":"Elemental Control","originPower":false,"surprisingOverride":false,"narrativeOnly":false},{"id":"elemental-ricochet","name":"Elemental Ricochet","catalogName":"Elemental Ricochet","levelValue":null,"levelRange":null,"sets":["Elemental Control"],"basic":false,"starred":false,"minRank":3,"prerequisites":["Elemental Burst"],"setChoice":"Elemental Control","originPower":false,"surprisingOverride":false,"narrativeOnly":false},{"id":"environmental-protection","name":"Environmental Protection","catalogName":"Environmental Protection","levelValue":null,"levelRange":null,"sets":["Basic Powers"],"basic":true,"starred":false,"minRank":null,"prerequisites":[],"setChoice":"Basic Powers","originPower":false,"surprisingOverride":false,"narrativeOnly":false},{"id":"flight-2","name":"Flight 2","catalogName":"Flight 2","levelValue":null,"levelRange":null,"sets":["Basic Powers"],"basic":true,"starred":false,"minRank":null,"prerequisites":[],"setChoice":"Basic Powers","originPower":false,"surprisingOverride":false,"narrativeOnly":false},{"id":"mighty-2","name":"Mighty 2","catalogName":"Mighty 2","levelValue":null,"levelRange":null,"sets":["Basic Powers"],"basic":true,"starred":true,"minRank":null,"prerequisites":[],"setChoice":"Basic Powers","originPower":false,"surprisingOverride":false,"narrativeOnly":false},{"id":"sturdy-3","name":"Sturdy 3","catalogName":"Sturdy 3","levelValue":null,"levelRange":null,"sets":["Basic Powers"],"basic":true,"starred":true,"minRank":null,"prerequisites":[],"setChoice":"Basic Powers","originPower":false,"surprisingOverride":false,"narrativeOnly":false},{"id":"supernova","name":"Supernova","catalogName":"Supernova","levelValue":null,"levelRange":null,"sets":["Elemental Control"],"basic":false,"starred":false,"minRank":4,"prerequisites":["Elemental Blast"],"setChoice":"Elemental Control","originPower":false,"surprisingOverride":false,"narrativeOnly":false}],"healingFactorCombatantName":"","turnCounter":0,"healingFactorLastTurn":0,"traitsChosen":["Combat Expert","Combat Reflexes","Famous","Iron Will","Presence"],"tagsManual":["Heroic","Public Identity","Rich"],"customTraits":[],"customTags":[],"customOrigins":[],"customOccupations":[],"powerToAttributes":0,"powerToTraits":0,"originRankActive":true,"alternateFormActive":false,"secondOriginApproved":false,"secondOriginRankActive":true,"healthCurrent":180,"focusCurrent":120,"karmaCurrent":5,"damageReduction":0,"conditions":[],"concentrations":[],"forms":[],"inventory":[{"name":"Iron Man's Mysterium Armor","type":"Armadura / traje","quantity":1,"weight":90,"equipped":true,"details":"Armadura de batalha de alta tecnologia construída por Tony Stark e projetada para protegê-lo de ameaças mágicas. Perfil de Rank 5; Valor de Poder 17 no material de referência. Poderes do perfil: Accuracy 1; Elemental Barrage (Energy); Elemental Barrier (Energy); Elemental Blast (Energy); Elemental Burst (Energy); Elemental Push (Energy); Elemental Ricochet (Energy); Environmental Protection; Flight 2; Mighty 2; Mysterium; Salvation; Sturdy 3; Summonable; Supernova. Restrições: Flashy e Worn. Concede o Trait Fearless quando vestida. Peso de 90 kg é estimativa de organização da mesa, não valor oficial."},{"name":"Reator Arc","type":"Equipamento","quantity":1,"weight":0.5,"equipped":true,"details":"Fonte de energia compacta integrada à armadura; mantém os sistemas vitais e os emissores energéticos."},{"name":"Assistente de IA embarcada","type":"Equipamento","quantity":1,"weight":0,"equipped":true,"details":"Sistema de inteligência artificial para análise tática, diagnóstico, navegação, comunicação e controle da armadura. A identidade da IA pode ser J.A.R.V.I.S. ou F.R.I.D.A.Y., conforme a continuidade adotada."},{"name":"Interface holográfica e comunicador","type":"Equipamento","quantity":1,"weight":0.2,"equipped":true,"details":"Interface de projeção, comunicação criptografada, telemetria e acesso remoto aos sistemas Stark."}],"historyLog":[],"combatants":[],"round":0,"turnIndex":0,"manualModifiers":[],"tagPassives":{},"skillPassives":[],"surprisingPowerUsed":false,"secondaryMutationApplied":false}};
+
+window.MARVEL_SAMPLE_CHARACTER={"version":6,"exportedAt":"2026-12-29T01:58:54.133416+00:00","character":{"id":"1c2a9b4ac64748e8","realName":"Anthony Edward Stark","codename":"Iron Man","identity":"Pública","universe":"Terra-616","alignment":"Heroic","rank":"5","rankCap":6,"size":"Average","age":"","countryOfOrigin":"Estados Unidos","languages":"Inglês","thanosDisappeared":false,"height":"1,85 m","weight":"102 kg","gender":"Masculino","team":"Vingadores","base":"Stark Tower, Nova York","originId":"high-tech-battle-suit","secondOriginId":"","occupationId":"engineer","originDescription":"High Tech: Battle Suit. Tony Stark não possui poderes inatos: suas capacidades sobre-humanas dependem de uma armadura tecnológica avançada. A origem concede Tech Reliance e, quando a armadura está em uso, a Tag Extreme Appearance. A armadura principal desta ficha é a Iron Man's Mysterium Armor, adaptada para o Rank 5.","occupationDescription":"Engineer (Engenheiro). Tony projeta, constrói e aperfeiçoa sistemas tecnológicos, armaduras, reatores de energia e inteligência artificial. O pacote da ocupação concede Lab Access, Gearhead e Inventor. Narrativamente, também é fundador e principal executivo das Stark Industries.","profession":"Inventor, engenheiro e CEO das Stark Industries","specialization":"Armaduras de combate, engenharia energética, inteligência artificial e sistemas de defesa","appearance":"Homem adulto de porte atlético, cabelo castanho-escuro e barba curta bem aparada. Costuma usar roupas caras e tecnológicas, com postura confiante. Como Iron Man, veste uma armadura vermelha e dourada de alta tecnologia, com reator luminoso no peito e emissores de energia nas mãos. A versão desta ficha é baseada na Mysterium Armor.","personality":"Brilhante, sarcástico, espirituoso, arrogante e provocador. Usa humor e confiança excessiva para controlar situações e esconder vulnerabilidades. É um inventor obsessivo, competitivo e estrategista, capaz de preparar soluções improváveis para ameaças muito superiores. Apesar do ego e da impulsividade, possui um senso profundo de responsabilidade e está disposto a se sacrificar para proteger outras pessoas. A interpretação combina a personalidade mais irreverente e emocional do MCU com a inteligência estratégica e a capacidade de preparação do Tony das HQs.","history":"Anthony Edward Stark nasceu em uma família ligada à indústria e à tecnologia. Herdou e transformou as Stark Industries, tornando-se um dos maiores inventores e empresários do mundo. Sua genialidade em engenharia permitiu criar armaduras capazes de enfrentar ameaças que normalmente estariam muito além de qualquer tecnologia humana.\n\nDepois de experiências que o confrontaram diretamente com as consequências de suas invenções, Tony passou a usar sua inteligência e seus recursos para proteger o mundo como Iron Man. Sua trajetória mistura feitos heroicos, decisões moralmente controversas, rivalidades intelectuais e uma tendência a acreditar que pode resolver sozinho problemas que exigiriam confiança nos outros.\n\nEsta versão combina o Tony Stark dos quadrinhos — especialmente sua capacidade de preparar contramedidas para adversários como Victor von Doom — com o humor, a personalidade pública e o desenvolvimento emocional do Tony do MCU. A armadura principal é a Mysterium Armor, projetada para resistir a ameaças mágicas, refletindo sua busca por soluções tecnológicas mesmo diante do sobrenatural.","motivation":"- Proteger a Terra de ameaças tecnológicas, místicas, alienígenas e cósmicas.\n- Corrigir os danos causados por suas próprias invenções e decisões.\n- Desenvolver tecnologia capaz de enfrentar inimigos que parecem impossíveis de derrotar.\n- Provar que preparação, inteligência e criatividade podem superar força bruta e poderes sobrenaturais.\n- Aprender a confiar em aliados e não carregar sozinho todas as responsabilidades.","relationships":"- Vingadores: equipe e aliados centrais.\n- Pepper Potts: parceira afetiva e figura importante em sua vida pessoal e profissional.\n- James Rhodes: amigo próximo e aliado de confiança.\n- Peter Parker: jovem herói que Tony orienta e protege, embora a relação possa variar conforme a continuidade.\n- Victor von Doom: rival intelectual e adversário recorrente; representa um dos desafios para os quais Tony desenvolve contramedidas.","notes":"CONCEITO: combinação do Tony Stark das HQs (estrategista, inventor, capaz de preparar tecnologia para enfrentar Doutor Destino) com o Tony Stark do MCU (sarcástico, carismático, impulsivo e emocionalmente marcado por suas escolhas).\n\nARMADURA PRINCIPAL: Iron Man's Mysterium Armor. O livro de referência a registra como uma armadura de Rank 5, com proteção especial contra magia. Seu perfil concede atributos Corpo a Corpo 3, Agilidade 4, Resiliência 6, Vigilância 4, Ego 5 e Lógica 5, além do Trait Fearless.\n\nAs armaduras de batalha concedem Tech Reliance e a restrição Worn; a Tag Extreme Appearance representa a presença visual da armadura. Mysterium, Salvation e Summonable são registrados na descrição do equipamento porque não aparecem como poderes selecionáveis comuns no catálogo da ficha. Os poderes selecionáveis cadastrados abaixo representam os recursos de combate presentes no perfil da armadura.\n\nA ficha representa Tony já equipado com a Mysterium Armor. A Hulkbuster e outras armaduras podem ser adicionadas posteriormente como formas ou itens separados, com aprovação do Narrador.","userNote1":"Versão híbrida: HQs + MCU. O foco é o Tony inventor e estrategista, mas com o humor, a arrogância e a humanidade da interpretação cinematográfica.","userNote2":"A Mysterium Armor é a armadura principal desta ficha. Não confundir com a Hulkbuster: esta versão é especializada em enfrentar ameaças mágicas, não em maximizar força física.","userNote3":"Rank 5. Origem: High Tech: Battle Suit. Ocupação: Engineer. Atributos conforme o perfil da Mysterium Armor no material de referência: Melee 3, Agility 4, Resilience 6, Vigilance 4, Ego 5, Logic 5.","teamRole":"Estrategista, inventor e combatente de suporte tecnológico","teamNotes":"Fornece análise tática, armamento especializado, sistemas de comunicação e contramedidas tecnológicas.","affiliations":"Vingadores; Stark Industries","hqName":"Stark Tower","hqLocation":"Manhattan, Nova York, Estados Unidos","hqCapacity":"","hqTeam":"Vingadores","hqDetails":"Torre tecnológica e sede empresarial; pode funcionar como laboratório, centro de comando e base dos Vingadores conforme a continuidade da campanha.","npcs":"A.U.R.A.; F.R.I.D.A.Y.; Pepper Potts; James Rhodes","sessionNotes":"","gmApproval":"Não","ruleExceptions":"A Mysterium Armor é tratada como a armadura de batalha principal e sua descrição segue o perfil de equipamento do material de referência. Ajustes de poderes, restrições e estatísticas adicionais devem ser aprovados pelo Narrador.","attributes":{"Melee":3,"Agility":4,"Resilience":6,"Vigilance":4,"Ego":5,"Logic":5},"attributePermanent":{},"attributeTemporary":{},"powerPicks":[{"id":"accuracy-1","name":"Accuracy 1","catalogName":"Accuracy 1","levelValue":null,"levelRange":null,"sets":["Basic Powers"],"basic":true,"starred":true,"minRank":null,"prerequisites":[],"setChoice":"Basic Powers","originPower":false,"surprisingOverride":false,"narrativeOnly":false},{"id":"elemental-burst","name":"Elemental Burst","catalogName":"Elemental Burst","levelValue":null,"levelRange":null,"sets":["Elemental Control"],"basic":false,"starred":false,"minRank":null,"prerequisites":[],"setChoice":"Elemental Control","originPower":false,"surprisingOverride":false,"narrativeOnly":false},{"id":"elemental-blast","name":"Elemental Blast","catalogName":"Elemental Blast","levelValue":null,"levelRange":null,"sets":["Elemental Control"],"basic":false,"starred":false,"minRank":2,"prerequisites":["Elemental Burst"],"setChoice":"Elemental Control","originPower":false,"surprisingOverride":false,"narrativeOnly":false},{"id":"elemental-barrier","name":"Elemental Barrier","catalogName":"Elemental Barrier","levelValue":null,"levelRange":null,"sets":["Elemental Control"],"basic":false,"starred":false,"minRank":2,"prerequisites":["Elemental Blast"],"setChoice":"Elemental Control","originPower":false,"surprisingOverride":false,"narrativeOnly":false},{"id":"elemental-barrage","name":"Elemental Barrage","catalogName":"Elemental Barrage","levelValue":null,"levelRange":null,"sets":["Elemental Control"],"basic":false,"starred":false,"minRank":4,"prerequisites":["Elemental Blast"],"setChoice":"Elemental Control","originPower":false,"surprisingOverride":false,"narrativeOnly":false},{"id":"elemental-push","name":"Elemental Push","catalogName":"Elemental Push","levelValue":null,"levelRange":null,"sets":["Elemental Control"],"basic":false,"starred":false,"minRank":3,"prerequisites":["Elemental Burst"],"setChoice":"Elemental Control","originPower":false,"surprisingOverride":false,"narrativeOnly":false},{"id":"elemental-ricochet","name":"Elemental Ricochet","catalogName":"Elemental Ricochet","levelValue":null,"levelRange":null,"sets":["Elemental Control"],"basic":false,"starred":false,"minRank":3,"prerequisites":["Elemental Burst"],"setChoice":"Elemental Control","originPower":false,"surprisingOverride":false,"narrativeOnly":false},{"id":"environmental-protection","name":"Environmental Protection","catalogName":"Environmental Protection","levelValue":null,"levelRange":null,"sets":["Basic Powers"],"basic":true,"starred":false,"minRank":null,"prerequisites":[],"setChoice":"Basic Powers","originPower":false,"surprisingOverride":false,"narrativeOnly":false},{"id":"flight-2","name":"Flight 2","catalogName":"Flight 2","levelValue":null,"levelRange":null,"sets":["Basic Powers"],"basic":true,"starred":false,"minRank":null,"prerequisites":[],"setChoice":"Basic Powers","originPower":false,"surprisingOverride":false,"narrativeOnly":false},{"id":"mighty-2","name":"Mighty 2","catalogName":"Mighty 2","levelValue":null,"levelRange":null,"sets":["Basic Powers"],"basic":true,"starred":true,"minRank":null,"prerequisites":[],"setChoice":"Basic Powers","originPower":false,"surprisingOverride":false,"narrativeOnly":false},{"id":"sturdy-3","name":"Sturdy 3","catalogName":"Sturdy 3","levelValue":null,"levelRange":null,"sets":["Basic Powers"],"basic":true,"starred":true,"minRank":null,"prerequisites":[],"setChoice":"Basic Powers","originPower":false,"surprisingOverride":false,"narrativeOnly":false},{"id":"supernova","name":"Supernova","catalogName":"Supernova","levelValue":null,"levelRange":null,"sets":["Elemental Control"],"basic":false,"starred":false,"minRank":4,"prerequisites":["Elemental Blast"],"setChoice":"Elemental Control","originPower":false,"surprisingOverride":false,"narrativeOnly":false}],"healingFactorCombatantName":"","turnCounter":0,"healingFactorLastTurn":0,"traitsChosen":["Combat Expert","Combat Reflexes","Famous","Iron Will","Presence"],"tagsManual":["Heroic","Public Identity","Rich"],"customTraits":[],"customTags":[],"customOrigins":[],"customOccupations":[],"powerToAttributes":0,"powerToTraits":0,"originRankActive":true,"alternateFormActive":false,"secondOriginApproved":false,"secondOriginRankActive":true,"healthCurrent":180,"focusCurrent":120,"karmaCurrent":5,"damageReduction":0,"conditions":[],"concentrations":[],"forms":[],"inventory":[{"name":"Iron Man's Mysterium Armor","type":"Armadura / traje","quantity":1,"weight":90,"equipped":true,"details":"Armadura de batalha de alta tecnologia construída por Tony Stark e projetada para protegê-lo de ameaças mágicas. Perfil de Rank 5; Valor de Poder 17 no material de referência. Poderes do perfil: Accuracy 1; Elemental Barrage (Energy); Elemental Barrier (Energy); Elemental Blast (Energy); Elemental Burst (Energy); Elemental Push (Energy); Elemental Ricochet (Energy); Environmental Protection; Flight 2; Mighty 2; Mysterium; Salvation; Sturdy 3; Summonable; Supernova. Restrições: Flashy e Worn. Concede o Trait Fearless quando vestida. Peso de 90 kg é estimativa de organização da mesa, não valor oficial."},{"name":"Reator Arc","type":"Equipamento","quantity":1,"weight":0.5,"equipped":true,"details":"Fonte de energia compacta integrada à armadura; mantém os sistemas vitais e os emissores energéticos."},{"name":"Assistente de IA embarcada","type":"Equipamento","quantity":1,"weight":0,"equipped":true,"details":"Sistema de inteligência artificial para análise tática, diagnóstico, navegação, comunicação e controle da armadura. A identidade da IA pode ser A.U.R.A. ou F.R.I.D.A.Y., conforme a continuidade adotada."},{"name":"Interface holográfica e comunicador","type":"Equipamento","quantity":1,"weight":0.2,"equipped":true,"details":"Interface de projeção, comunicação criptografada, telemetria e acesso remoto aos sistemas Stark."}],"historyLog":[],"combatants":[],"round":0,"turnIndex":0,"manualModifiers":[],"tagPassives":{},"skillPassives":[],"surprisingPowerUsed":false,"secondaryMutationApplied":false}};
+
 /* ===== MARVEL LAB: CRUD seguro de poderes, traços, passivas e Tags ===== */
 let LAB_MODE='powers',LAB_SELECTED=null;
 const labArrays={powers:'customPowers',traits:'customTraitRecords',tags:'customTagLibrary'};
@@ -2386,6 +2556,8 @@ const oldRenderAll=renderAll;
 renderAll=function(){oldRenderAll();if($('#view-lab'))renderLab();};
 bindLab();
 /* Fim do MARVEL LAB */
+
+
 /* Revisão estrutural compatível: preserva dados e funcionalidades existentes. */
 (function(){
  const $q=(sel,root=document)=>root.querySelector(sel);
@@ -2493,6 +2665,8 @@ bindLab();
  const originalRenderPlay=renderPlay;
  renderPlay=function(){originalRenderPlay();syncLossControls?.();};
 })();
+
+
 /* Revisão complementar: união do dossiê/biografia, imagem padrão e guias por página. */
 (function(){
  const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>Array.from(r.querySelectorAll(s));
@@ -2548,16 +2722,18 @@ bindLab();
  document.addEventListener('click',e=>{const a=e.target.closest('[data-guide-target]');if(!a)return;e.preventDefault();const target=document.getElementById(a.dataset.guideTarget);target?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});});
  updateActiveGuide();
 })();
-/* J.A.R.V.I.S. relocates explanatory copy to the foot of its card, never beside a field. */
+
+
+/* A.U.R.A. relocates explanatory copy to the foot of its card, never beside a field. */
 (function(){
  const selector=':scope > p.tiny.muted, .sourcefoot, .size-reference, .notice.info.tiny, .rule-notes';
  function placeNotes(root=document){
   root.querySelectorAll('.view .card').forEach(card=>{
-   const notes=Array.from(card.querySelectorAll(selector)).filter(n=>!n.closest('.jarvis-footnotes')&&!n.querySelector('input,select,textarea,button,a')); 
+   const notes=Array.from(card.querySelectorAll(selector)).filter(n=>!n.closest('.AURA-footnotes')&&!n.querySelector('input,select,textarea,button,a')); 
    if(!notes.length)return;
-   let box=card.querySelector(':scope > .jarvis-footnotes');
-   if(!box){box=document.createElement('aside');box.className='jarvis-footnotes';box.setAttribute('aria-label','Observações do sistema J.A.R.V.I.S.');const title=document.createElement('span');title.className='jarvis-footnotes-title';title.textContent='J.A.R.V.I.S. · Observações de sistema';box.appendChild(title);card.appendChild(box);}
-   notes.forEach(n=>{n.classList.add('jarvis-footnote-entry');box.appendChild(n);});
+   let box=card.querySelector(':scope > .AURA-footnotes');
+   if(!box){box=document.createElement('aside');box.className='AURA-footnotes';box.setAttribute('aria-label','Observações do sistema A.U.R.A.');const title=document.createElement('span');title.className='AURA-footnotes-title';title.textContent='A.U.R.A. · Observações de sistema';box.appendChild(title);card.appendChild(box);}
+   notes.forEach(n=>{n.classList.add('AURA-footnote-entry');box.appendChild(n);});
   });
  }
  placeNotes();
@@ -2565,35 +2741,44 @@ bindLab();
  const oldRenderAll=window.renderAll;if(typeof oldRenderAll==='function')window.renderAll=function(){oldRenderAll();placeNotes();};
  const oldSetView=window.setView;if(typeof oldSetView==='function')window.setView=function(id){oldSetView(id);placeNotes();};
 })();
+
 </script>
+
+
 <script>
 /* Organização final da navegação: mantém os módulos e seus IDs originais. */
 (function(){
   const nav = document.getElementById('tabs');
   if (!nav) return;
+
   const order = [
     'character','identity','costume','creation','notes','powers',
     'inventory','annotations','play','campaign','lab','expansions',
     'library','database','audit'
   ];
+
   order.forEach(key => {
     const tab = nav.querySelector('[data-view="' + key + '"]');
     if (tab) nav.appendChild(tab);
   });
+
   const app = document.querySelector('.app');
   if (!app) return;
+
   const viewOrder = [
     'view-character','view-identity','view-costume','view-biography',
     'view-creation','view-notes','view-powers','view-inventory',
     'view-annotations','view-dice20','view-play','view-campaign',
     'view-lab','view-expansions','view-library','view-database','view-audit'
   ];
+
   viewOrder.forEach(id => {
     const view = document.getElementById(id);
     if (view) app.appendChild(view);
   });
 })();
 </script>
+
 <style>
 /* Navegação retrátil: ao fechar, o menu desaparece e o conteúdo ganha toda a largura. */
 .app{width:100%;max-width:none;margin:0;padding:18px clamp(12px,2vw,30px)}
@@ -2639,17 +2824,20 @@ body.nav-hidden .grid{width:100%;grid-template-columns:repeat(12,minmax(0,1fr))}
  document.addEventListener('input',e=>{if(e.target.matches('[data-attr]'))updateHeroAttributes();});
 })();
 </script>
-<style id="jarvis-layout-refinement">
-/* J.A.R.V.I.S. — navegação lateral integral e layout adaptável.
+
+
+<style id="AURA-layout-refinement">
+/* A.U.R.A. — navegação lateral integral e layout adaptável.
    Camada de apresentação: não altera IDs, campos, dados ou regras existentes. */
-:root{--jarvis-sidebar-width:272px}
+:root{--AURA-sidebar-width:272px}
 html{scroll-padding-top:18px}
 body{overflow-x:hidden}
+
 /* Navegação fixa, independente da altura/rolagem do conteúdo principal. */
 .nav-shell:not(.nav-closed){
   position:fixed!important;
   top:0!important;right:auto!important;bottom:0!important;left:0!important;
-  width:var(--jarvis-sidebar-width)!important;
+  width:var(--AURA-sidebar-width)!important;
   height:100vh!important;
   height:100dvh!important;
   max-height:none!important;
@@ -2681,16 +2869,18 @@ body{overflow-x:hidden}
   overflow-wrap:anywhere;line-height:1.3;border-radius:9px;
 }
 .nav-shell:not(.nav-closed) #tabs .tab.active{border-color:#e76b7c88}
+
 /* Compensa a largura do menu apenas no layout desktop. */
 .app{
   width:100%;max-width:none;margin:0;
   padding:18px clamp(12px,2vw,30px) 26px
-         calc(var(--jarvis-sidebar-width) + clamp(12px,2vw,30px))!important;
+         calc(var(--AURA-sidebar-width) + clamp(12px,2vw,30px))!important;
 }
 body.nav-hidden .app{
   width:100%;max-width:none;
   padding:18px clamp(12px,2vw,30px) 26px!important;
 }
+
 /* O modo recolhido mantém o botão acessível, sem reservar espaço lateral. */
 .nav-shell.nav-closed{
   position:fixed!important;top:12px!important;right:14px!important;
@@ -2705,12 +2895,14 @@ body.nav-hidden .app{
 }
 .nav-shell.nav-closed .nav-toggle::before{content:'☰';font-size:21px}
 .nav-shell.nav-closed .nav-toggle span{display:none}
+
 /* Grid fluido: mantém os spans originais, mas evita colunas espremidas. */
 .grid,.formgrid{width:100%;min-width:0}
 .grid>* ,.formgrid>*{min-width:0}
 .card,.field,.tablewrap,.catalog{min-width:0;max-width:100%}
 .field input,.field select,.field textarea,.control{max-width:100%;min-width:0}
 .tablewrap{max-width:100%;overflow-x:auto;overscroll-behavior-x:contain}
+
 @media (min-width:901px) and (max-width:1180px){
   .span-8,.span-7{grid-column:span 12}
   .span-6,.span-5,.span-4,.span-3{grid-column:span 6}
@@ -2723,7 +2915,7 @@ body.nav-hidden .app{
 @media (max-width:760px){
   /* Em telas estreitas o menu funciona como painel sobreposto, sem esmagar o conteúdo. */
   .app,body.nav-hidden .app{padding:12px!important}
-  .nav-shell:not(.nav-closed){width:min(var(--jarvis-sidebar-width),88vw)!important}
+  .nav-shell:not(.nav-closed){width:min(var(--AURA-sidebar-width),88vw)!important}
   .top{gap:12px}
   .topactions{max-width:100%}
   .grid{gap:12px}
@@ -2756,7 +2948,10 @@ body.nav-hidden .app{
   .app,body.nav-hidden .app{padding:0!important}
 }
 </style>
-<style id="jarvis-browser-compatibility-fix">
+
+
+
+<style id="AURA-browser-compatibility-fix">
 /* Correções de compatibilidade e posicionamento do resumo mecânico. */
 /* Fallbacks explícitos para navegadores sem unidades dinâmicas de viewport. */
 .nav-shell:not(.nav-closed){
@@ -2771,6 +2966,7 @@ body.nav-hidden .app{
 @supports (height:100dvh){
   .nav-shell:not(.nav-closed){height:100dvh!important}
 }
+
 /* Em larguras intermediárias, o menu fica sobreposto e não rouba
    a largura necessária ao painel de identificação + resumo mecânico. */
 @media screen and (min-width:761px) and (max-width:1180px){
@@ -2795,6 +2991,7 @@ body.nav-hidden .app{
     grid-column:span 4!important;
   }
 }
+
 /* Em telas estreitas, os dois painéis passam a ocupar linhas separadas. */
 @media screen and (max-width:760px){
   .nav-shell:not(.nav-closed){
@@ -2812,6 +3009,7 @@ body.nav-hidden .app{
     grid-column:span 12!important;
   }
 }
+
 /* Melhor comportamento de toque e foco em Chrome, Firefox, Edge e Safari. */
 .nav-shell #tabs{touch-action:pan-y}
 .nav-toggle:focus-visible,.tab:focus-visible,
@@ -2820,7 +3018,9 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
   outline-offset:2px;
 }
 </style>
-<style id="jarvis-powers-layout-and-mobile-v3">
+
+
+<style id="AURA-powers-layout-and-mobile-v3">
 /* Poderes: escolhas em painel amplo, catálogo logo abaixo. */
 #view-powers > .grid{
   display:grid!important;
@@ -2899,14 +3099,15 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
   gap:10px;
 }
 #view-powers .toolbar > *{min-width:0;width:100%}
+
 /* Navegação aberta: todas as páginas recebem a largura restante do viewport.
    A navegação deixa de sobrepor o conteúdo em desktop e tablets horizontais. */
 @media screen and (min-width:761px){
   .app{
     box-sizing:border-box!important;
-    width:calc(100% - var(--jarvis-sidebar-width,272px))!important;
+    width:calc(100% - var(--AURA-sidebar-width,272px))!important;
     max-width:none!important;
-    margin-left:var(--jarvis-sidebar-width,272px)!important;
+    margin-left:var(--AURA-sidebar-width,272px)!important;
     padding:18px clamp(12px,2vw,30px) 26px!important;
   }
   body.nav-hidden .app{
@@ -2916,7 +3117,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
   .nav-shell:not(.nav-closed){
     position:fixed!important;
     inset:0 auto 0 0!important;
-    width:var(--jarvis-sidebar-width,272px)!important;
+    width:var(--AURA-sidebar-width,272px)!important;
     height:100vh!important;
     height:100dvh!important;
   }
@@ -2924,13 +3125,14 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
   .view,.view > .grid,.view .card{min-width:0;max-width:100%}
 }
 @media screen and (min-width:761px) and (max-width:1050px){
-  :root{--jarvis-sidebar-width:220px}
+  :root{--AURA-sidebar-width:220px}
   .nav-shell:not(.nav-closed){width:220px!important}
   .app{width:calc(100% - 220px)!important;margin-left:220px!important;padding:14px!important}
   body.nav-hidden .app{width:100%!important;margin-left:0!important}
   .grid{gap:10px}
   .card{padding:13px}
 }
+
 /* Celular: navegação aberta vira painel no fluxo da página, sem cobrir os campos.
    Menu tem rolagem própria e conteúdo continua acessível abaixo dele. */
 @media screen and (max-width:760px){
@@ -3029,8 +3231,10 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
   #selectedPowers > .listitem{transition:none!important}
 }
 </style>
-<style id="marvel-jarvis-visual-identity-v4">
-/* Identidade visual Marvel + J.A.R.V.I.S.: vermelho heroico, dourado e HUD ciano. */
+
+
+<style id="marvel-AURA-visual-identity-v4">
+/* Identidade visual Marvel + A.U.R.A.: vermelho heroico, dourado e HUD ciano. */
 :root{
   color-scheme:dark;
   --bg:#050b16;
@@ -3081,7 +3285,6 @@ body::before{
   box-shadow:0 12px 34px #0005,inset 0 1px #ffffff0a;
 }
 .top::after{
-  content:"STARK INDUSTRIES  /  TACTICAL SYSTEMS";
   position:absolute;
   right:17px;
   top:5px;
@@ -3128,10 +3331,10 @@ body::before{
   inset:-5px;
   border:1px dashed #65dff5a6;
   border-radius:50%;
-  animation:jarvis-orbit 24s linear infinite;
+  animation:AURA-orbit 24s linear infinite;
   pointer-events:none;
 }
-@keyframes jarvis-orbit{to{transform:rotate(360deg)}}
+@keyframes AURA-orbit{to{transform:rotate(360deg)}}
 .nav-shell:not(.nav-closed){
   background:linear-gradient(180deg,#091525f7,#07111ef5);
   border-right:1px solid #2b526a;
@@ -3219,9 +3422,11 @@ button:focus-visible,summary:focus-visible{
   .top,.card{box-shadow:none!important}
 }
 </style>
+
+
 <section class="view" id="view-scales">
  <div class="dossier-cover card span-12">
-  <div class="dossier-stamp">J.A.R.V.I.S. · PROTOCOLO DE ESCALA</div>
+  <div class="dossier-stamp">A.U.R.A. · PROTOCOLO DE ESCALA</div>
   <div class="dossier-cover-grid"><div><div class="eyebrow">Marvel Multiverse Role-Playing Game · Terra-2030</div><h2>Escalas extraordinárias — Rank X &amp; Rank K</h2><p>Dois sistemas separados. Rank X representa entidades narrativas extraordinárias de Secret Wars; Rank K é a escala kaiju do Godzilla Sourcebook. Nenhum deles é um Rank 7.</p></div><div class="dossier-seal"><span>X/K</span><small>ESCALA<br>ESPECIAL</small></div></div>
   <div class="dossier-meta"><span>RANK X: NARRADOR</span><span>RANK K: KAIJU</span><span>SEM CONVERSÃO AUTOMÁTICA PARA RANK 1–6</span></div>
  </div>
@@ -3285,9 +3490,9 @@ button:focus-visible,summary:focus-visible{
  if(app&&view)app.appendChild(view);
  const fields=[...document.querySelectorAll('[data-scale-field]')];
  function activeCharacter(){try{return typeof active==='function'?active():null}catch(e){return null}}
- function read(){const c=activeCharacter();return c&&c.jarvisScale&&typeof c.jarvisScale==='object'?c.jarvisScale:{scaleType:'standard',controller:'player'};}
+ function read(){const c=activeCharacter();return c&&c.AURAScale&&typeof c.AURAScale==='object'?c.AURAScale:{scaleType:'standard',controller:'player'};}
  function paint(){const d=read();fields.forEach(el=>{const v=d[el.dataset.scaleField];if(el.type==='checkbox')el.checked=!!v;else if(v!==undefined)el.value=String(v)});document.querySelectorAll('[data-scale-panel]').forEach(p=>{p.hidden=p.dataset.scalePanel!==d.scaleType});const refs={'Abstract Entity':'Tags: Alien Heritage, Allspeak, Extreme Appearance. Traits: Connections: Abstract Entities, Fresh Eyes, Loner, Stranger, Weird. Poderes narrativos: Immortality, Invulnerable Form, Invulnerable Mind, Manifestation.','Cosmic Being':'Tags: Alien Heritage, Allspeak, Extreme Appearance. Traits: Connections: Cosmic Beings, Fresh Eyes, Loner, Stranger, Unusual Size (frequente), Weird. Poderes narrativos: Immortality, Invulnerable Form, Invulnerable Mind, Manifestation.','Dominion':'Tags: A.I., Allspeak, Extreme Appearance. Traits: Eidetic Memory, Font of Information, Fresh Eyes, Loner, Weird. Poderes narrativos: Immortality, Invulnerable Form, Invulnerable Mind, Timeless. Limitação: Limited Timelines.','Primordial Being':'Tags: Alien Heritage, Allspeak, Extreme Appearance. Traits: Connections: Elders of the Universe, Fresh Eyes, Loner, Stranger, Unusual Size (frequente), Weird. Poder narrativo: Immortality. Limitação: Limited Omnipotence.'};const ref=document.getElementById('xOriginReference');if(ref)ref.textContent=refs[document.querySelector('[data-scale-field=\"xOrigin\"]')?.value]||'Origem personalizada: registre Traits, Tags, poderes e limitações autorizados pelo Narrador.';const status=document.getElementById('scaleSaveStatus');if(status)status.textContent='Dados carregados';}
- function write(){const c=activeCharacter();if(!c){alert('Nenhum personagem ativo.');return}const d={...(c.jarvisScale||{})};fields.forEach(el=>{d[el.dataset.scaleField]=el.type==='checkbox'?el.checked:el.value});c.jarvisScale=d;if(typeof save==='function')save();const status=document.getElementById('scaleSaveStatus');if(status)status.textContent='Salvo no personagem';}
+ function write(){const c=activeCharacter();if(!c){alert('Nenhum personagem ativo.');return}const d={...(c.AURAScale||{})};fields.forEach(el=>{d[el.dataset.scaleField]=el.type==='checkbox'?el.checked:el.value});c.AURAScale=d;if(typeof save==='function')save();const status=document.getElementById('scaleSaveStatus');if(status)status.textContent='Salvo no personagem';}
  fields.forEach(el=>el.addEventListener('change',()=>{if(el.dataset.scaleField==='scaleType')paint();write()}));
  document.getElementById('scaleSave')?.addEventListener('click',write);
  document.getElementById('scaleLoad')?.addEventListener('click',paint);
@@ -3296,28 +3501,30 @@ button:focus-visible,summary:focus-visible{
  paint();
 })();
 </script>
+
+
 <style>
 /* Modos de escala ativos na ficha principal */
 #activeScaleBanner{display:none;margin:12px 0;padding:14px 16px;border:1px solid var(--line,#31516b);border-left:4px solid #55c8e8;border-radius:12px;background:linear-gradient(110deg,rgba(16,46,67,.96),rgba(8,18,32,.96));}
 #activeScaleBanner strong{display:block;font-size:1.05rem;margin-bottom:4px;color:#fff}
 #activeScaleBanner span{color:#b9d2e4;font-size:.88rem}
-body.jarvis-scale-x #activeScaleBanner,body.jarvis-scale-k #activeScaleBanner{display:block}
+body.AURA-scale-x #activeScaleBanner,body.AURA-scale-k #activeScaleBanner{display:block}
 /* A ficha mecânica permanece visível em todas as escalas; Rank X/K não apagam atributos. */
-body.jarvis-scale-x .mechanics-card,body.jarvis-scale-k .mechanics-card{display:block!important;opacity:1!important;visibility:visible!important}
-body.jarvis-scale-x .mechanics-card,body.jarvis-scale-k .mechanics-card{outline:1px solid rgba(229,189,112,.38)}
-body.jarvis-scale-x .mechanics-card:after,body.jarvis-scale-k .mechanics-card:after{content:"Valores de manifestação / referência — consulte as regras da escala ativa";display:block;margin-top:12px;padding:9px 12px;border:1px solid var(--line);border-radius:9px;color:var(--muted);font-size:12px;background:#0a1220}
-body.jarvis-scale-x [data-field="rank"],body.jarvis-scale-x [data-field="rankCap"],body.jarvis-scale-k [data-field="rank"],body.jarvis-scale-k [data-field="rankCap"]{pointer-events:none;opacity:.45}
-body.jarvis-scale-x #rankPill{background:#7650a8;color:white}
-body.jarvis-scale-k #rankPill{background:#a45b24;color:white}
+body.AURA-scale-x .mechanics-card,body.AURA-scale-k .mechanics-card{display:block!important;opacity:1!important;visibility:visible!important}
+body.AURA-scale-x .mechanics-card,body.AURA-scale-k .mechanics-card{outline:1px solid rgba(229,189,112,.38)}
+body.AURA-scale-x .mechanics-card:after,body.AURA-scale-k .mechanics-card:after{content:"Valores de manifestação / referência — consulte as regras da escala ativa";display:block;margin-top:12px;padding:9px 12px;border:1px solid var(--line);border-radius:9px;color:var(--muted);font-size:12px;background:#0a1220}
+body.AURA-scale-x [data-field="rank"],body.AURA-scale-x [data-field="rankCap"],body.AURA-scale-k [data-field="rank"],body.AURA-scale-k [data-field="rankCap"]{pointer-events:none;opacity:.45}
+body.AURA-scale-x #rankPill{background:#7650a8;color:white}
+body.AURA-scale-k #rankPill{background:#a45b24;color:white}
 </style>
 <div id="activeScaleBanner" role="status" aria-live="polite"><strong id="activeScaleTitle"></strong><span id="activeScaleDescription"></span></div>
 <script>
 (function(){
  const $=s=>document.querySelector(s);
  function getChar(){try{return typeof active==='function'?active():null}catch(e){return null}}
- function getScale(c){return c?.jarvisScale?.scaleType||((c?.rankXMode)?'x':(c?.rankKMode)?'k':'standard')}
- function repaint(){const c=getChar();if(!c)return;const banner=$('#activeScaleBanner'),hero=$('#heroImagePreview');if(banner&&hero&&banner.previousElementSibling!==hero.parentElement)hero.parentElement.insertAdjacentElement('afterend',banner);const mode=getScale(c);document.body.classList.toggle('jarvis-scale-x',mode==='x');document.body.classList.toggle('jarvis-scale-k',mode==='k');const pill=$('#rankPill'),title=$('#activeScaleTitle'),desc=$('#activeScaleDescription');if(pill)pill.textContent=mode==='x'?'Rank X · Narrador':mode==='k'?'Rank K · Perfil Kaiju':`Patamar ${typeof effectiveRank==='function'?effectiveRank(c):c.rank||1}`;if(title)title.textContent=mode==='x'?'MODO RANK X ATIVO · ENTIDADE NARRATIVA':mode==='k'?'MODO RANK K ATIVO · KAIJU':'MODO PADRÃO · MARVEL MULTIVERSE RPG';if(desc)desc.textContent=mode==='x'?'A ficha está identificada como Rank X. Não é Rank 7: atributos, Saúde e Foco convencionais não são usados como escala de poder. Controle narrativo do Narrador.':mode==='k'?'A ficha está identificada como Rank K. Use o módulo kaiju para escala, perfil e encontro; não converte para Rank 1–6.':'Personagem no sistema convencional de Patamares 1–6.';}
- function apply(mode){const c=getChar();if(!c){alert('Selecione ou crie um personagem primeiro.');return}c.jarvisScale=c.jarvisScale&&typeof c.jarvisScale==='object'?c.jarvisScale:{};c.jarvisScale.scaleType=mode;c.jarvisScale.controller=mode==='standard'?'player':'narrator';c.rankXMode=mode==='x';c.rankKMode=mode==='k';if(mode==='x'){c.jarvisScale.xOrigin=c.jarvisScale.xOrigin||'Abstract Entity';}if(mode==='k'){c.jarvisScale.kState=c.jarvisScale.kState||'Ativo';c.jarvisScale.kSpecies=c.jarvisScale.kSpecies||'Kaiju';c.jarvisScale.kProfile=c.jarvisScale.kProfile||c.codename||c.realName||'';c.jarvisScale.kSize=c.jarvisScale.kSize||'Titanic';}if(typeof save==='function')save();document.dispatchEvent(new Event('characterchange'));if(typeof renderAll==='function')renderAll();repaint();const status=$('#scaleSaveStatus');if(status)status.textContent=mode==='x'?'Modo Rank X aplicado à ficha':mode==='k'?'Modo Rank K aplicado à ficha':'Modo convencional restaurado';}
+ function getScale(c){return c?.AURAScale?.scaleType||((c?.rankXMode)?'x':(c?.rankKMode)?'k':'standard')}
+ function repaint(){const c=getChar();if(!c)return;const banner=$('#activeScaleBanner'),hero=$('#heroImagePreview');if(banner&&hero&&banner.previousElementSibling!==hero.parentElement)hero.parentElement.insertAdjacentElement('afterend',banner);const mode=getScale(c);document.body.classList.toggle('AURA-scale-x',mode==='x');document.body.classList.toggle('AURA-scale-k',mode==='k');const pill=$('#rankPill'),title=$('#activeScaleTitle'),desc=$('#activeScaleDescription');if(pill)pill.textContent=mode==='x'?'Rank X · Narrador':mode==='k'?'Rank K · Perfil Kaiju':`Patamar ${typeof effectiveRank==='function'?effectiveRank(c):c.rank||1}`;if(title)title.textContent=mode==='x'?'MODO RANK X ATIVO · ENTIDADE NARRATIVA':mode==='k'?'MODO RANK K ATIVO · KAIJU':'MODO PADRÃO · MARVEL MULTIVERSE RPG';if(desc)desc.textContent=mode==='x'?'A ficha está identificada como Rank X. Não é Rank 7: atributos, Saúde e Foco convencionais não são usados como escala de poder. Controle narrativo do Narrador.':mode==='k'?'A ficha está identificada como Rank K. Use o módulo kaiju para escala, perfil e encontro; não converte para Rank 1–6.':'Personagem no sistema convencional de Patamares 1–6.';}
+ function apply(mode){const c=getChar();if(!c){alert('Selecione ou crie um personagem primeiro.');return}c.AURAScale=c.AURAScale&&typeof c.AURAScale==='object'?c.AURAScale:{};c.AURAScale.scaleType=mode;c.AURAScale.controller=mode==='standard'?'player':'narrator';c.rankXMode=mode==='x';c.rankKMode=mode==='k';if(mode==='x'){c.AURAScale.xOrigin=c.AURAScale.xOrigin||'Abstract Entity';}if(mode==='k'){c.AURAScale.kState=c.AURAScale.kState||'Ativo';c.AURAScale.kSpecies=c.AURAScale.kSpecies||'Kaiju';c.AURAScale.kProfile=c.AURAScale.kProfile||c.codename||c.realName||'';c.AURAScale.kSize=c.AURAScale.kSize||'Titanic';}if(typeof save==='function')save();document.dispatchEvent(new Event('characterchange'));if(typeof renderAll==='function')renderAll();repaint();const status=$('#scaleSaveStatus');if(status)status.textContent=mode==='x'?'Modo Rank X aplicado à ficha':mode==='k'?'Modo Rank K aplicado à ficha':'Modo convencional restaurado';}
  $('#applyScaleX')?.addEventListener('click',()=>apply('x'));
  $('#applyScaleK')?.addEventListener('click',()=>apply('k'));
  $('#applyScaleStandard')?.addEventListener('click',()=>apply('standard'));
@@ -3332,8 +3539,10 @@ body.jarvis-scale-k #rankPill{background:#a45b24;color:white}
  repaint();
 })();
 </script>
-<style id="jarvis-critical-layout-fix">
-/* Auditoria crítica v2.1: páginas independentes, conteúdo contido e campos sem overflow. */
+
+
+<style id="AURA-critical-layout-fix">
+/* Auditoria crítica V3.1: páginas independentes, conteúdo contido e campos sem overflow. */
 #view-identity,#view-costume,#view-character,#view-scales{width:100%;max-width:100%;min-width:0;}
 #view-identity>.grid,#view-costume>.grid,#view-biography>.grid{width:100%;max-width:100%;min-width:0;margin-inline:0;}
 #view-identity .card,#view-costume .card,#view-identity .field,#view-costume .field{min-width:0;max-width:100%;}
@@ -3347,4 +3556,5 @@ body.jarvis-scale-k #rankPill{background:#a45b24;color:white}
 @media(max-width:700px){#view-identity .formgrid,#view-costume .formgrid{grid-template-columns:repeat(6,minmax(0,1fr));}#view-identity .field.f12,#view-costume .field.f12{grid-column:1/-1;}#view-identity .field.f6,#view-costume .field.f6{grid-column:span 3;}}
 @media print{body.print-dossier #view-identity{display:block!important;margin-top:18px;break-before:page;}#view-identity,#view-costume{overflow:visible!important;width:100%!important;}#view-identity .card,#view-costume .card{break-inside:avoid;box-shadow:none!important;}}
 </style>
+
 </body></html>

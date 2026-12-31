@@ -1,0 +1,1506 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="theme-color" content="#100d1b"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A.U.R.A. — Advanced Unified Reasoning Architecture | Marvel Multiverse RPG | Terra-2030 V4.3</title>
+
+
+
+
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="stylesheet" href="/styles/main.css">
+<link rel="stylesheet" href="/styles/layout.css">
+<link rel="stylesheet" href="/styles/components.css">
+<link rel="stylesheet" href="/styles/aura-theme.css">
+
+
+<!-- A.U.R.A. · Padronização visual das páginas de campanha e conteúdo.
+     Camada exclusivamente visual: preserva IDs, campos, dados e comportamentos. -->
+<style>
+  #view-campaign,
+  #view-lab,
+  #view-expansions {
+    width:100%;
+    max-width:100%;
+    min-width:0;
+    color:var(--text);
+    font-family:inherit;
+    font-size:inherit;
+    line-height:1.55;
+  }
+
+  #view-campaign *,
+  #view-lab *,
+  #view-expansions * {
+    font-family:inherit;
+    box-sizing:border-box;
+  }
+
+  #view-campaign > .grid,
+  #view-lab > .grid,
+  #view-expansions > .grid {
+    display:grid;
+    grid-template-columns:repeat(12,minmax(0,1fr));
+    align-items:start;
+    gap:16px;
+    width:100%;
+    min-width:0;
+    margin:0;
+  }
+
+  #view-campaign .card,
+  #view-lab .card,
+  #view-expansions .card {
+    min-width:0;
+    max-width:100%;
+    border:1px solid var(--line,#29445d);
+    border-radius:var(--radius,14px);
+    background:var(--panel,#0d1929);
+    color:var(--text);
+    box-shadow:var(--shadow,0 10px 28px #0003);
+  }
+
+  #view-campaign .card h2,
+  #view-lab .card h2,
+  #view-expansions .card h2 {
+    margin-top:0;
+    color:var(--text);
+    font-size:1.2rem;
+    line-height:1.3;
+    font-weight:800;
+    letter-spacing:normal;
+  }
+
+  #view-campaign .card h3,
+  #view-lab .card h3,
+  #view-expansions .card h3 {
+    color:var(--text);
+    font-size:1.02rem;
+    line-height:1.35;
+    font-weight:800;
+    letter-spacing:normal;
+  }
+
+  #view-campaign .eyebrow,
+  #view-lab .eyebrow,
+  #view-expansions .eyebrow {
+    font-family:inherit;
+    font-size:.72rem;
+    line-height:1.4;
+    font-weight:800;
+    letter-spacing:.09em;
+    text-transform:uppercase;
+  }
+
+  #view-campaign p,
+  #view-lab p,
+  #view-expansions p,
+  #view-campaign li,
+  #view-lab li,
+  #view-expansions li,
+  #view-campaign label,
+  #view-lab label,
+  #view-expansions label {
+    font-size:inherit;
+    line-height:1.55;
+  }
+
+  #view-campaign input,
+  #view-campaign select,
+  #view-campaign textarea,
+  #view-lab input,
+  #view-lab select,
+  #view-lab textarea,
+  #view-expansions input,
+  #view-expansions select,
+  #view-expansions textarea,
+  #view-campaign button,
+  #view-lab button,
+  #view-expansions button {
+    font:inherit;
+  }
+
+  #view-campaign .formgrid,
+  #view-lab .formgrid,
+  #view-expansions .formgrid {
+    grid-template-columns:repeat(12,minmax(0,1fr));
+    gap:12px;
+  }
+
+  #view-campaign .field,
+  #view-lab .field,
+  #view-expansions .field {
+    min-width:0;
+  }
+
+  /* Laboratório: usa a mesma malha de cartões das demais páginas. */
+  #view-lab .lab-shell {
+    display:grid;
+    grid-template-columns:repeat(12,minmax(0,1fr));
+    gap:16px;
+    width:100%;
+    min-width:0;
+    margin:0!important;
+    grid-column:1/-1;
+  }
+
+  #view-lab .lab-shell > .card {
+    grid-column:span 6;
+    margin:0;
+  }
+
+  #view-lab > .grid > .card.span-12 {
+    grid-column:1/-1;
+  }
+
+  /* Expansões: preserva o formato de arquivo, mas aplica a tipografia e
+     a superfície de cartão usadas no restante da A.U.R.A. */
+  #view-expansions .dossier-cover,
+  #view-expansions .dossier-panel {
+    background:var(--panel,#0d1929);
+    border-color:var(--line,#29445d);
+    color:var(--text);
+    box-shadow:var(--shadow,0 10px 28px #0003);
+  }
+
+  #view-expansions .dossier-cover {
+    grid-column:1/-1;
+  }
+
+  #view-expansions .source-record,
+  #view-expansions .protocol {
+    font-family:inherit;
+    line-height:1.55;
+  }
+
+  #view-expansions .source-record b,
+  #view-expansions .protocol b {
+    font-size:.96rem;
+    line-height:1.4;
+  }
+
+  #view-expansions .dossier-stamp,
+  #view-expansions .dossier-meta,
+  #view-expansions .source-chip {
+    font-family:inherit;
+    letter-spacing:.06em;
+  }
+
+  @media(max-width:760px) {
+    #view-campaign > .grid,
+    #view-lab > .grid,
+    #view-expansions > .grid {
+      grid-template-columns:minmax(0,1fr);
+      gap:12px;
+    }
+    #view-campaign .span-6,
+    #view-campaign .span-12,
+    #view-lab .span-6,
+    #view-lab .span-12,
+    #view-expansions .span-6,
+    #view-expansions .span-12,
+    #view-lab .lab-shell > .card {
+      grid-column:1/-1!important;
+    }
+    #view-lab .lab-shell {
+      grid-template-columns:minmax(0,1fr);
+      gap:12px;
+    }
+  }
+</style>
+
+
+
+<!-- A.U.R.A. · Sistema visual global unificado (todas as guias). -->
+<!-- A.U.R.A. 4.4: identidade cromática centralizada em /styles/aura-theme.css. -->
+
+</head>
+<body>
+<div class="app">
+<header class="top">
+  <div class="brand"><div class="mark aura-mark" aria-hidden="true">A</div><div><h1>A.U.R.A.</h1><p>ADVANCED UNIFIED REASONING ARCHITECTURE · STARK TECHNOLOGY · TERRA-2030</p></div></div>
+  <div class="topactions no-print"><span id="storageStatus" class="storage-status" role="status" aria-live="polite">Carregando dados…</span><select class="charselect" id="characterSelect" aria-label="Personagem ativo"></select><button class="btn" id="newCharacter">＋ Personagem</button><button class="btn" id="duplicateCharacter">Duplicar</button><button class="btn danger" id="deleteCharacter">Excluir</button><button class="btn" id="exportCharacter">Exportar</button><button class="btn" id="exportAll">Backup geral</button><button class="btn" id="importButton">Importar</button><input id="importFile" type="file" accept="application/json,.json" class="hide" aria-label="Selecionar arquivo JSON para importar"><button class="btn" id="printButton">Imprimir ficha, biografia e passivas</button></div>
+</header>
+<div class="nav-shell no-print"><button type="button" class="nav-toggle" id="navToggle" aria-expanded="true" aria-controls="tabs">☰ Navegação <span id="navToggleLabel">Recolher</span></button><nav class="tabs no-print" id="tabs" aria-label="Abas da ficha">
+  <button class="tab active" data-view="character">Ficha mecânica</button>
+  <button class="tab" data-view="identity">Dossiê &amp; biografia</button>
+  <button class="tab" data-view="costume">Trajes</button>
+  <button class="tab" data-view="creation">Criação</button>
+  <button class="tab" data-view="notes">Passivas e Tags</button>
+  <button class="tab" data-view="powers">Poderes e conjuntos</button>
+  <button class="tab" data-view="inventory">Inventário</button>
+  <button class="tab" data-view="annotations">Anotações</button>
+  <button class="tab" data-view="play">Central de jogo</button>
+  <button class="tab" data-view="campaign">Equipe e campanha</button>
+  <button class="tab" data-view="lab">Laboratório de conteúdo</button>
+  <button class="tab" data-view="expansions">Expansões &amp; regras</button>
+  <button class="tab" data-view="scales">Rank X / Rank K</button>
+  <button class="tab" data-view="library">Biblioteca</button>
+  <button class="tab" data-view="database">Banco de Dados</button>
+  <button class="tab" data-view="audit">Auditoria</button>
+</nav></div>
+
+<section class="view active" id="view-character">
+  <div class="card span-12 hero-identity-card">
+    <div id="heroImagePreview" class="hero-image-preview"><div class="placeholder">SEM IMAGEM</div><div><strong>Imagem do personagem</strong><div class="tiny muted">O retrato ou traje principal aparece aqui quando você adicionar imagens no Dossiê.</div></div></div>
+    <div class="hero-identity-copy">
+      <div class="eyebrow">Identificação do personagem</div>
+      <div class="hero-identity-heading"><h2 id="heroTitle">Novo personagem</h2><span class="pill" id="rankPill">Rank 1</span></div>
+      <div id="heroQuickFacts" class="hero-quickfacts" aria-live="polite"></div><div id="heroAttributeSummary" class="hero-attribute-summary" aria-label="Atributos principais"></div>
+      <p class="tiny muted">Retrato, identidade pública e características resumidas em um painel independente da ficha mecânica.</p>
+    </div>
+  </div>
+  <div class="grid">
+    <div class="card span-8 character-details-card">
+      <div class="row between"><div><div class="eyebrow">Identificação</div><h2>Dados e características</h2></div></div>
+      <div class="formgrid">
+        <div class="field f6"><label>Nome verdadeiro</label><input data-field="realName" placeholder="Nome civil"></div>
+        <div class="field f6"><label>Codinome</label><input data-field="codename" placeholder="Nome ou codinome do personagem"></div>
+        <div class="field f4"><label>Identidade</label><select data-field="identity"><option>Secreta</option><option>Pública</option><option>Dupla</option><option>Desconhecida</option></select></div>
+        <div class="field f4"><label>Universo</label><input data-field="universe" placeholder="Terra-616"></div>
+        <div class="field f4"><label>Tipo / alinhamento</label><select data-field="alignment"><option value="Heroic">Herói / heroico</option><option value="Villainous">Vilão / vilanesco</option><option value="Antihero">Anti-herói</option><option value="Antivillain">Antivilão</option><option value="Vigilante">Vigilante</option><option value="Civilian">Civil / não combatente</option><option value="Independent">Independente</option><option value="Cosmic">Entidade cósmica</option><option value="Neutral">Neutro</option><option value="Other">Outro / definido pela mesa</option></select></div>
+        <div class="field f3"><label>Patamar base</label><select data-field="rank"><option value="1">1 · Rookie</option><option value="2">2 · Protector</option><option value="3">3 · Champion</option><option value="4">4 · Legend</option><option value="5">5 · Mythic</option><option value="6">6 · Cosmic</option></select></div>
+        <div class="field f3"><label>Limite de Patamar</label><select data-field="rankCap"><option value="1">1 · Rookie</option><option value="2">2 · Protector</option><option value="3">3 · Champion</option><option value="4">4 · Legend</option><option value="5">5 · Mythic</option><option value="6" selected>6 · Cosmic</option></select>
+        </div>
+        <div class="field f3"><label>Porte</label><select data-field="size"><option value="Microscopic">Microscópico</option><option value="Miniature">Miniatura</option><option value="Tiny">Diminuto</option><option value="Little">Pequenino</option><option value="Small">Pequeno</option><option value="Average" selected>Médio (Average)</option><option value="Big">Grande</option><option value="Huge">Enorme</option><option value="Gigantic">Gigante</option><option value="Titanic">Colossal (Titanic)</option><option value="Gargantuan">Gargantuesco</option><option value="Other">Outro / definido pelo Narrador</option></select></div><div class="size-reference" role="note"><strong>Nota de rodapé · Referência de porte:</strong> Microscópico ≈ ¼ de polegada; Miniatura ≈ 1 polegada; Diminuto ≈ 4 polegadas; Pequenino ≈ 1,5 pé; Pequeno ≈ 4 pés; Médio ≈ 6 pés; Grande ≈ 8 pés; Enorme ≈ 24 pés; Gigante ≈ 100 pés; Colossal ≈ 400 pés; Gargantuesco ≈ 1.600 pés. O porte deve ser coerente com o peso e com Traits/Poderes que expliquem exceções. <span class="muted">As medidas são referências de altura; consulte as regras de tamanho para modificadores e efeitos.</span></div>
+        <div class="field f3"><label>Idade</label><input type="number" min="0" step="1" data-field="age" placeholder="Idade em anos"></div>
+        <div class="field f3"><label>Maioridade</label><div class="control" id="adultStatus" aria-live="polite">Não informada</div></div>
+        <div class="field f3"><label>País de origem</label><input data-field="countryOfOrigin" placeholder="Ex.: Brasil"></div>
+        <div class="field f3"><label>Idiomas</label><input data-field="languages" placeholder="Ex.: português, inglês"></div>
+        <div class="field f3"><label>Altura</label><input data-field="height" placeholder="—"></div>
+        <div class="field f3"><label>Peso</label><input data-field="weight" placeholder="Ex.: 75 kg / 165 lb"></div>
+        <div class="field f3"><label>Gênero (opcional)</label><input data-field="gender" placeholder="—"></div>
+        <div class="field f3"><label>Espécie</label><input data-field="species" placeholder="Humano, mutante, alienígena..." /></div>
+        <div class="field f3"><label>Nacionalidade</label><input data-field="nationality" placeholder="Nacionalidade / cidadania" /></div>
+        <div class="field f6"><label class="checkline"><input type="checkbox" data-field="thanosDisappeared"> Desapareceu pelo Estalo de Thanos durante os quatro anos</label></div>
+        <div class="field f3"><label>Base de operações</label><input data-field="base" placeholder="Nova York"></div>
+        <div class="field f6"><label>Origem</label><select data-field="originId" id="originSelect"></select></div>
+        <div class="field f6"><label>Ocupação principal</label><select data-field="occupationId" id="occupationSelect"></select></div>
+        <div class="field f3"><label>Equipe principal</label><input data-field="team" placeholder="Avengers"></div>
+        <div class="field f12 rankx-note">
+          <label class="checkline"><input type="checkbox" data-field="rankXMode"> <span><strong>Registro especial · Rank X (Narrador)</strong><small>Use para entidades de escala extraordinária. Rank X não é Rank 7 nem progressão jogável comum; não altera automaticamente atributos, orçamento, Saúde, Foco ou dano.</small></span></label>
+        </div>
+      
+      </div>
+    </div>
+    <section class="card span-4 mechanics-card" aria-labelledby="mechanicsTitle">
+      <div class="row between" style="align-items:flex-start">
+        <div><div class="eyebrow">Painel do personagem</div><h2 id="mechanicsTitle">Resumo mecânico</h2><div class="tiny muted">Valores derivados em tempo real</div></div>
+        <span class="pill ok" id="mechanicsStatus">Atualizado</span>
+      </div>
+      <div class="mechanics-rank"><div><span class="tiny muted">RANK EFETIVO</span><strong id="effectiveRank">1</strong></div><div class="rank-meta"><span id="rankSource">Patamar base 1</span><span id="rankDelta">Sem ajustes</span></div></div>
+      <div class="mechanics-grid">
+        <div class="mechanic-tile"><span>Saúde máxima</span><strong id="healthMax">10</strong><small id="healthFormula">Resiliência × 30</small></div>
+        <div class="mechanic-tile"><span>Foco máximo</span><strong id="focusMax">10</strong><small id="focusFormula">Vigilância × 30</small></div>
+        <div class="mechanic-tile"><span>Iniciativa</span><strong id="initiativeValue">+0</strong><small id="initiativeFormula">Vigilância</small></div>
+        <div class="mechanic-tile"><span>Karma inicial</span><strong id="karmaMax">0</strong><small id="karmaFormula">Conforme alinhamento</small></div>
+      </div>
+      <div class="mechanics-section">
+        <div class="row between"><h3>Defesas</h3><span class="tiny muted">M · A · R · V · E · L</span></div>
+        <div class="defense-grid" id="defenseTiles">
+          <div><span>M</span><strong>10</strong></div><div><span>A</span><strong>10</strong></div><div><span>R</span><strong>10</strong></div><div><span>V</span><strong>10</strong></div><div><span>E</span><strong>10</strong></div><div><span>L</span><strong>10</strong></div>
+        </div>
+        <div class="tiny muted" id="defensesLine">10 / 10 / 10 / 10 / 10 / 10</div>
+        <div class="tiny muted" id="defensePowerSummary" style="margin-top:7px">Poderes de defesa alternativa aparecerão aqui.</div>
+      </div>
+      <div class="mechanics-section">
+        <div class="row between"><h3>Multiplicadores</h3><strong id="baseMultiplier" class="goldtext">×1</strong></div>
+        <div class="tiny muted">Multiplicador-base atual (Rank). Multiplicadores específicos de poderes, formas e equipamentos aparecem separadamente quando forem interpretados.</div>
+        <div class="multiplier-list" id="attributeMultipliers"><span>Corpo a Corpo</span><strong>×1</strong><span>Agilidade</span><strong>×1</strong><span>Ego</span><strong>×1</strong><span>Lógica</span><strong>×1</strong></div>
+        <div class="tiny muted" id="powerAutomationSummary" style="margin-top:9px">Poderes passivos e bônus automáticos aparecerão aqui.</div>
+      </div>
+      <div class="mechanics-section">
+        <h3>Deslocamento</h3>
+        <div class="movement-grid"><div><strong id="speedRun">5</strong><span>Corrida</span></div><div><strong id="speedClimb">3</strong><span>Escalada</span></div><div><strong id="speedJump">3</strong><span>Salto</span></div><div><strong id="speedSwim">3</strong><span>Natação</span></div></div>
+        <div class="tiny muted" id="speedLine">5 / 3 / 3 / 3</div>
+        <div class="tiny muted" id="flightSummary" style="margin-top:7px">Voo: não disponível.</div>
+      </div>
+      <details class="mechanics-breakdown"><summary>Ver memória de cálculo</summary>
+        <div class="breakdown-list" id="mechanicsBreakdown"><div class="tiny muted">Os componentes dos cálculos aparecerão aqui.</div></div>
+      </details>
+      <div class="mechanics-section pending-section">
+        <div class="row between"><h3>Efeitos ainda não incorporados</h3><span class="pill warn" id="pendingEffectsCount">0 pendentes</span></div>
+        <div class="tiny muted" id="pendingEffects">Poderes, equipamentos, formas e efeitos condicionais dependem de interpretação quando não houver regra automatizada cadastrada.</div>
+      </div>
+      <div class="notice info" style="margin-top:12px">O painel recalcula os valores conhecidos ao alterar atributos, Patamar, origem, características ou modificadores. Abra “Ver memória de cálculo” para conferir as parcelas. Efeitos sem regra cadastrada não são presumidos.</div>
+    </section>
+    <div class="card span-12">
+      <div class="row between"><div><div class="eyebrow">Atributos</div><h2>Seis atributos e defesas</h2></div><span class="pill" id="attributeBudgetPill">5 pontos</span></div>
+      <div class="statrow" id="attributeInputs"></div>
+      <div class="row between" style="margin-top:12px"><span class="muted tiny" id="attributeBudgetText">Pontos-base usados: 0 / 5</span><span class="muted tiny">Pontos positivos e negativos são somados no orçamento. Grande/Pequeno afetam deslocamento pela característica, não apenas pelo campo Porte.</span></div>
+      <div class="progress" style="margin-top:7px"><i id="attributeProgress"></i></div>
+      <div class="formgrid direct-adjustments" style="margin-top:14px">
+        <div class="field f6"><label for="manualHealthModifier">Ajuste manual · Saúde máxima</label><input id="manualHealthModifier" type="number" step="1" value="0" aria-describedby="manualAdjustmentHelp"><small class="tiny muted">Modifica o máximo; a perda atual é controlada separadamente em Recursos de jogo.</small></div>
+        <div class="field f6"><label for="manualFocusModifier">Ajuste manual · Foco máximo</label><input id="manualFocusModifier" type="number" step="1" value="0" aria-describedby="manualAdjustmentHelp"><small class="tiny muted">Modifica o máximo; a perda atual é controlada separadamente em Recursos de jogo.</small></div>
+        <div class="field f12"><small class="muted" id="manualAdjustmentHelp">Use apenas para modificadores externos já aprovados pelo Narrador. Esses ajustes são manuais, identificados separadamente e não representam automação de efeitos de poderes.</small></div>
+      </div>
+    </div>
+    <div class="card span-6">
+      <div class="eyebrow">Características e Tags</div><h2>Rótulos ativos</h2><div class="row between"><span class="muted tiny">Características concedidas pela origem/ocupação</span><span class="pill" id="traitGrantCount">0</span></div><div id="grantedTraits" class="list" style="margin:8px 0 14px"></div><div class="row between"><span class="muted tiny">Características escolhidas</span><span class="pill" id="traitCountPill">0 / 1</span></div><div id="chosenTraits" class="list" style="margin:8px 0 14px"></div><div class="row between"><span class="muted tiny">Tags automáticas e manuais</span><span class="pill" id="tagCountPill">0</span></div><div id="tagList" class="list" style="margin-top:8px"></div>
+    </div>
+    <div class="card span-6">
+      <div class="eyebrow">Escolhas e recursos</div><h2>Orçamento de criação</h2>
+      <div class="metric"><span>Poderes disponíveis</span><strong id="powerBudget">4</strong></div>
+      <div class="metric"><span>Poderes selecionados</span><strong id="powerCount">0</strong></div>
+      <div class="metric"><span>Bônus temático</span><strong id="themeBonus">0</strong></div>
+      <div class="metric"><span>Trocas por atributos / características</span><strong id="powerTrades">0 / 0</strong></div>
+      <div class="metric"><span>Características extras disponíveis</span><strong id="traitBudget">1</strong></div>
+      <div class="metric"><span>Validações</span><strong id="validationCount">0</strong></div>
+      <div class="barline"></div><div class="formgrid">
+        <div class="field f6"><label>Poderes não usados → atributos</label><input type="number" min="0" step="1" data-field="powerToAttributes"></div>
+        <div class="field f6"><label>Poderes não usados → características</label><input type="number" min="0" step="1" data-field="powerToTraits"></div>
+      </div>
+      <div class="notice" style="margin-top:12px">A troca de escolhas de poder por pontos de atributo ou Traits é aplicada 1:1. A ficha não permite usar a mesma escolha duas vezes.</div>
+    </div>
+    <div class="card span-12"><div class="row between"><div><div class="eyebrow">Validação dinâmica</div><h2>Problemas e avisos do personagem</h2></div><button class="btn small" id="goAudit">Abrir auditoria</button></div><div id="characterWarnings" class="list"></div></div>
+
+  </div>
+</section>
+
+
+<section class="view" id="view-costume">
+
+<div class="card span-12">
+
+  <div class="row between">
+    <div>
+      <div class="eyebrow">Equipamentos visuais e proteção</div>
+      <h2>Trajes e uniformes</h2>
+    </div>
+    <span class="pill" id="costumeCount">0 trajes</span>
+  </div>
+
+  <!-- TRAJE ATUALMENTE VESTIDO -->
+  <div class="costume-equipped-section">
+
+    <div class="row between">
+      <h3>Traje atualmente vestido</h3>
+      <span class="pill" id="equippedCostumeLabel">Nenhum</span>
+    </div>
+
+    <div class="notice info" id="costumeBonusSummary">
+      Nenhum bônus de traje aplicado. Os valores-base permanecem intactos.
+    </div>
+
+  </div>
+
+  <div class="barline"></div>
+
+  <!-- TRAJES CADASTRADOS -->
+  <div class="costume-registered-section">
+
+    <div class="row between">
+      <div>
+        <div class="eyebrow">Coleção do personagem</div>
+        <h3>Trajes cadastrados</h3>
+      </div>
+    </div>
+
+    <div id="costumeList"></div>
+
+    <div class="costume-general-footnote">
+      <strong>Nota:</strong> É possível cadastrar vários trajes, mas somente
+      um pode estar vestido por vez.
+    </div>
+
+  </div>
+
+  <div class="barline"></div>
+
+  <!-- CRIAÇÃO E EDIÇÃO DE TRAJES -->
+  <div class="costume-creation-section">
+
+    <div class="row between">
+      <div>
+        <div class="eyebrow">Personalização e gerenciamento</div>
+        <h3>Cadastrar novo traje</h3>
+      </div>
+    </div>
+
+    <div class="costume-layout">
+
+      <!-- COLUNA ESQUERDA: DADOS DO TRAJE -->
+      <div class="costume-column">
+
+        <div class="formgrid" id="costumeForm">
+
+          <div class="field f12">
+            <label>Nome do traje</label>
+            <input id="costumeName" placeholder="Ex.: Roupa comum / Everyday Clothing"/>
+          </div>
+
+          <div class="field f6">
+            <label for="costumeCategory">Categoria</label>
+            <select id="costumeCategory">
+              <option value="everyday">Roupa comum / Everyday Clothing</option>
+              <option value="casual">Roupa casual</option>
+              <option value="social">Roupa social</option>
+              <option value="uniform">Uniforme</option>
+              <option value="armor">Armadura tecnológica</option>
+              <option value="tactical">Traje tático</option>
+              <option value="heroic">Traje heroico</option>
+              <option value="combat">Traje de combate</option>
+              <option value="space">Traje espacial</option>
+              <option value="improvised">Traje improvisado</option>
+              <option value="custom">Personalizado</option>
+            </select>
+          </div>
+
+          <div class="field f6">
+            <label for="costumeStatus">Estado / disponibilidade</label>
+            <select id="costumeStatus">
+              <option value="available">Disponível</option>
+              <option value="equipped">Equipado</option>
+              <option value="stored">Guardado</option>
+              <option value="damaged">Danificado</option>
+              <option value="unavailable">Indisponível</option>
+            </select>
+          </div>
+
+          <div class="field f6">
+            <label for="costumeColor">Cor predominante</label>
+            <input id="costumeColor" placeholder="Ex.: grafite, violeta e prata"/>
+          </div>
+
+          <div class="field f6">
+            <label for="costumeOrigin">Origem / procedência</label>
+            <input id="costumeOrigin" placeholder="Ex.: Stark Industries, artesanal, alienígena"/>
+          </div>
+
+          <div class="field f12">
+            <label for="costumePreset">Imagem predefinida</label>
+            <select id="costumePreset">
+              <option value="">Sem imagem predefinida</option>
+              <option value="casual">Roupa comum / Everyday Clothing</option>
+              <option value="social">Roupa social</option>
+              <option value="uniform">Uniforme</option>
+              <option value="armor">Armadura tecnológica</option>
+              <option value="tactical">Traje tático</option>
+              <option value="heroic">Traje heroico</option>
+              <option value="combat">Traje de combate</option>
+              <option value="space">Traje espacial</option>
+              <option value="improvised">Traje improvisado</option>
+              <option value="custom">Traje personalizado</option>
+            </select>
+          </div>
+
+          <div class="field f12">
+            <label>Imagem / URL</label>
+            <input id="costumeImage" placeholder="https://..."/>
+          </div>
+
+          <div class="field f12">
+            <label>Enviar imagem do traje</label>
+            <input id="costumeImageFile" type="file" accept="image/*"/>
+          </div>
+
+          <div class="field f12">
+            <label>Material e composição</label>
+            <input id="costumeMaterial" placeholder="Liga metálica, tecido, simbionte..."/>
+          </div>
+
+          <div class="field f12">
+            <label>Fabricante / criador</label>
+            <input id="costumeMaker" placeholder="Pessoa, organização ou origem"/>
+          </div>
+
+          <div class="field f12">
+            <label>Resistências e proteções</label>
+            <input id="costumeResistances" placeholder="Ex.: resistência térmica, balística..."/>
+          </div>
+
+          <div class="field f12">
+            <label>Vulnerabilidades e limitações</label>
+            <input id="costumeLimitations" placeholder="Ex.: sobrecarga, fraqueza a..."/>
+          </div>
+
+          <div class="field f12">
+            <label>Tecnologia e recursos especiais</label>
+            <input id="costumeTech" placeholder="Sensores, camuflagem, comunicação..."/>
+          </div>
+
+          <div class="field f12">
+            <label>Descrição visual e observações</label>
+            <textarea id="costumeDescription" rows="3"
+              placeholder="Aparência, peças, limitações e contexto."></textarea>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- COLUNA DIREITA: BÔNUS -->
+      <div class="costume-column costume-bonus-column">
+
+        <div class="form-divider">
+          Bônus mecânicos opcionais
+        </div>
+
+        <div class="formgrid">
+
+          <div class="field f6">
+            <label>Corpo a Corpo</label>
+            <input id="costumeMelee" type="number" value="0"/>
+          </div>
+
+          <div class="field f6">
+            <label>Agilidade</label>
+            <input id="costumeAgility" type="number" value="0"/>
+          </div>
+
+          <div class="field f6">
+            <label>Resiliência</label>
+            <input id="costumeResilience" type="number" value="0"/>
+          </div>
+
+          <div class="field f6">
+            <label>Vigilância</label>
+            <input id="costumeVigilance" type="number" value="0"/>
+          </div>
+
+          <div class="field f6">
+            <label>Ego</label>
+            <input id="costumeEgo" type="number" value="0"/>
+          </div>
+
+          <div class="field f6">
+            <label>Lógica</label>
+            <input id="costumeLogic" type="number" value="0"/>
+          </div>
+
+          <div class="field f6">
+            <label>Bônus Saúde máxima</label>
+            <input id="costumeHealth" type="number" value="0"/>
+          </div>
+
+          <div class="field f6">
+            <label>Bônus Foco máximo</label>
+            <input id="costumeFocus" type="number" value="0"/>
+          </div>
+
+          <div class="field f6">
+            <label>Redução de dano</label>
+            <input id="costumeDR" min="0" type="number" value="0"/>
+          </div>
+
+          <div class="field f6">
+            <label>Bônus deslocamento</label>
+            <input id="costumeSpeed" type="number" value="0"/>
+          </div>
+
+          <div class="field f6">
+            <label>Bônus iniciativa</label>
+            <input id="costumeInitiative" type="number" value="0"/>
+          </div>
+
+          <div class="field f6">
+            <label>Redução de dano ao Foco</label>
+            <input id="costumeFocusDR" min="0" type="number" value="0"/>
+          </div>
+
+        </div>
+
+        <div class="costume-footnote">
+          <strong>Nota de rodapé · Regras de aplicação</strong>
+          Os bônus mecânicos são opcionais e não alteram os valores-base.
+          Só entram nos cálculos quando o traje está vestido, o efeito
+          está habilitado e a aprovação do Narrador foi marcada.
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- AÇÕES NO FINAL -->
+    <div class="barline"></div>
+
+    <div class="row between">
+      <h3>Gerenciar trajes</h3>
+    </div>
+
+    <div class="quick-actions" style="margin-top:12px">
+
+      <button class="btn primary" id="addCostume" type="button">
+        ＋ Salvar traje
+      </button>
+
+      <button class="btn" id="resetCostumeForm" type="button">
+        Limpar formulário
+      </button>
+
+      <button class="btn" id="exportCostumes" type="button">
+        Exportar trajes
+      </button>
+
+      <button class="btn" id="importCostumes" type="button">
+        Importar trajes
+      </button>
+
+      <input id="costumeImportFile" type="file"
+        accept="application/json,.json" hidden
+        aria-label="Selecionar arquivo JSON de trajes">
+
+    </div>
+
+  </div>
+
+</div>
+</section>
+
+<section class="view" id="view-identity">
+  <div class="grid">
+
+    <div class="card span-12">
+
+      <!-- CABEÇALHO -->
+      <div class="row between">
+        <div>
+          <div class="eyebrow">Arquivo pessoal · Identidade e memória</div>
+          <h2>Dossiê e biografia</h2>
+        </div>
+        <span class="pill">Arquivo narrativo</span>
+      </div>
+
+      <p class="section-lead tiny">
+        Registro completo de identidade, cronologia, origem, personalidade,
+        história e referências visuais do personagem.
+      </p>
+
+      <div class="identity-summary" id="identitySummary"></div>
+
+      <!-- 01 · IDENTIDADE E CRONOLOGIA -->
+      <div>
+        <div class="form-divider">01 · Identidade e cronologia</div>
+
+        <div class="formgrid">
+          <div class="field f3">
+            <label>Idade cronológica (anos)</label>
+            <input data-field="age" type="number" min="0" step="1" placeholder="Ex.: 24"/>
+          </div>
+
+          <div class="field f3">
+            <label>Idade subjetiva / mental</label>
+            <input data-field="subjectiveAge" type="number" min="0" step="1" placeholder="Automática se aplicável"/>
+          </div>
+
+          <div class="field f3">
+            <label>Idade aparente</label>
+            <input data-field="apparentAge" placeholder="Ex.: 30 anos"/>
+          </div>
+
+          <div class="field f3">
+            <label>Data de nascimento</label>
+            <input data-field="birthDate" placeholder="DD/MM/AAAA ou data aproximada"/>
+          </div>
+
+          <div class="field f4">
+            <label>Status na campanha</label>
+            <input data-field="characterStatus" placeholder="Ativo, desaparecido, aposentado..."/>
+          </div>
+
+          <div class="field f4">
+            <label class="checkline">
+              <input data-field="missedFourYears" type="checkbox"/>
+              Não vivenciou os quatro anos
+            </label>
+            <small class="muted">Marque apenas se esteve ausente durante todo o período relevante.</small>
+          </div>
+
+          <div class="field f4">
+            <label>Tempo ausente / deslocado</label>
+            <input data-field="absenceDuration" placeholder="Ex.: 4 anos, 8 meses"/>
+          </div>
+
+          <div class="field f12">
+            <label>Observações cronológicas</label>
+            <input data-field="ageNotes" placeholder="Ex.: envelhecimento suspenso"/>
+          </div>
+
+          <div class="field f12">
+            <div class="notice info" id="ageRuleNotice" aria-live="polite">
+              A idade subjetiva é calculada apenas quando a ausência de quatro anos está marcada e o campo manual está vazio. Não há alteração mecânica.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 02 · ORIGEM E LOCALIZAÇÃO -->
+      <div>
+        <div class="form-divider">02 · Terras e localização</div>
+
+        <div class="formgrid">
+          <div class="field f6">
+            <label>Terra original / realidade de origem</label>
+            <input data-field="originEarth" placeholder="Ex.: Terra-579, Battleworld, dimensão..."/>
+          </div>
+
+          <div class="field f6">
+            <label>Local de origem / nascimento</label>
+            <input data-field="birthplace" placeholder="Cidade, país, planeta ou dimensão"/>
+          </div>
+
+          <div class="field f6">
+            <label>Local de criação</label>
+            <input data-field="raisedIn" placeholder="Onde cresceu ou foi formado"/>
+          </div>
+
+          <div class="field f6">
+            <label>Localização atual na campanha</label>
+            <input data-field="currentLocation" placeholder="Atualize sem modificar o histórico"/>
+          </div>
+
+          <div class="field f12">
+            <label>Histórico de deslocamentos entre Terras e localidades</label>
+            <textarea data-field="locationHistory" rows="4" placeholder="Registre mudanças de universo, dimensões, cidades, bases e períodos."></textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- 03 · INSPIRAÇÕES -->
+      <div>
+        <div class="form-divider">03 · Super-herói favorito e inspirações</div>
+
+        <div class="formgrid">
+          <div class="field f4">
+            <label>Super-herói favorito</label>
+            <input data-field="favoriteHero" placeholder="Nome do herói"/>
+          </div>
+
+          <div class="field f4">
+            <label>Universo / versão</label>
+            <input data-field="favoriteHeroVersion" placeholder="Ex.: Terra-616, MCU..."/>
+          </div>
+
+          <div class="field f4">
+            <label>O que admira nesse herói?</label>
+            <input data-field="favoriteHeroAdmiration" placeholder="Qualidade ou atitude admirada"/>
+          </div>
+
+          <div class="field f6">
+            <label>Motivo de ser o favorito</label>
+            <textarea data-field="favoriteHeroReason" rows="3" placeholder="Uma lembrança, história, escolha ou ideal."></textarea>
+          </div>
+
+          <div class="field f6">
+            <label>Influência na personalidade e nas escolhas</label>
+            <textarea data-field="favoriteHeroInfluence" rows="3" placeholder="Como essa inspiração afeta a visão de mundo?"></textarea>
+          </div>
+        </div>
+
+        <p class="muted tiny">
+          O super-herói favorito é uma informação narrativa. Não concede bônus,
+          poderes ou vantagens automaticamente.
+        </p>
+      </div>
+
+      <!-- 04 · DESCRIÇÃO AMPLIADA -->
+      <div>
+        <div class="form-divider">04 · Descrição ampliada</div>
+
+        <div class="formgrid">
+          <div class="field f12">
+            <label>Descrição geral</label>
+            <textarea data-field="generalDescription" rows="5" placeholder="Resumo livre do personagem, conceito e impressão geral."></textarea>
+          </div>
+
+          <div class="field f6">
+            <label>Comportamento</label>
+            <textarea data-field="behavior" rows="4" placeholder="Como age em situações comuns, tensão ou conflito."></textarea>
+          </div>
+
+          <div class="field f6">
+            <label>Maneirismos e hábitos</label>
+            <textarea data-field="mannerisms" rows="4" placeholder="Gestos, rotinas, hábitos e pequenos padrões."></textarea>
+          </div>
+
+          <div class="field f6">
+            <label>Voz e forma de falar</label>
+            <textarea data-field="voice" rows="4" placeholder="Ritmo, vocabulário, tom e particularidades."></textarea>
+          </div>
+
+          <div class="field f6">
+            <label>Medos e conflitos</label>
+            <textarea data-field="fears" rows="4" placeholder="Conflitos internos, limites e receios."></textarea>
+          </div>
+
+          <div class="field f6">
+            <label>Gostos e interesses</label>
+            <textarea data-field="interests" rows="4" placeholder="Preferências, hobbies e curiosidades."></textarea>
+          </div>
+
+          <div class="field f6">
+            <label>Observações adicionais</label>
+            <textarea data-field="extraBiography" rows="4" placeholder="Informações que não se encaixam nos demais campos."></textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- 05 · HISTÓRIA E INTERPRETAÇÃO -->
+      <div>
+        <div class="form-divider">05 · História e interpretação</div>
+
+        <div class="formgrid">
+          <div class="field f6">
+            <label>Aparência</label>
+            <textarea data-field="appearance" rows="4" placeholder="Características físicas e visuais."></textarea>
+          </div>
+
+          <div class="field f6">
+            <label>Personalidade</label>
+            <textarea data-field="personality" rows="4" placeholder="Traços de personalidade e interpretação."></textarea>
+          </div>
+
+          <div class="field f6">
+            <label>História</label>
+            <textarea data-field="history" rows="5" placeholder="Histórico e acontecimentos importantes."></textarea>
+          </div>
+
+          <div class="field f6">
+            <label>Motivações e objetivos</label>
+            <textarea data-field="motivation" rows="5" placeholder="O que o personagem busca?"></textarea>
+          </div>
+
+          <div class="field f6">
+            <label>Relações importantes</label>
+            <textarea data-field="relationships" rows="4" placeholder="Aliados, família, rivais, mentores..."></textarea>
+          </div>
+
+          <div class="field f6">
+            <label>Observações do jogador / Narrador</label>
+            <textarea data-field="notes" rows="4" placeholder="Informações narrativas gerais."></textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- 07 · GALERIA --><div>
+      <div class="form-divider">07 · Retrato predefinido</div>
+
+      <div class="aura-preset-panel">
+        <div class="field f6">
+          <label for="auraAvatarPresetSelect">Imagem padrão do personagem</label>
+          <select id="auraAvatarPresetSelect">
+            <option value="unknown">Personagem desconhecido</option>
+            <option value="neutral">Silhueta neutra</option>
+            <option value="masculine">Silhueta masculina</option>
+            <option value="feminine">Silhueta feminina</option>
+            <option value="nonhuman">Personagem não humano</option>
+            <option value="alien">Alienígena</option>
+            <option value="android">Androide</option>
+            <option value="mutant">Mutante</option>
+            <option value="supernatural">Entidade sobrenatural</option>
+            <option value="creature">Criatura</option>
+            <option value="kaiju">Kaiju</option>
+          </select>
+        </div>
+
+        <div
+          class="aura-preset-preview"
+          id="auraAvatarPresetPreview"
+          aria-live="polite"
+          style="
+            width: 150px;
+            height: 190px;
+            max-width: 100%;
+            margin: 16px auto;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+          "
+        ></div>
+
+        <div class="quick-actions">
+          <button class="btn primary" type="button" id="applyAvatarPreset">
+            Usar imagem predefinida
+          </button>
+          <button class="btn" type="button" id="resetAvatarPreset">
+            Voltar ao padrão automático
+          </button>
+        </div>
+
+        <p class="tiny muted">
+          As imagens são ilustrações genéricas locais. Não representam automaticamente
+          personagens oficiais nem concedem efeitos mecânicos.
+        </p>
+      </div>
+    </div>
+        <div class="form-divider">08 · Galeria de referência visual</div>
+
+        <div class="eyebrow">Arquivo visual do personagem</div>
+        <h3>Imagens do personagem</h3>
+
+        <p class="muted tiny">
+          Adicione retratos, corpo inteiro, trajes, formas alternativas
+          ou equipamentos. Arquivos enviados são redimensionados e
+          comprimidos antes do armazenamento local.
+        </p>
+
+        <div class="formgrid">
+          <div class="field f3">
+            <label>Tipo de imagem</label>
+            <select id="galleryKind">
+              <option>Retrato</option>
+              <option>Corpo inteiro</option>
+              <option>Traje</option>
+              <option>Forma alternativa</option>
+              <option>Equipamento</option>
+              <option>Outro</option>
+            </select>
+          </div>
+
+          <div class="field f3">
+            <label>Traje relacionado</label>
+            <select id="galleryCostume">
+              <option value="">Nenhum / não se aplica</option>
+            </select>
+          </div>
+
+          <div class="field f6">
+            <label>Legenda</label>
+            <input id="galleryCaption" placeholder="Ex.: visual civil, armadura..."/>
+          </div>
+
+          <div class="field f6">
+            <label>Imagem por URL</label>
+            <input id="galleryUrl" placeholder="https://..."/>
+          </div>
+
+          <div class="field f6">
+            <label>Enviar arquivo de imagem</label>
+            <input id="galleryFile" type="file" accept="image/*"/>
+          </div>
+
+          <div class="field f12">
+            <button class="btn primary" id="addGalleryUrl" type="button">
+              ＋ Adicionar imagem por URL
+            </button>
+          </div>
+        </div>
+
+        <div class="gallery-grid" id="characterGallery" aria-live="polite"></div>
+      </div>
+
+      <!-- NOTA FINAL -->
+      <div>
+        <strong>A.U.R.A. · Arquivo de personagem</strong>
+        <p class="muted tiny">
+          Este dossiê possui finalidade exclusivamente narrativa e documental.
+          Seu conteúdo não modifica automaticamente atributos, Rank,
+          poderes, experiência ou cálculos mecânicos.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<section class="view" id="view-notes">
+  <div class="grid">
+    <div class="card span-12">
+      <div class="eyebrow">Referência de regras do personagem</div>
+      <h2>Anotações de passivas</h2>
+      <p class="muted tiny">Registre aqui como cada Tag ou habilidade funciona na sua ficha: efeitos passivos, condições de ativação, limites e observações aprovadas pelo Narrador. Estas anotações são referências textuais; não alteram os cálculos automaticamente.</p>
+      <div class="passive-tabs" id="passiveNoteTabs" role="tablist" aria-label="Tipo de anotação passiva">
+        <button type="button" class="passive-tab active" data-passive-mode="tags" role="tab" aria-selected="true">Passivas de Tags</button>
+        <button type="button" class="passive-tab" data-passive-mode="skills" role="tab" aria-selected="false">Passivas de Traços</button>
+      </div>
+      <section class="passive-panel" id="tagPassivePanel" data-passive-panel="tags" role="tabpanel">
+        <div class="row between" style="margin-bottom:10px"><div><h3>Tags da ficha</h3><span class="muted tiny">As Tags ativas são listadas automaticamente a partir da origem, ocupação e escolhas manuais.</span></div><span class="pill" id="tagPassiveCount">0 Tags</span></div>
+        <div id="tagPassiveList" class="passive-list"></div>
+        <div class="passive-add-row">
+          <div class="field"><label for="newTagPassiveName">Outra Tag / Tag personalizada</label><input id="newTagPassiveName" placeholder="Nome da Tag"></div>
+          <button type="button" class="btn" id="addTagPassive">＋ Adicionar anotação de Tag</button>
+        </div>
+        <p class="muted tiny">Se uma Tag deixar de fazer parte da ficha, sua anotação é preservada e aparece identificada como não ativa.</p>
+      </section>
+      <section class="passive-panel" id="skillPassivePanel" data-passive-panel="skills" role="tabpanel" hidden>
+        <div class="row between" style="margin-bottom:10px"><div><h3>Traços adicionais e passivas</h3><span class="muted tiny">Cadastre Traços e registre a interpretação pessoal de cada passiva. Anotações antigas são preservadas.</span></div><span class="pill" id="skillPassiveCount">0 Traços</span></div>
+        <div id="skillPassiveList" class="passive-list"></div>
+        <div class="passive-add-row">
+          <div class="field"><label for="newSkillPassiveName">Traço / anotação rápida</label><input id="newSkillPassiveName" placeholder="Ex.: Investigação"></div>
+          <button type="button" class="btn" id="addSkillPassive">＋ Adicionar Traço</button>
+        </div>
+      </section>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="view-inventory">
+  <div class="grid">
+    <div class="card span-12">
+      <div class="row between"><div><div class="eyebrow">Equipamentos e pertences</div><h2>Inventário do personagem</h2><p class="muted tiny">A lista fica sempre visível. Use “Adicionar item” para abrir o cadastro.</p></div><button type="button" class="btn primary" id="toggleAddItem">＋ Adicionar item</button></div>
+      <div class="mechanics-grid" style="margin:12px 0"><div class="mechanic-tile"><span>Itens registrados</span><strong id="inventoryCount">0</strong></div><div class="mechanic-tile"><span>Peso total informado</span><strong id="inventoryTotalWeight">0 kg</strong></div></div>
+      <div id="inventoryList" class="list" style="margin-top:10px"></div>
+      <div class="barline"></div><div class="eyebrow">Recursos pessoais</div><h3>Dinheiro do personagem</h3>
+      <p class="tiny muted">Controle narrativo de saldo. O livro não define um valor inicial universal; riqueza e acesso a recursos dependem de Tags como Rich, Poor, Powerful ou Patron e da decisão do Narrador.</p>
+      <div class="money-grid"><div class="field"><label for="moneyCurrency">Moeda</label><select id="moneyCurrency"><option value="BRL">Real (R$)</option><option value="USD">Dólar (US$)</option><option value="EUR">Euro (€)</option><option value="OUTRA">Outra</option></select></div><div class="field"><label for="moneyBalance">Saldo atual</label><input id="moneyBalance" type="number" min="0" step="0.01" value="0"></div><div class="field"><label for="moneyNote">Observação</label><input id="moneyNote" placeholder="Conta, dinheiro físico, recursos..."></div></div>
+      <div class="formgrid"><div class="field f3"><label for="moneyAmount">Valor da movimentação</label><input id="moneyAmount" type="number" min="0.01" step="0.01" placeholder="0,00"></div><div class="field f3"><label for="moneyType">Tipo</label><select id="moneyType"><option value="in">Entrada</option><option value="out">Saída</option></select></div><div class="field f6"><label for="moneyDescription">Descrição</label><input id="moneyDescription" placeholder="Pagamento, compra, recompensa..."></div></div>
+      <div class="quick-actions"><button class="btn primary" id="addMoneyMovement" type="button">Registrar movimentação</button></div><div id="moneyHistory" class="list" style="margin-top:10px"></div>
+      <div class="inventory-editor" id="inventoryAddPanel" hidden style="margin-top:14px"><div class="eyebrow">Novo registro</div><h3>Adicionar item ao inventário</h3><div class="formgrid"><div class="field f6"><label for="itemName">Item</label><input id="itemName" placeholder="Nome / modelo"></div><div class="field f6"><label for="itemType">Tipo</label><select id="itemType"><option>Equipamento</option><option>Armadura / traje</option><option>Veículo / transporte</option><option>Relíquia / artefato</option><option>Suprimento</option><option>Outro</option></select></div><div class="field f4"><label for="itemQuantity">Quantidade</label><input id="itemQuantity" type="number" min="1" step="1" value="1"></div><div class="field f4"><label for="itemWeight">Peso por unidade (kg)</label><input id="itemWeight" type="number" min="0" step="0.01" placeholder="Opcional"></div><div class="field f4"><label class="checkline"><input id="itemEquipped" type="checkbox"> Em uso / equipado</label></div><div class="field f12"><label for="itemDetails">Descrição, efeitos e observações</label><textarea id="itemDetails" placeholder="Descrição do item e observações de jogo. Efeitos mecânicos só se aplicam quando previstos nas regras ou aprovados pelo Narrador."></textarea></div></div><div class="row"><button type="button" class="btn primary" id="addItem">Salvar item</button><button type="button" class="btn" id="cancelAddItem">Cancelar</button></div></div>
+      <div class="notice" style="margin-top:14px"><b>Como o peso funciona no Marvel Multiverse:</b> o sistema não usa uma capacidade total em kg/lb nem soma o peso dos itens para impor sobrecarga. O peso do próprio personagem ajuda a determinar seu <i>porte</i>; Médio (Average) corresponde aproximadamente a 100–400 lb (45–181 kg). Para carregar objetos, a regra usa o porte relativo: pode carregar objetos do próprio porte ou menores; carregar algo do próprio porte reduz o deslocamento à metade; objetos maiores normalmente não podem ser carregados. Um Teste Desafiador de Corpo a Corpo permite erguer algo um porte maior, mas não carregá-lo. Cada nível de Mighty conta como um porte acima para essas ações. O peso em kg nesta lista é apenas controle/organização, não uma regra de capacidade.
+      </div>
+      <div class="notice info" style="margin-top:10px"><b>Referência de porte:</b> Pequeno ≈ 4 pés; Médio ≈ 6 pés; Grande ≈ 8 pés; Enorme ≈ 24 pés; Gigante ≈ 100 pés; Colossal ≈ 400 pés; Gargantuesco ≈ 1.600 pés. O porte do personagem deve ser coerente com seu peso e com Traits/Poderes que expliquem exceções.</div>
+      <section class="aura-inventory-catalog" aria-labelledby="auraInventoryCatalogTitle">
+        <div class="row between"><div><div class="eyebrow">Catálogo de referência</div><h3 id="auraInventoryCatalogTitle">Itens comuns e equipamentos</h3></div><span class="pill">Registros editáveis</span></div>
+        <div class="formgrid">
+          <div class="field f6"><label for="auraItemSearch">Pesquisar item</label><input id="auraItemSearch" type="search" placeholder="Celular, ferramenta, comunicador..." autocomplete="off"></div>
+          <div class="field f6"><label for="auraItemCategory">Categoria</label><select id="auraItemCategory"><option value="">Todas as categorias</option><option>Objetos pessoais</option><option>Ferramentas</option><option>Tecnologia</option><option>Comunicação</option><option>Equipamentos médicos</option><option>Proteção</option><option>Armas</option><option>Recursos</option><option>Consumíveis</option><option>Itens especiais</option><option>Outros</option></select></div>
+        </div>
+        <div id="auraInventoryCatalogResults" class="aura-catalog-results" aria-live="polite"></div>
+        <div class="quick-actions" style="margin-top:12px">
+          <button class="btn" id="auraExportInventory" type="button">Exportar inventário JSON</button>
+          <button class="btn" id="auraImportInventory" type="button">Importar inventário JSON</button>
+          <input id="auraImportInventoryFile" type="file" accept="application/json,.json" hidden aria-label="Selecionar JSON de inventário">
+        </div>
+      </section>
+    </div>
+  </div>
+</section>
+
+
+<section class="view" id="view-creation">
+  <div class="grid">
+    <div class="card span-6"><div class="eyebrow">Passo 1</div><h2>Origem e pacote</h2><div class="field"><label>Origem principal</label><select id="creationOrigin" data-field="originId"></select></div><div class="field" style="margin-top:10px"><label for="originDescription">Descrição da origem (texto livre do jogador)</label><textarea id="originDescription" data-field="originDescription" rows="4" placeholder="Como recebeu os poderes? Qual é a fonte, contexto, transformação ou evento? Registre aqui a descrição completa da origem escolhida."></textarea></div><div id="originDetail" class="notice info" style="margin-top:10px"></div><div class="barline"></div><h3>Traços e Tags concedidos automaticamente</h3><div id="originPackage" class="list"></div><div class="barline"></div><h3>Poderes associados à origem</h3><p class="muted tiny">Os poderes listados na origem não são gratuitos: as escolhas devem ser contabilizadas primeiro dentro do orçamento total. Clique para adicioná-los.</p><div id="originPowerOptions" class="list"></div><label class="switch" style="margin-top:12px"><input type="checkbox" id="originSecondOK"> O Narrador autorizou origem adicional / exceção compatível</label><label class="switch" style="margin-top:8px"><input type="checkbox" id="originRankToggle"> Aplicar o aumento especial de Rank da origem (quando aplicável)</label><label class="switch" style="margin-top:8px"><input type="checkbox" id="werewolfFormToggle"> Lobisomem transformado (aplica aumento temporário da forma)</label><label class="switch" style="margin-top:8px"><input type="checkbox" id="secondaryMutationToggle"> Aplicar avanço de Rank por Secondary Mutation (somente com Tag Mutant e aprovação do Narrador)</label></div>
+    <div class="card span-6"><div class="eyebrow">Passo 2</div><h2>Ocupação e habilidades</h2><div class="field"><label>Ocupação principal</label><select id="creationOccupation" data-field="occupationId"></select></div><div class="field" style="margin-top:10px"><label for="occupationDescription">Descrição da ocupação (texto livre do jogador)</label><textarea id="occupationDescription" data-field="occupationDescription" rows="4" placeholder="Descreva a ocupação, rotina, responsabilidades, contatos e como ela influencia a vida do personagem."></textarea></div><div id="occupationDetail" class="notice info" style="margin-top:10px"></div><div class="barline"></div><h3>Pacote da ocupação</h3><div id="occupationPackage" class="list"></div><div class="barline"></div><h3>Profissão e especialização (narrativas)</h3><div class="formgrid"><div class="field f6"><label>Profissão específica</label><input data-field="profession" placeholder="Ex.: fotógrafo"></div><div class="field f6"><label>Especialização</label><input data-field="specialization" placeholder="Ex.: fotojornalismo"></div></div></div>
+    <div class="card span-6"><div class="eyebrow">Passo 3</div><h2>Traits adicionais</h2><p class="muted tiny">A origem e a ocupação concedem Traits à parte. A cota adicional é 1 por Rank, acrescida de eventuais escolhas de poder convertidas.</p><div class="toolbar"><input id="traitSearch" placeholder="Buscar Trait"><select id="traitAddSelect"></select><button class="btn primary" id="addTrait">Adicionar Trait</button></div><div id="creationTraits" class="list"></div><div class="barline"></div><h3>Tags</h3><div class="toolbar"><input id="tagSearch" placeholder="Buscar Tag"><select id="tagAddSelect"></select><button class="btn" id="addTag">Adicionar Tag</button></div><div id="creationTags" class="list"></div><div class="notice info" style="margin-top:10px">Tags são predominantemente narrativas; apenas tags com uma regra explícita cadastrada terão automação. As demais não alteram números por conta própria.</div></div>
+    <div class="card span-6"><div class="eyebrow">Passo 4</div><h2>Exceções e conteúdo da mesa</h2><div class="formgrid"><div class="field f6"><label>Origem adicional (opcional)</label><select id="secondOrigin"><option value="">Nenhuma</option></select></div><div class="field f6"><label>Autorização</label><select data-field="gmApproval"><option value="Não">Não autorizada</option><option value="Sim">Aprovada pelo Narrador</option></select></div><div class="field f12"><label>Exceções / decisões do Narrador</label><textarea data-field="ruleExceptions" placeholder="Descrever a regra de mesa, quem aprovou e a justificativa."></textarea></div></div><div class="barline"></div><h3>Conteúdo personalizado</h3><p class="muted tiny">Registros de mesa não alteram o catálogo oficial. Descrições são informativas; efeitos mecânicos precisam de validação do Narrador.</p><div class="formgrid"><div class="form-divider">Novo Traço (Trait)</div><div class="field f6"><label>Nome em português</label><input id="customTraitName" placeholder="Ex.: Memória excepcional"></div><div class="field f6"><label>Nome original / inglês</label><input id="customTraitEnglish" placeholder="Ex.: Exceptional Memory"></div><div class="field f6"><label>Classificação</label><select id="customTraitOrigin"><option>Personalizado</option><option>Adaptado</option></select></div><div class="field f6"><label>Descrição / resumo</label><textarea id="customTraitDescription" rows="2" placeholder="O que caracteriza este Traço?"></textarea></div><div class="field f6"><label>Efeito mecânico</label><textarea id="customTraitEffect" rows="2" placeholder="Benefício, limitação ou regra. Não invente regra oficial."></textarea></div><div class="field f6"><label>Descrição pessoal da passiva</label><textarea id="customTraitPassive" rows="2" placeholder="Como se manifesta neste personagem."></textarea></div><div class="field f6"><label>Condições de ativação</label><textarea id="customTraitConditions" rows="2"></textarea></div><div class="field f6"><label>Limitações</label><textarea id="customTraitLimitations" rows="2"></textarea></div><div class="field f12"><label>Observações</label><textarea id="customTraitNotes" rows="2"></textarea></div><div class="field f12"><button class="btn small" id="addCustomTrait" type="button">Registrar Traço personalizado</button></div><div class="form-divider">Nova Tag</div><div class="field f4"><label>Nome em português</label><input id="customTagName" placeholder="Ex.: Deslocado temporal"></div><div class="field f4"><label>Nome original / inglês</label><input id="customTagEnglish" placeholder="Ex.: Time Displaced"></div><div class="field f4"><label>Categoria</label><input id="customTagCategory" placeholder="Origem, vínculo, condição..."></div><div class="field f12"><label>Descrição narrativa / observações</label><textarea id="customTagDescription" rows="2" placeholder="Explique o significado da Tag e seu contexto."></textarea></div><div class="field f12"><button class="btn small" id="addCustomTag" type="button">Registrar Tag personalizada</button></div><div class="field f12"><label for="customTagManagerSearch">Pesquisar Tags personalizadas</label><input id="customTagManagerSearch" placeholder="Buscar por nome, categoria ou descrição..."></div><div class="field f12"><div id="customTagManagerList" class="list"></div></div><div class="form-divider">Outros registros de mesa</div><div class="field f6"><label>Origem personalizada · português</label><input id="customOriginName" placeholder="Nome da origem"><label class="tiny" for="customOriginEnglish">Nome original / inglês</label><input id="customOriginEnglish" placeholder="Original name (optional)"><button class="btn small" id="addCustomOrigin" type="button">Registrar origem de mesa</button></div><div class="field f6"><label>Ocupação personalizada · português</label><input id="customOccupationName" placeholder="Nome da ocupação"><label class="tiny" for="customOccupationEnglish">Nome original / inglês</label><input id="customOccupationEnglish" placeholder="Original name (optional)"><button class="btn small" id="addCustomOccupation" type="button">Registrar ocupação de mesa</button></div></div></div>
+  </div>
+</section>
+
+<section class="view" id="view-annotations">
+  <div class="grid"><div class="card span-12">
+    <div class="eyebrow">Caderno do personagem</div><h2>Anotações</h2>
+    <p class="muted tiny">Caderno ampliado para registros pessoais e de campanha. O conteúdo é salvo junto à ficha e não altera cálculos automaticamente.</p>
+    <div class="annotation-grid">
+      <div class="field"><label>Anotações gerais</label><textarea data-field="annotationGeneral" placeholder="Ideias, lembretes e detalhes importantes..."></textarea></div>
+      <div class="field"><label>Combate e estratégias</label><textarea data-field="annotationCombat" placeholder="Táticas, combinações de poderes, limites e lembretes..."></textarea></div>
+      <div class="field"><label>História, relações e pistas</label><textarea data-field="annotationStory" placeholder="NPCs, aliados, inimigos, pistas e acontecimentos..."></textarea></div>
+      <div class="field"><label>Notas de sessão / Narrador</label><textarea data-field="annotationSession" placeholder="Resumo de sessões, decisões e aprovações da mesa..."></textarea></div>
+      <div class="field"><label>Objetivos e prioridades</label><textarea data-field="annotationObjectives" placeholder="Objetivos imediatos, de longo prazo e prioridades..."></textarea></div>
+      <div class="field"><label>Aliados, contatos e recursos</label><textarea data-field="annotationContacts" placeholder="Contatos, favores, recursos e vínculos úteis..."></textarea></div>
+      <div class="field"><label>Inimigos, ameaças e riscos</label><textarea data-field="annotationThreats" placeholder="Ameaças conhecidas, suspeitas e riscos..."></textarea></div>
+      <div class="field"><label>Pistas, teorias e descobertas</label><textarea data-field="annotationClues" placeholder="Pistas encontradas, hipóteses e descobertas..."></textarea></div>
+      <div class="field"><label>Decisões e consequências</label><textarea data-field="annotationDecisions" placeholder="Decisões importantes e consequências pendentes..."></textarea></div>
+      <div class="field"><label>Pendências para a próxima sessão</label><textarea data-field="annotationNextSession" placeholder="O que investigar, perguntar ou resolver..."></textarea></div>
+      <div class="field"><label>Referências e lembretes</label><textarea data-field="annotationReferences" placeholder="Links, nomes, códigos e lembretes..."></textarea></div>
+
+      <div class="field"><label>Anotação adicional do jogador 1</label><textarea data-field="userNote1" rows="5" placeholder="Registre informações pessoais importantes sobre o personagem..."></textarea></div>
+      <div class="field"><label>Anotação adicional do jogador 2</label><textarea data-field="userNote2" rows="5" placeholder="Anote ideias, detalhes e informações complementares..."></textarea></div>
+      <div class="field"><label>Anotação adicional do jogador 3</label><textarea data-field="userNote3" rows="5" placeholder="Espaço livre para outras anotações do jogador..."></textarea></div>
+    </div>
+  </div></div>
+</section>
+
+
+<section class="view" id="view-powers">
+  <div class="grid">
+    <div class="card span-5"><div class="eyebrow">Poderes escolhidos</div><h2>Conjuntos de poderes e progressões</h2><div id="selectedPowers" class="list"></div><div class="barline"></div><div class="metric"><span>Escolhas totais</span><strong id="powerBudget2">4</strong></div><div class="metric"><span>Escolhas usadas</span><strong id="powerUsed2">0</strong></div><div class="metric"><span>Conjuntos distintos</span><strong id="powerSetsCount">0</strong></div><div class="metric"><span>Bônus temático calculado</span><strong id="themeBonus2">0</strong></div><div class="notice" style="margin-top:10px">Poderes básicos não contam como conjunto. Quando um poder pertence a mais de um conjunto, a ficha registra qual conjunto foi escolhido para a contagem temática.</div><div class="barline"></div><h3>Árvore de pré-requisitos</h3><div id="powerTree" class="list"></div></div>
+    <div class="card span-7"><div class="eyebrow">Catálogo do material carregado</div><h2>Pesquisar e adicionar poderes</h2><div class="toolbar"><input id="powerSearch" placeholder="Nome ou requisito"><select id="powerSetFilter"><option value="">Todos os conjuntos</option></select><select id="powerSourceFilter"><option value="">Todas as fontes</option><option value="Índice do Capítulo 7">Índice do Capítulo 7</option><option value="Livro Básico">Livro Básico (campos detalhados)</option><option value="Apêndice B — Expansões">Apêndice B — Expansões</option></select></div><div class="power-filter-settings"><label class="switch"><input id="eligiblePowerFilter" type="checkbox" checked> Mostrar somente poderes que este personagem pode escolher agora</label><span class="tiny muted">Preferência salva no perfil do navegador · A.U.R.A.</span></div><div class="row between"><span class="muted tiny" id="powerResultsCount"></span><span class="pill warn">Efeitos não integralmente automatizados</span></div><div class="catalog" id="powerCatalog" style="margin-top:10px"></div></div>
+  
+<div class="card span-12">
+ <div class="eyebrow">Criação livre · Conteúdo da campanha</div><h2>Criar poder personalizado</h2>
+ <p class="muted tiny">Poderes personalizados ficam vinculados somente a este personagem. Eles não alteram o catálogo oficial nem presumem uma regra do livro.</p>
+ <div class="formgrid">
+  <div class="field f4"><label>Nome do poder</label><input id="customPowerName" placeholder="Nome próprio"/></div>
+  <div class="field f4"><label>Conjunto / categoria</label><input id="customPowerSet" placeholder="Ex.: Energia, Tecnologia..."/></div>
+  <div class="field f4"><label>Tipo de poder (organização da ficha)</label><select id="customPowerType"><option>Ofensivo</option><option>Defensivo</option><option>Controle</option><option>Suporte</option><option>Mobilidade</option><option>Transformação</option><option>Percepção</option><option>Utilidade</option><option>Invocação</option><option>Manipulação</option><option>Outro</option></select></div>
+  <div class="field f6"><label>Descrição narrativa</label><textarea id="customPowerNarrative" rows="3" placeholder="Como o poder se manifesta na história."></textarea></div>
+  <div class="field f12"><label>Descrição visual · aparência do poder</label><textarea id="customPowerAppearance" rows="3" placeholder="Cores, brilho, textura, forma, efeitos no ambiente, sons, símbolos, partículas, aparência durante a ativação e mudanças visuais. Este campo é descritivo e não altera a mecânica."></textarea></div>
+  <div class="field f6"><label>Descrição mecânica e limitações</label><textarea id="customPowerMechanics" rows="3" placeholder="Efeito, condições, limites e decisão do Narrador."></textarea></div>
+  <div class="field f3"><label>Patamar mínimo</label><input id="customPowerRank" type="number" min="1" max="6" placeholder="Opcional"/></div>
+  <div class="field f3"><label>Custo de Foco</label><input id="customPowerCost" placeholder="Ex.: 5 de Foco"/></div>
+  <div class="field f3"><label>Ação</label><input id="customPowerAction" placeholder="Padrão, reação..."/></div>
+  <div class="field f3"><label>Duração</label><input id="customPowerDuration" placeholder="Instantâneo, concentração..."/></div>
+  <div class="field f4"><label>Alcance</label><input id="customPowerRange" placeholder="Não informado / definido pela mesa"/></div>
+  <div class="field f4"><label>Gatilho / condição de uso</label><input id="customPowerTrigger" placeholder="Quando e como ativa"/></div>
+  <div class="field f4"><label>Tipo de rolagem própria</label><select id="customPowerRollType"><option value="damage">Dano</option><option value="effect">Efeito</option></select></div>
+  <div class="field f4"><label>Expressão de dados (opcional)</label><input id="customPowerDice" placeholder="Ex.: 3d6+2"/></div>
+  <div class="field f4"><label>O que o resultado representa?</label><input id="customPowerRollLabel" placeholder="Ex.: dano, cura, intensidade"/></div>
+  <div class="field f4"><label>Observações / pré-requisitos</label><input id="customPowerNotes" placeholder="Pré-requisitos e notas da mesa"/></div>
+ </div>
+ <div class="quick-actions" style="margin-top:10px"><button class="btn primary" id="createCustomPower" type="button">＋ Adicionar à ficha</button><button class="btn" id="clearCustomPower" type="button">Limpar</button></div>
+ <div class="barline"></div><h3>Histórico de rolagens de poderes</h3><div class="list" id="powerRollHistory"></div>
+</div>
+</div>
+</section>
+
+
+<section class="view" id="view-dice20">
+  <div class="grid">
+    <div class="card span-4"><div class="eyebrow">Teste alternativo · atributo</div><h2>1d12 + atributo + modificador</h2><p class="muted tiny">Rolagem simplificada/opcional da mesa. Não substitui o teste oficial d616.</p><div class="field"><label for="d12Attribute">Atributo</label><select id="d12Attribute"><option value="Melee">Corpo a Corpo (Melee)</option><option value="Agility">Agilidade</option><option value="Resilience">Resiliência</option><option value="Vigilance">Vigilância</option><option value="Ego">Ego</option><option value="Logic">Lógica</option></select><small class="muted">O valor atual do atributo será somado automaticamente.</small></div><div class="formgrid" style="margin-top:8px"><div class="field f6"><label for="d12Modifier">Modificador adicional</label><input id="d12Modifier" type="number" value="0"></div><div class="field f6"><label for="d12Target">NA (opcional)</label><input id="d12Target" type="number" placeholder="Ex.: 12"></div></div><button class="btn primary" id="rollD12" style="margin-top:10px">Rolar 1d12</button><div id="d12Result" class="notice info" style="margin-top:10px">Resultado aparecerá aqui.</div></div>
+    <div class="card span-4"><div class="eyebrow">Rolagem livre</div><h2>Teste geral · escolha os dados</h2><p class="muted tiny">Para testes personalizados, efeitos de mesa ou rolagens que não usam a mecânica Marvel.</p><div class="formgrid"><div class="field f6"><label for="generalDiceCount">Quantidade de dados</label><input id="generalDiceCount" type="number" min="1" max="20" value="1"></div><div class="field f6"><label for="generalDiceSides">Tipo de dado</label><select id="generalDiceSides"><option value="4">d4</option><option value="6" selected>d6</option><option value="8">d8</option><option value="10">d10</option><option value="12">d12</option><option value="20">d20</option><option value="100">d100</option></select></div><div class="field f6"><label for="generalDiceModifier">Modificador</label><input id="generalDiceModifier" type="number" value="0"></div><div class="field f6"><label for="generalDiceTarget">NA (opcional)</label><input id="generalDiceTarget" type="number" placeholder="Ex.: 15"></div></div><button class="btn primary" id="rollGeneralDice" style="margin-top:10px">Rolar dados</button><div id="generalDiceResult" class="notice info" style="margin-top:10px">Resultado aparecerá aqui.</div></div>
+    <div class="card span-4"><div class="eyebrow">Regra oficial do sistema</div><h2>Teste padrão Marvel · d616</h2><p class="muted tiny">Role 2d6 comuns + 1 Dado Marvel (o símbolo conta como 6) + atributo + modificador. Compare o total com o NA.</p><div class="formgrid"><div class="field f12"><label for="attributeTestAttribute">Atributo</label><select id="attributeTestAttribute"><option value="Melee" selected>Corpo a Corpo (Melee)</option><option value="Agility">Agilidade</option><option value="Resilience">Resiliência</option><option value="Vigilance">Vigilância</option><option value="Ego">Ego</option><option value="Logic">Lógica</option></select></div><div class="field f6"><label for="attributeTestTarget">Número-alvo (NA)</label><input id="attributeTestTarget" type="number" value="10"></div><div class="field f6"><label for="standardDifficulty">Dificuldade (preenche o NA)</label><select id="standardDifficulty"><option value="manual" selected>NA manual</option><option value="-6">Trivial (−6)</option><option value="-4">Fácil (−4)</option><option value="-2">Rotineiro (−2)</option><option value="0">Desafiador (0)</option><option value="2">Difícil (+2)</option><option value="4">Ridículo (+4)</option><option value="6">Absurdo (+6)</option></select></div><div class="field f6"><label for="attributeTestModifier">Modificador adicional</label><input id="attributeTestModifier" type="number" value="0"></div><div class="field f6"><label for="attributeTestEdge">Vantagens</label><input id="attributeTestEdge" type="number" min="0" value="0"></div><div class="field f6"><label for="attributeTestTrouble">Desvantagens</label><input id="attributeTestTrouble" type="number" min="0" value="0"></div><div class="field f12"><label for="attributeTestEdgeDieChoice">Dado escolhido para Vantagem</label><select id="attributeTestEdgeDieChoice"><option value="0">D6 comum 1</option><option value="1">Dado Marvel</option><option value="2">D6 comum 2</option></select></div><div class="field f6"><label class="checkline"><input type="checkbox" id="attributeTestIsAttack"> É um ataque</label></div><div class="field f6"><label class="checkline"><input type="checkbox" id="attributeTestIsPerception"> É percepção</label></div></div><button type="button" class="btn primary" id="rollAttributeTest" style="margin-top:12px">Rolar teste oficial</button><div class="notice info" id="attributeTestResult" style="margin-top:12px" aria-live="polite">Corpo a Corpo está selecionado inicialmente.</div><div class="notice" style="margin-top:10px"><b>O que significa cada parte?</b><ul style="margin:7px 0 0 18px"><li><b>D6 comum 1 e D6 comum 2:</b> dois dados normais de seis faces; cada um vale de 1 a 6.</li><li><b>Dado Marvel:</b> o terceiro d6, diferente dos outros. A face com o símbolo Marvel vale 6 e marca uma Rolagem Fantástica.</li><li><b>Atributo:</b> valor do personagem usado na ação (ex.: Melee para combate corpo a corpo).</li><li><b>Modificador adicional:</b> bônus ou penalidade circunstancial informado pelo jogador/Narrador.</li><li><b>NA:</b> Número-Alvo; o total precisa igualar ou superar esse valor.</li><li><b>Vantagem / Desvantagem:</b> fazem repetir um dado; uma anula a outra. O resultado melhor/pior é mantido conforme a regra.</li></ul></div><div class="sourcefoot">O NA Desafiador normalmente é 11 a 16 conforme o Patamar 1 a 6. Outras dificuldades ajustam esse NA em −6, −4, −2, 0, +2, +4 ou +6. Símbolo + sucesso = Sucesso Fantástico; símbolo + falha = Falha Fantástica. 6 · símbolo · 6 é resultado automático especial.</div></div>
+    <div class="card span-5">
+      <div class="eyebrow">Consulta de defesa</div>
+      <h2>Defesa deste personagem</h2>
+      <p class="muted tiny">Escolha o atributo usado pelo atacante. A ficha considera Brawling, Evasion, Integrity e Wisdom quando estiverem selecionados.</p>
+      <div class="field"><label for="incomingAttackAttribute">Atributo do ataque recebido</label><select id="incomingAttackAttribute"><option value="Melee">Corpo a Corpo (Melee)</option><option value="Agility">Agilidade</option><option value="Ego">Ego</option><option value="Logic">Lógica</option></select></div>
+      <button type="button" class="btn" id="useCharacterDefense" style="margin-top:10px">Preencher NA com a defesa</button>
+      <div class="notice info" id="characterDefenseResult" style="margin-top:12px">A defesa correspondente aparecerá aqui.</div>
+      <div class="barline"></div>
+      <div class="metric"><span>Fórmula</span><strong>3d6 + atributo + bônus</strong></div>
+      <div class="metric"><span>Sucesso Fantástico</span><strong>Dado Marvel com símbolo + sucesso</strong></div>
+      <p class="muted tiny">O símbolo Marvel vale 6. O resultado 6 · símbolo · 6 é sucesso automático e ignora o NA e as Desvantagens. Vantagens e Desvantagens se cancelam uma a uma.</p>
+    </div>
+  </div>
+</section>
+
+
+<section class="view" id="view-play">
+  <div class="grid">
+    <div class="card span-6"><div class="eyebrow">Recursos de jogo</div><h2>Saúde, Foco e Karma</h2><div class="statusgrid"><div class="resource"><div class="muted tiny">Saúde atual / máxima</div><div class="number" id="healthNowText">10 / 10</div><input type="number" id="healthCurrent" aria-label="Saúde atual"><div class="health-lost" id="healthLostText">Pontos de Saúde perdidos: 0</div></div><div class="resource"><div class="muted tiny">Foco atual / máximo</div><div class="number" id="focusNowText">10 / 10</div><input type="number" id="focusCurrent" aria-label="Foco atual"><div class="health-lost" id="focusLostText">Pontos de Foco perdidos: 0</div></div><div class="resource"><div class="muted tiny">Karma atual / inicial</div><div class="number" id="karmaNowText">1 / 1</div><input type="number" id="karmaCurrent" aria-label="Karma atual"></div><div class="resource"><div class="muted tiny">Redução de dano à Saúde</div><div class="number" id="damageReductionText">0</div><input type="number" id="damageReduction" min="0" aria-label="Redução de dano manual"></div><div class="resource"><div class="muted tiny">Redução de dano ao Foco</div><div class="number" id="focusReductionText">0</div><div class="tiny muted">Poder Uncanny, se selecionado</div></div></div><div id="healingFactorControl" class="notice info" style="margin-top:10px" hidden><div class="row between"><span id="healingFactorHint">Healing Factor ativo.</span><button type="button" class="btn small" id="applyHealingFactor">Aplicar regeneração</button></div><div class="field" style="margin-top:8px"><label for="healingFactorCombatantName">Combatente associado a esta ficha (para regeneração automática ao fim do turno)</label><input id="healingFactorCombatantName" placeholder="Codinome do personagem"></div></div><div class="row" style="margin-top:10px"><button class="btn small" id="spendKarmaHealth">Karma → Saúde (teste)</button><button class="btn small" id="spendKarmaFocus">Karma → Foco (teste)</button><button class="btn small" id="sleepReset">Registrar descanso / sono</button></div><div class="notice info" style="margin-top:10px">Para recuperação com Karma, use teste de Resiliência ou Vigilância contra NA 10. A recuperação é Dado Marvel × Rank; Sucesso Fantástico dobra o valor. A ação de descanso aplica somente a recuperação resumida cadastrada nesta ficha.</div><div id="resourceConditions" class="list" style="margin-top:10px"></div></div>
+    <div class="card span-6"><div class="eyebrow">Testes</div><h2>Rolador d616</h2>
+      <div class="formgrid" data-test-attribute-controls>
+        <div class="field f4"><label>Atributo</label><select id="checkAttribute"><option value="Melee">Corpo a Corpo</option><option value="Agility">Agilidade</option><option value="Resilience">Resiliência</option><option value="Vigilance">Vigilância</option><option value="Ego">Ego</option><option value="Logic">Lógica</option></select></div>
+        <div class="field f4"><label>Número-alvo (NA)</label><input type="number" id="checkTarget" value="10"></div>
+        <div class="field f4"><label>Modificador</label><input type="number" id="checkModifier" value="0"></div>
+      </div>
+      <div class="test-subtabs" id="testModeTabs" role="tablist" aria-label="Modo de teste">
+        <button type="button" class="test-subtab active" data-test-mode="attribute" role="tab" aria-selected="true">Teste com atributo</button>
+        <button type="button" class="test-subtab" data-test-mode="pure" role="tab" aria-selected="false">Teste puro</button>
+      </div>
+      <section class="test-mode-panel" id="attributeTestPanel" data-test-panel="attribute" role="tabpanel">
+        <div class="formgrid">
+          <div class="field f6"><label>Vantagens</label><input type="number" id="checkEdge" min="0" value="0"></div>
+          <div class="field f6"><label>Desvantagens</label><input type="number" id="checkTrouble" min="0" value="0"></div>
+          <div class="field f12"><label>Dado a repetir com Vantagem</label><select id="edgeDieChoice"><option value="0">D6 1</option><option value="1">Dado Marvel</option><option value="2">D6 2</option></select></div>
+          <div class="field f6"><label class="checkline"><input type="checkbox" id="checkIsAttack"> Este teste é um ataque</label></div>
+          <div class="field f6"><label class="checkline"><input type="checkbox" id="checkIsPerception"> Teste de percepção</label></div>
+        </div>
+        <div class="row" style="margin-top:10px"><button type="button" class="btn primary" id="rollCheck">Rolar teste</button><button type="button" class="btn" id="manualCheck">Inserir resultado</button></div>
+        <div id="checkResult" class="notice info" style="margin-top:12px">Pronto para rolar. Este modo soma atributo, modificador e aplica Vantagens / Desvantagens informadas.</div>
+        <div class="sourcefoot">Vantagem e Desvantagem se anulam entre si. Decisões de contexto continuam com o Narrador.</div>
+      </section>
+      <section class="test-mode-panel" id="pureTestPanel" data-test-panel="pure" role="tabpanel" hidden>
+        <div class="notice info">Teste puro: rola somente os três dados do d616. Não soma atributo, modificador, Vantagem ou Desvantagem. Informe um NA apenas quando quiser comparar o resultado.</div>
+        <div class="formgrid" style="margin-top:10px"><div class="field f6"><label for="pureTarget">Número-alvo (opcional)</label><input type="number" id="pureTarget" placeholder="Sem NA: apenas total dos dados"></div><div class="field f6"><label>Modificadores aplicados</label><div class="readonly-value">Nenhum · rolagem pura</div></div></div>
+        <div class="row" style="margin-top:10px"><button type="button" class="btn primary" id="rollPureCheck">Rolar teste puro</button></div>
+        <div id="pureCheckResult" class="notice info" style="margin-top:12px" aria-live="polite">Aguardando rolagem pura.</div>
+      </section>
+    </div>
+    <div class="card span-6"><div class="eyebrow">Combate</div><h2>Calculadora de dano</h2><div class="formgrid"><div class="field f4"><label>Atributo do ataque</label><select id="damageAttribute"><option value="Melee">Corpo a Corpo</option><option value="Agility">Agilidade</option><option value="Ego">Ego</option><option value="Logic">Lógica</option></select></div><div class="field f4"><label>Dado Marvel</label><input type="number" min="1" max="6" value="4" id="damageMarvelDie"></div><div class="field f4"><label>Redução do alvo</label><input type="number" min="0" value="0" id="targetDR"></div><div class="field f4"><label>Recurso atingido</label><select id="damageTargetResource"><option value="Health">Saúde</option><option value="Focus">Foco</option></select></div><div class="field f4"><label class="checkline"><input type="checkbox" id="damageTargetIsCharacter"> Alvo é o personagem da ficha</label></div><div class="field f4"><label>Bônus de poder</label><input type="number" min="0" value="0" id="damageBonusPower"></div><div class="field f4"><label>Bônus de equipamento</label><input type="number" min="0" value="0" id="damageBonusEquipment"></div><div class="field f4"><label>Outro bônus</label><input type="number" min="0" value="0" id="damageBonusOther"></div><div class="field f4"><label>Modificador do ataque</label><input type="number" value="0" id="damageModifier"></div><div class="field f4"><label>Resultado</label><select id="damageFantastic"><option value="no">Normal</option><option value="yes">Sucesso Fantástico</option></select></div></div><button class="btn primary" id="calculateDamage" style="margin-top:10px">Calcular dano</button><div class="notice info" id="damageResult" style="margin-top:10px">Dano = Dado Marvel × multiplicador + atributo; Sucesso Fantástico dobra o total.</div></div>
+    <div class="card span-6"><div class="eyebrow">Estados</div><h2>Condições e concentração</h2><div class="toolbar"><select id="conditionSelect"></select><input id="conditionDuration" placeholder="Duração (ex.: 1 rodada)"><button class="btn primary" id="addCondition">Aplicar</button></div><div id="activeConditions" class="list"></div><div class="barline"></div><div class="row between"><h3>Concentrações ativas</h3><span class="pill" id="concentrationCount">0 / 1</span></div><div class="toolbar"><select id="concentrationPower"></select><button class="btn" id="addConcentration">Manter concentração</button></div><div id="concentrationList" class="list"></div><div class="notice" style="margin-top:10px">O limite é uma concentração distinta por Rank. Certas condições encerram concentrações; a ficha encerra as condições básicas identificadas, mas não interpreta cada cláusula especial dos poderes.</div></div>
+    <div class="card span-12"><div class="row between"><div><div class="eyebrow">Iniciativa e turnos</div><h2>Ordem de combate</h2></div><div class="row"><button class="btn small" id="addCombatant">＋ Combatente</button><button class="btn small" id="prevTurn">VOLTAR</button><button class="btn small primary" id="nextTurn">PRÓXIMO</button><button class="btn small" id="startRound">Nova rodada</button><button class="btn small danger" id="clearCombat">LIMPAR</button></div></div><div class="toolbar"><input id="combatantName" placeholder="Nome do combatente"><input id="combatantPlayer" placeholder="Jogador (opcional)"><input id="combatantInit" type="number" placeholder="Iniciativa"><select id="combatantStatus"><option value="active">Ativo</option><option value="incapacitated">Incapacitado</option><option value="defeated">Derrotado</option><option value="out">Fora de combate</option></select><label class="switch"><input id="combatantSurprised" type="checkbox"> Surpreso</label><button class="btn small" id="addCombatantConfirm">Adicionar</button></div><div class="turn-spotlight" id="initiativeSpotlight">Nenhum turno iniciado.</div><div id="initiativeTable" class="list"></div><div class="muted tiny" id="roundLabel">Rodada 0 · Nenhum turno iniciado.</div></div>
+  </div>
+</section>
+
+<section class="view" id="view-library">
+  <div class="grid"><div class="card span-12"><div class="eyebrow">Biblioteca pesquisável</div><h2>Catálogos do PDF e conteúdo de mesa</h2><div class="toolbar"><input id="librarySearch" placeholder="Pesquisar nome, palavra-chave ou página"><select id="libraryType"><option value="origins">Origens / espécies e variantes (41)</option><option value="occupations">Ocupações (18)</option><option value="traits">Traits (68)</option><option value="tags">Tags (62)</option><option value="powers">Poderes selecionáveis no catálogo (389)</option><option value="conditions">Condições (15)</option><option value="profiles">Índice de perfis (128)</option><option value="items">Itens no índice (101)</option><option value="narrativePowers">Poderes narrativos (21 · Narrador)</option><option value="narrativeLimitations">Limitações narrativas (8)</option><option value="custom">Adaptações de mesa</option></select></div><div class="row between"><span id="libraryCount" class="muted tiny"></span><span class="pill warn">Referência resumida · conferir livro original</span></div><div id="libraryResults" class="catalog" style="margin-top:12px"></div></div></div>
+</section>
+
+<section class="view" id="view-campaign">
+  <div class="grid">
+    <div class="card span-6"><div class="eyebrow">Equipe</div><h2>Equipes e afiliações</h2><div class="field"><label>Equipes e organizações</label><textarea data-field="affiliations" placeholder="Uma por linha; informe o tipo de vínculo."></textarea></div><div class="field"><label>Função dentro da equipe</label><input data-field="teamRole" placeholder="Líder, integrante, consultor..."></div><div class="field"><label>Notas de equipe</label><textarea data-field="teamNotes"></textarea></div><div class="notice info">Este módulo organiza vínculos. Não implementa automaticamente todos os bônus de equipe, manobras coletivas ou regras de sede.</div></div>
+    <div class="card span-6"><div class="eyebrow">Sede</div><h2>Quartel-general</h2><div class="formgrid"><div class="field f6"><label>Nome</label><input data-field="hqName"></div><div class="field f6"><label>Localização</label><input data-field="hqLocation"></div><div class="field f6"><label>Capacidade / porte</label><input data-field="hqCapacity"></div><div class="field f6"><label>Equipe proprietária</label><input data-field="hqTeam"></div><div class="field f12"><label>Recursos, melhorias e regras</label><textarea data-field="hqDetails"></textarea></div></div></div>
+    <div class="card span-6"><div class="eyebrow">Formas alternativas</div><h2>Formas e transformações</h2><div class="formgrid"><div class="field f6"><label>Nome da forma</label><input id="formName" placeholder="Ex.: Ghost Rider"></div><div class="field f6"><label>Condição de ativação</label><input id="formTrigger" placeholder="Ex.: voluntária"></div><div class="field f12"><label>Modificadores / poderes / observações</label><textarea id="formDetails"></textarea></div></div><button class="btn primary" id="addForm">Adicionar forma</button><div id="formsList" class="list" style="margin-top:10px"></div></div>
+
+    <div class="card span-12"><div class="eyebrow">Narrador</div><h2>Encontros, personagens não jogadores e anotações</h2><div class="formgrid"><div class="field f6"><label>Personagens não jogadores / antagonistas</label><textarea data-field="npcs" placeholder="Nome, Patamar, recursos e notas..."></textarea></div><div class="field f6"><label>Encontros / recompensas / evolução</label><textarea data-field="sessionNotes"></textarea></div><div class="field f12"><label>Histórico de sessão</label><div id="historyLog" class="list"></div><div class="row"><input id="historyNote" class="control" placeholder="Registrar evento ou alteração"><button class="btn" id="addHistory">Registrar</button></div></div></div></div>
+  </div>
+</section>
+
+<section class="view" id="view-audit">
+  <div class="grid"><div class="card span-12"><div class="eyebrow">Auditoria do projeto</div><h2>Estado real de implementação</h2><div class="notice info">Cobertura dos catálogos conferida contra o PDF de referência: 37 origens/variantes, 18 ocupações, 68 Traits, 62 Tags, 389 poderes selecionáveis e 21 poderes narrativos. A auditoria separa presença e integridade do catálogo da automação de efeitos: um poder estar catalogado não significa que seu efeito contextual seja executado automaticamente. Status “Implementado” nos catálogos confirma que as entradas estão presentes; “Parcial” em outros critérios se refere à automação das regras, não à ausência de origens, Traits, Tags ou poderes.</div><div class="audit-summary" style="margin-top:16px">
+  <div class="audit-stat complete"><span>Concluídos</span><strong id="auditCompleteCount">17</strong><small>Critérios atendidos integralmente</small></div>
+  <div class="audit-stat partial"><span>Parciais</span><strong id="auditPartialCount">34</strong><small>Já possuem alguma implementação</small></div>
+  <div class="audit-stat missing"><span>Não implementados</span><strong id="auditMissingCount">0</strong><small>Sem implementação no momento</small></div>
+</div>
+<div class="audit-progress-head" style="margin-top:17px">
+  <div><strong id="auditProgressLabel">17 de 51 critérios concluídos integralmente</strong><small id="auditCoverageText">51 de 51 critérios já possuem alguma implementação (100%).</small></div>
+  <span id="auditPercent" class="pill warn">33% completos</span>
+</div>
+<div class="progress audit-progress" style="margin-top:9px" role="img" aria-label="33% concluídos, 67% parciais e 0% não implementados">
+  <i id="auditProgress" title="Implementados" style="width:33.33%"></i><i id="auditPartialProgress" title="Parciais" style="width:66.67%"></i><i id="auditMissingProgress" title="Não implementados" style="width:0%"></i>
+</div>
+<div class="audit-legend"><span><i class="legend-complete"></i>Completo</span><span><i class="legend-partial"></i>Parcial</span><span><i class="legend-missing"></i>Não implementado</span></div>
+<div class="audit-tools" style="margin-top:16px">
+  <input id="auditSearch" class="control" type="search" placeholder="Buscar por número, módulo ou descrição..." aria-label="Buscar critérios da auditoria">
+  <select id="auditFilter" class="control" aria-label="Filtrar por status">
+    <option value="all">Todos os status</option><option value="active">Implementados</option><option value="partial">Parciais</option><option value="not">Não implementados</option>
+  </select>
+  <button class="btn small secondary" id="auditClear">Limpar filtros</button>
+</div>
+<div class="row between" style="margin-top:10px"><span class="muted tiny" id="auditResultCount">51 critérios exibidos</span><span class="muted tiny">Selecione um item para consultar o escopo e as limitações.</span></div>
+<div id="auditSections" class="audit-list" style="margin-top:10px"></div></div><div class="card span-6"><h2>Integridade dos catálogos</h2><div id="catalogIntegrity" class="list"></div></div><div class="card span-6"><h2>Arquivos e dados</h2><div class="list"><div class="listitem"><div><strong>Salvamento local</strong><span class="sub">Personagens e campanha no armazenamento do navegador.</span></div><span class="pill ok">Ativo</span></div><div class="listitem"><div><strong>Exportação / importação JSON</strong><span class="sub">Arquivo individual ou conjunto de dados.</span></div><span class="pill ok">Ativo</span></div><div class="listitem"><div><strong>Impressão / PDF</strong><span class="sub">Usa a função de impressão do navegador.</span></div><span class="pill ok">Ativo</span></div><div class="listitem"><div><strong>Offline</strong><span class="sub">Sem dependências ou bibliotecas externas.</span></div><span class="pill ok">Ativo</span></div></div></div><div class="card span-12"><h2>Atualização integrada · módulos adicionais</h2><div class="notice info">Esta versão acrescenta dossiê narrativo, cronologia de idade, Terras e localizações, galeria de imagens, trajes com bônus controlados, cadastro de poderes personalizados com rolagens próprias e controles de iniciativa. As regras personalizadas e os bônus de equipamento continuam exigindo validação do Narrador. Os indicadores históricos de cobertura acima descrevem a auditoria da versão anterior, não uma validação automática de todos os novos módulos.</div></div><div class="card span-12"><h2>Observações de conferência</h2><ul class="muted tiny"><li>Origem e ocupação geram Características e Tags; Traits dessas fontes não consomem a cota extra por Rank.</li><li>Os poderes indicados por uma origem não são gratuitos e devem consumir escolhas normais; a origem não é tratada como um pacote de poderes sem custo.</li><li>O cálculo de escolhas temáticas conta conjuntos diferentes; poderes básicos não entram nessa contagem.</li><li>As quatro origens de Patamar X do Apêndice D foram adicionadas como registros narrativos exclusivos do Narrador; não entram na criação padrão de jogadores. As regras especiais de Vampiro, Lobisomem, Simbionte e Espírito de Vingança precisam de decisões específicas do Narrador e não são totalmente resolvidas apenas pela troca de Rank.</li><li>Há 128 nomes e Patamares de perfis no índice, mas o PDF não traz no resumo as 128 fichas completas; somente o nome e Rank foram cadastrados.</li><li>As árvores de poder são representadas pelos pré-requisitos disponíveis no índice; os diagramas integrais e suas sete divergências não foram modelados como árvores visuais completas.</li><li>Os poderes básicos com efeitos permanentes reconhecidos pela ficha aplicam automaticamente os bônus e defesas identificados; os demais poderes permanecem catalogados e têm custo/ação/concentração registrados quando os metadados existem, mas seus efeitos específicos ainda exigem resolução contextual pelo jogador/Narrador.</li><li>O inventário reconhece uma seleção de nomes de itens do índice. Estatísticas completas de armas, armaduras, veículos e naves não foram cadastradas.</li><li>As mecânicas avançadas de expansões (equipes, HQs, Danger Room, formas, clones, simbiontes, Battleworld, Patamar X, infecção, faixas narrativas, etc.) estão parcialmente representadas como campos e controle manual, não como um motor completo de regras.</li></ul></div></div>
+</section>
+
+<div class="footer">Aplicativo local e independente · Catálogos mecânicos baseados no resumo de fã enviado pelo usuário; referências bibliográficas editoriais verificadas separadamente · Não substitui os livros oficiais ou o Demiplane.</div>
+</div>
+
+<div class="modalback" id="modalBack" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+ <div class="modal">
+  <div class="row between" style="align-items:center;gap:12px">
+   <h2 id="modalTitle">Detalhes</h2>
+   <button class="btn small" id="modalClose" type="button" aria-label="Fechar janela">Fechar</button>
+  </div>
+  <div id="modalBody"></div>
+ </div>
+</div>
+
+
+<section class="view" id="view-lab">
+ <div class="grid">
+ <div class="card span-12">
+  <div class="eyebrow">Criação livre · jogador e narrador</div>
+  <h2>Laboratório de conteúdo</h2>
+  <p class="muted">Crie conteúdo independente do catálogo-base. Registros personalizados são salvos no personagem ativo e acompanham a exportação JSON.</p>
+  <div class="row wrap" style="gap:8px;margin:12px 0">
+   <span class="pill">Poderes personalizados</span><span class="pill">Tags personalizadas</span><span class="pill">Traços e passivas</span><span class="pill">Rolagens próprias</span>
+  </div>
+  <div class="lab-toolbar">
+   <button class="btn primary" type="button" data-lab-mode="powers">＋ Novo poder</button>
+   <button class="btn" type="button" data-lab-mode="traits">＋ Novo traço / passiva</button>
+   <button class="btn" type="button" data-lab-mode="tags">＋ Nova Tag</button>
+   <button class="btn" type="button" id="labSampleTony">Importar exemplo: Tony Stark</button>
+  </div>
+  <div class="lab-help">Os registros oficiais não são editados por esta área. Para adaptar um registro oficial, crie uma cópia personalizada e identifique-a como “Adaptado”. Campos mecânicos sem referência devem ser validados pelo Narrador.</div>
+  <div class="quick-actions" style="margin-top:12px">
+   <button class="btn" type="button" id="auraExportCustomContent">Exportar conteúdo personalizado JSON</button>
+   <button class="btn" type="button" id="auraImportCustomContent">Importar conteúdo personalizado JSON</button>
+   <input id="auraImportCustomContentFile" type="file" accept="application/json,.json" hidden aria-label="Selecionar JSON de conteúdo personalizado">
+  </div>
+  <p class="tiny muted">O pacote inclui poderes, Traits, Tags, origens, ocupações e anotações personalizadas do personagem ativo. O catálogo oficial não é alterado.</p>
+ </div>
+ <div class="lab-shell" style="margin-top:14px">
+  <div class="card">
+   <div class="lab-section-title"><h3 id="labListTitle">Poderes do personagem</h3><span class="pill" id="labCount">0</span></div>
+   <input id="labSearch" placeholder="Pesquisar conteúdo..." aria-label="Pesquisar conteúdo" style="width:100%;margin:8px 0 12px">
+   <div id="labList" class="lab-list"></div>
+  </div>
+  <div class="card">
+   <div class="lab-section-title"><h3 id="labEditorTitle">Novo poder personalizado</h3><span class="pill" id="labOrigin">Personalizado</span></div>
+   <div id="labEditor" style="margin-top:12px"></div>
+  </div>
+ </div>
+ <div class="card span-12" style="margin-top:14px">
+  <div class="row between"><div><div class="eyebrow">Dados do poder</div><h3>Histórico de rolagens independentes</h3></div><button class="btn" type="button" id="labClearHistory">Limpar histórico visível</button></div>
+  <div id="labHistory" class="lab-list" style="max-height:300px;margin-top:10px"></div>
+ </div>
+ </div>
+</section>
+
+
+<section class="view" id="view-expansions">
+ <div class="dossier-cover card span-12">
+  <div class="dossier-stamp">ARQUIVO TÁTICO · CLASSIFICAÇÃO RESTRITA</div>
+  <div class="dossier-cover-grid"><div><div class="eyebrow">Marvel Multiverse Role-Playing Game</div><h2>Arquivo de expansões &amp; protocolos de campanha</h2><p>Compêndio integrado de opções de personagem, poderes e subsistemas de campanha. Conteúdo organizado por procedência; referências narrativas não alteram automaticamente os cálculos da ficha.</p></div><div class="dossier-seal"><span>MM</span><small>REGISTRO<br>DE MESA</small></div></div>
+  <div class="dossier-meta"><span>STATUS: CONSULTA</span><span>ESCOPO: LIVRO BÁSICO + EXPANSÕES INDEXADAS</span><span>VALIDAÇÃO: NARRADOR</span></div>
+ </div>
+ <div class="grid dossier-grid">
+  <article class="card span-6 dossier-panel"><div class="eyebrow">01 · Fontes oficiais catalogadas</div><h3>Bibliografia do sistema</h3><div class="source-record"><b>Core Rulebook</b><span>Livro básico · 01 ago. 2023 · ISBN 9781302927837 · regras centrais, criação, Traits, Tags e poderes.</span></div><div class="source-record"><b>The Cataclysm of Kang</b><span>Campanha/aventura · 14 nov. 2023 · ISBN 9781302948566 · perfis, cenário e material de apoio; não classificar como expansão mecânica autônoma.</span></div><div class="source-record"><b>X-Men Expansion</b><span>Expansão de regras · 06 ago. 2024 · ISBN 9781302948580 · opções mutantes, Traits, Tags, Powers, equipes e campanha.</span></div><div class="source-record"><b>Spider-Verse Expansion</b><span>Expansão de regras · 18 mar. 2025 · ISBN 9781302948573 · Spider-Powers, Healing, Luck, Sixth Sense, clones, simbiontes, teias e façanhas.</span></div><div class="source-record"><b>Avengers Expansion</b><span>Expansão de regras · 16 set. 2025 · ISBN 9781302965136 · itens icônicos, sedes, equipes e combate em grupo.</span></div><div class="source-record"><b>Secret Wars Expansion</b><span>Expansão de regras/campanha · 18 ago. 2026 · ISBN 9781302969363 · Battleworld, Patamar X e atualizações de regras.</span></div><div class="source-record"><b>Deadpool Role-Plays the Marvel Universe</b><span>Aventura oficial · 16 jul. 2024 · ISBN 9781302960995 · aventura independente e perfis; não é expansão de regras.</span></div><div class="source-record"><b>Marvel Rivals: Timestream Adventure</b><span>Aventura oficial · 17 mar. 2026 · ISBN 9781302968687 · aventura ligada ao universo Marvel Rivals; não é apresentada como livro geral de criação.</span></div><div class="source-record"><b>Spider-Man: Midtown Mayhem</b><span>Aventura oficial · 22 set. 2026 · ISBN 9781302971441 · aventura de Spider-Man e Hulk; a descrição editorial não anuncia novo catálogo geral de criação.</span></div><div class="source-record"><b>Godzilla Sourcebook</b><span>Fonte oficial de regras/perfis · 17 nov. 2026 · ISBN 9781302971458 · regras para batalhas de kaiju e personagens Rank K; itens, mapas, sedes, veículos e 22 perfis com poderes. Integração detalhada pendente: os perfis/poderes específicos ainda não foram importados para o catálogo.</span></div>
+  <p class="notice info tiny">A.U.R.A. · O Godzilla Sourcebook é uma publicação oficial recente, posterior ao resumo em PDF usado como base. Esta ficha registra a referência e o escopo divulgado, mas não inventa poderes nem automatiza Rank K sem o texto detalhado da fonte. Consulte <a href="https://app.demiplane.com/nexus/marvelrpg/sources/godzilla-sourcebook" target="_blank" rel="noopener noreferrer">Marvel Nexus — Godzilla Sourcebook</a> e <a href="https://www.penguinrandomhouse.com/books/842735/marvel-multiverse-role-playing-game-godzilla-by-matt-forbeck/" target="_blank" rel="noopener noreferrer">editora — Godzilla Sourcebook</a>.</p>
+  <p class="tiny muted">A lista de publicações e a classificação editorial são referências; a disponibilidade e a data de cada edição podem variar por território.</p></article>
+  <article class="card span-6 dossier-panel"><div class="eyebrow">02 · Catálogos integrados</div><h3>Opções utilizáveis na ficha</h3><div class="metric-strip"><div><strong id="expOriginCount">—</strong><small>Origens</small></div><div><strong id="expOccupationCount">—</strong><small>Ocupações</small></div><div><strong id="expTraitCount">—</strong><small>Traits</small></div><div><strong id="expTagCount">—</strong><small>Tags</small></div><div><strong id="expPowerCount">—</strong><small>Poderes</small></div></div><p>Os catálogos mantêm nomes originais para compatibilidade com os livros e com o compêndio. As traduções de apoio não substituem os termos oficiais. Poderes de origem consomem escolhas normais, salvo regra expressa em contrário.</p><p class="notice info">Foram acrescentadas quatro origens narrativas de Patamar X do Apêndice D. Elas ficam identificadas como exclusivas do Narrador e não devem ser usadas como origens comuns de personagens de jogador.</p><button class="btn primary" type="button" data-open-library>Consultar biblioteca completa</button></article>
+  <article class="card span-12 dossier-panel"><div class="eyebrow">03 · Subsistemas de expansão</div><h3>Protocolos de campanha</h3><div class="protocol-grid">
+   <div class="protocol"><b>Equipes &amp; manobras</b><p>Organize afiliações, função, recursos compartilhados e manobras coletivas. A ficha registra equipe e vínculo; bônus e manobras devem ser aplicados conforme a regra específica e a decisão do Narrador.</p></div>
+   <div class="protocol"><b>Sedes / Headquarters</b><p>Registre nome, localização, capacidade, equipe proprietária, recursos e melhorias. A estrutura já possui campos de sede; estatísticas e benefícios dependem do perfil cadastrado.</p></div>
+   <div class="protocol"><b>Formas alternativas</b><p>Use o módulo de formas para registrar gatilho, duração narrativa, modificadores e poderes. Não presuma que uma forma ativa altera automaticamente todos os valores.</p></div>
+   <div class="protocol"><b>Clones &amp; simbiontes</b><p>As regras de criação, vínculo, descendência, controle e vulnerabilidades são específicas. Registre a origem, as condições e as limitações; não converta relações narrativas em bônus sem regra.</p></div>
+   <div class="protocol"><b>Danger Room &amp; treinamento</b><p>Use como estrutura de cena/treino e acompanhamento de desafios. Dificuldade, consequências e recompensas devem seguir o material da expansão e a condução do Narrador.</p></div>
+   <div class="protocol"><b>Identidade secreta &amp; vida pessoal</b><p>Conecte identidade, relações, compromissos e consequências narrativas. A ficha preserva esses registros sem alterar atributos por conta própria.</p></div>
+   <div class="protocol"><b>Battleworld</b><p>Registre domínios, barões, lealdade, perigo e situação local como dados de campanha. Use apenas quando o cenário Secret Wars estiver em jogo.</p></div>
+   <div class="protocol"><b>Patamar X</b><p>Personagens de Patamar X são recursos narrativos do Narrador, com escala e limites próprios; não são uma progressão normal de personagem de jogador.</p></div>
+  </div></article>
+  <article class="card span-12 dossier-panel"><div class="eyebrow">04 · Atualizações de regra</div><h3>Notas de compatibilidade</h3><ul class="rule-notes"><li><b>Atordoado (Stunned):</b> aplicar a versão atualizada da expansão Secret Wars quando adotada na campanha; encerra concentrações, impõe Desvantagem em ações padrão/reação, impede ações de movimento e concede Vantagem aos ataques contra o alvo.</li><li><b>Escudo arremessado:</b> quando o poder Shield Bearer devolve o escudo, ele retorna no início do próximo turno; até lá, não se presume o benefício normal do escudo.</li><li><b>Power Slider:</b> escolha um critério dramático aprovado pelo Narrador; os estados impulsionado/enfraquecido alteram alcance, área, duração e efeitos conforme o poder.</li><li><b>Swap Powers / Swap Places / Swap Items / Swap Status:</b> poderes de troca têm gatilhos, custos, alcance e consequências próprias; não são intercambiáveis com teleporte comum.</li><li><b>Power sets adicionais:</b> Healing, Luck e Sixth Sense e os acréscimos de Spider-Powers e outros conjuntos já constam do catálogo quando presentes no compêndio de referência.</li></ul><p class="tiny muted">Estas notas são resumos de consulta, não substituem o texto completo do livro. Em caso de divergência, prevalece o livro oficial/Demiplane e a errata aplicável.</p></article>
+  <article class="card span-12 dossier-panel"><div class="eyebrow">05 · Pesquisa e procedência</div><h3>Etiquetas de origem do conteúdo</h3><div class="legend-row"><span class="source-chip official">Livro básico</span><span class="source-chip expansion">Expansão oficial</span><span class="source-chip adventure">Aventura / campanha</span><span class="source-chip custom">Personalizado / mesa</span><span class="source-chip unverified">Não confirmado</span></div><p>Use os campos de origem e página dos registros para rastrear a procedência. Material comunitário ou de fã deve permanecer identificado como referência secundária; não é tratado como regra oficial.</p></article>
+ </div>
+</section>
+
+
+<footer class="site-footer no-print">
+ <div class="footer-inner">
+  <div class="footer-brand"><strong>A.U.R.A. <span>V4.3</span></strong><p>Advanced Unified Reasoning Architecture</p><p>Marvel Multiverse RPG · Terra-2030</p><p class="footer-status">Aplicação local · dados armazenados neste navegador</p></div>
+  <div class="footer-links"><a href="https://www.marvel.com/rpg" target="_blank" rel="noopener noreferrer">Marvel RPG — página oficial</a><a href="https://cdn.marvel.com/u/prod/marvel/i/pdf/MARRPGP_Character_Sheet_BW_Fillable_20230802.pdf" target="_blank" rel="noopener noreferrer">Ficha oficial Marvel · PDF preenchível</a><a href="https://marketplace.roll20.net/compendium/marvel616/BookIndex" target="_blank" rel="noopener noreferrer">Compêndio oficial no Roll20</a><a href="https://app.demiplane.com/nexus/marvelrpg" target="_blank" rel="noopener noreferrer">Marvel Multiverse RPG NEXUS</a><a href="https://support.demiplane.com/hc/pt/articles/25787930060951-Jogo-de-RPG-Marvel-Multiverse-NEXUS-Perguntas-frequentes" target="_blank" rel="noopener noreferrer">Ajuda e FAQ do NEXUS</a></div>
+  <small>© 2026 — @ravemuon. Todos os direitos reservados. · A.U.R.A. V4.3 · Marvel Multiverse RPG · Projeto independente de apoio à campanha Terra-2030. Marvel e seus elementos são propriedade de seus respectivos titulares.</small>
+ </div>
+</footer>
+<script src="/scripts/data/catalogs.js"></script>
+<script src="/scripts/core/app.js"></script>
+
+
+<script src="/scripts/modules/navigation/order.js"></script>
+
+
+<script src="/scripts/modules/navigation/controls-and-summary.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<section class="view" id="view-scales">
+ <div class="dossier-cover card span-12">
+  <div class="dossier-stamp">A.U.R.A. · PROTOCOLO DE ESCALA</div>
+  <div class="dossier-cover-grid"><div><div class="eyebrow">Marvel Multiverse Role-Playing Game · Terra-2030</div><h2>Escalas extraordinárias — Rank X &amp; Rank K</h2><p>Dois sistemas separados. Rank X representa entidades narrativas extraordinárias de Secret Wars; Rank K é a escala kaiju do Godzilla Sourcebook. Nenhum deles é um Rank 7.</p></div><div class="dossier-seal"><span>X/K</span><small>ESCALA<br>ESPECIAL</small></div></div>
+  <div class="dossier-meta"><span>RANK X: NARRADOR</span><span>RANK K: KAIJU</span><span>SEM CONVERSÃO AUTOMÁTICA PARA RANK 1–6</span></div>
+ </div>
+ <div class="grid dossier-grid">
+  <article class="card span-12 dossier-panel">
+   <div class="eyebrow">01 · Classificação da entidade</div><h3>Tipo de escala deste registro</h3>
+   <div class="formgrid">
+    <div class="field f4"><label>Escala</label><select data-scale-field="scaleType"><option value="standard">Rank 1–6 · personagem normal</option><option value="x">Rank X · entidade narrativa</option><option value="k">Rank K · kaiju</option></select></div>
+    <div class="field f4"><label>Controle</label><select data-scale-field="controller"><option value="player">Jogador</option><option value="narrator">Narrador</option></select></div>
+    <div class="field f4"><label>Nome / designação</label><input data-scale-field="designation" placeholder="Ex.: entidade cósmica / kaiju"></div>
+   </div>
+   <p class="notice info">Rank X e Rank K são classificações distintas. Não use Rank 7 como atalho para nenhuma delas. O Rank X não utiliza a ficha numérica comum; o Rank K pertence às regras de batalhas kaiju do Godzilla Sourcebook.</p>
+  </article>
+  <article class="card span-6 dossier-panel" data-scale-panel="x">
+   <div class="eyebrow">02 · Secret Wars Expansion</div><h3>Rank X — entidade narrativa</h3>
+   <p class="tiny muted">Exclusivo do Narrador. O livro descreve perfis sem atributos, Saúde ou Foco convencionais. A opção falível é um modo opcional descrito pela expansão, não uma conversão para Rank 6 ou 7.</p>
+   <div class="field"><label>Origem Rank X</label><select data-scale-field="xOrigin"><option value="Abstract Entity">Entidade Abstrata (Abstract Entity)</option><option value="Cosmic Being">Ser Cósmico (Cosmic Being)</option><option value="Dominion">Domínio (Dominion) · IA divina</option><option value="Primordial Being">Ser Primordial (Primordial Being)</option><option value="Custom">Outra / personalizada pelo Narrador</option></select></div>
+   <div class="notice info" id="xOriginReference" aria-live="polite">Selecione uma origem para consultar Tags, Traits, poderes narrativos e limitações descritos no resumo de Secret Wars.</div>
+   <div class="field"><label>Limitação narrativa / condição especial</label><input data-scale-field="xLimitation" placeholder="Ex.: Limited Timelines / Limited Omnipotence"></div>
+   <div class="field"><label>Biografia / história</label><textarea rows="4" data-scale-field="xBiography" placeholder="História conhecida, origem e acontecimentos relevantes..."></textarea></div>
+   <div class="formgrid">
+    <div class="field f6"><label>Motivação</label><textarea rows="3" data-scale-field="xMotivation" placeholder="O que a entidade busca e por quê..."></textarea></div>
+    <div class="field f6"><label>Personalidade</label><textarea rows="3" data-scale-field="xPersonality" placeholder="Temperamento, valores e modo de agir..."></textarea></div>
+    <div class="field f6"><label>Objetivos</label><textarea rows="3" data-scale-field="xObjectives" placeholder="Objetivos imediatos e de longo prazo..."></textarea></div>
+    <div class="field f6"><label>Manifestações</label><textarea rows="3" data-scale-field="xManifestations" placeholder="Formas de manifestação, avatares e sinais..."></textarea></div>
+    <div class="field f6"><label>Condições especiais</label><textarea rows="3" data-scale-field="xSpecialConditions" placeholder="Condições documentadas ou aprovadas pelo Narrador..."></textarea></div>
+    <div class="field f6"><label>Consequências de confronto</label><textarea rows="3" data-scale-field="xConfrontationConsequences" placeholder="Consequências narrativas e limites de interação..."></textarea></div>
+    <div class="field f12"><label>Referências / páginas</label><textarea rows="2" data-scale-field="xReferences" placeholder="Livro, página, origem da informação..."></textarea></div>
+   </div>
+   <div class="field"><label>História, objetivos e comportamento padrão (resumo de mesa)</label><textarea rows="3" data-scale-field="xHistory" placeholder="Resumo operacional para uso rápido pelo Narrador..."></textarea></div>
+   <div class="field"><label>Poderes narrativos e manifestações</label><textarea rows="3" data-scale-field="xPowers" placeholder="Registre poderes narrativos autorizados pelo Narrador..."></textarea></div>
+   <div class="field"><label>Traits e Tags</label><textarea rows="2" data-scale-field="xTraitsTags" placeholder="Traits / Tags conforme a origem e o perfil..."></textarea></div>
+   <label class="checkline"><input type="checkbox" data-scale-field="xFallible"> <span><b>Usar modo falível (opcional)</b><small>Habilidades 20 · Defesas 30 · Multiplicador ×10 · Limite de 100 Focus por rodada. Pode voltar ao ilimitado conforme a regra.</small></span></label>
+   <div class="metric-strip"><div><strong>∞</strong><small>Habilidades / Saúde / Foco no modo normal</small></div><div><strong>×10</strong><small>Dano no modo falível</small></div><div><strong>100</strong><small>Focus/rodada no modo falível</small></div></div>
+   <div class="field"><label>Comportamento padrão</label><textarea rows="2" data-scale-field="xStandardBehavior" placeholder="Padrões de comportamento e reação da entidade..."></textarea></div>
+   <div class="field"><label>Domínio / território</label><textarea rows="2" data-scale-field="xDomain" placeholder="Domínio conceitual, território ou esfera de influência..."></textarea></div>
+   <div class="field"><label>Vulnerabilidades e condições especiais</label><textarea rows="2" data-scale-field="xVulnerabilities" placeholder="Registrar apenas condições fundamentadas ou aprovadas pelo Narrador..."></textarea></div>
+   <div class="form-divider">Controles do modo enfraquecido</div>
+   <div class="metric-strip"><div><strong>20</strong><small>Habilidades</small></div><div><strong>30</strong><small>Defesas</small></div><div><strong>×10</strong><small>Multiplicador</small></div><div><strong>100</strong><small>Focus por rodada</small></div></div>
+   <div class="aura-scale-tool-grid">
+    <div class="field"><label for="xFocusAmount">Focus a gastar</label><input id="xFocusAmount" type="number" min="1" step="1" value="1"></div>
+    <div class="field"><label>Focus usado nesta rodada</label><output id="xFocusUsed" class="aura-output">0 / 100</output></div>
+    <div class="field"><label for="xDamageAmount">Dano recebido para registrar</label><input id="xDamageAmount" type="number" min="1" step="1" value="1"></div>
+    <div class="field"><label>Dano recebido nesta rodada</label><output id="xDamageUsed" class="aura-output">0 / 308</output></div>
+   </div>
+   <div class="quick-actions"><button class="btn primary" type="button" id="recordXFocus">Registrar gasto de Focus</button><button class="btn" type="button" id="recordXDamage">Registrar dano recebido</button><button class="btn" type="button" id="newXRound">Iniciar nova rodada Rank X</button></div>
+   <div class="notice warn" id="xDamageThresholdNotice" role="status" aria-live="polite">O teste de Resilience é solicitado quando o dano recebido atingir 308 em uma única rodada. O NA e a consequência são definidos pelo Narrador.</div>
+   <div class="formgrid">
+    <div class="field f4"><label for="xResilienceNA">NA do teste de Resilience (manual)</label><input id="xResilienceNA" type="number" placeholder="Definido pelo Narrador"></div>
+    <div class="field f4"><label for="xResilienceResult">Resultado do teste</label><input id="xResilienceResult" placeholder="Resultado / sucesso / falha"></div>
+    <div class="field f4"><label for="xResilienceOutcome">Consequência</label><select id="xResilienceOutcome"><option value="pending">Pendente de decisão</option><option value="resisted">Resistiu</option><option value="fell">Caiu / foi derrotado</option><option value="other">Outra decisão do Narrador</option></select></div>
+   </div>
+   <div class="quick-actions"><button class="btn" type="button" id="saveXResilienceTest">Registrar teste de Resilience</button></div>
+   <div class="aura-history-list" id="xRoundHistory" aria-live="polite"></div>
+   <div class="form-divider">Event Plot Points</div>
+   <div class="formgrid">
+    <div class="field f3"><label for="xEventGoal">Meta de pontos</label><input id="xEventGoal" type="number" min="0" step="1" value="0"></div>
+    <div class="field f4"><label for="xEventGoalSource">Origem da meta</label><select id="xEventGoalSource"><option value="manual">Definida manualmente</option><option value="d616">Resultado de teste d616 registrado</option></select></div>
+    <div class="field f5"><label for="xEventGoalRoll">Resultado d616 / referência</label><input id="xEventGoalRoll" placeholder="Registrar dados e resultado; Narrador define a meta conforme a regra"></div>
+    <div class="field f3"><label>Pontos conquistados</label><output id="xEventEarned" class="aura-output">0</output></div>
+    <div class="field f3"><label>Pontos restantes</label><output id="xEventRemaining" class="aura-output">0</output></div>
+    <div class="field f3"><label for="xEventElement">Elemento narrativo</label><input id="xEventElement" placeholder="Aliança, personagem, item..."></div>
+    <div class="field f3"><label for="xEventKind">Tipo de elemento</label><select id="xEventKind"><option>Personagem</option><option>Aliança</option><option>Dispositivo</option><option>Facção</option><option>Outro</option></select></div>
+    <div class="field f3"><label for="xEventTest">Teste associado</label><select id="xEventTest"><option value="">Sem teste</option><option>Ego</option><option>Lógica (Logic)</option></select></div>
+    <div class="field f3"><label for="xEventResult">Resultado / observação</label><input id="xEventResult" placeholder="Sucesso confirmado pelo Narrador"></div>
+    <div class="field f3"><label for="xEventPoints">Pontos a conceder</label><input id="xEventPoints" type="number" min="0" step="1" value="1"></div>
+   </div>
+   <div class="quick-actions"><button class="btn primary" type="button" id="addXEventElement">Registrar elemento pendente</button></div>
+   <div class="aura-history-list" id="xEventList" aria-live="polite"></div>
+   <div class="form-divider">Self-Sacrifice</div>
+   <div class="formgrid">
+    <div class="field f4"><label for="xSacrificeCharacter">Personagem</label><input id="xSacrificeCharacter" placeholder="Nome do personagem"></div>
+    <div class="field f4"><label for="xSacrificePower">Poder utilizado</label><input id="xSacrificePower" placeholder="Poder ou recurso envolvido"></div>
+    <div class="field f4"><label for="xSacrificeOutcome">Consequência</label><select id="xSacrificeOutcome"><option>Inconsciência</option><option>Morte</option><option>Outra consequência</option></select></div>
+    <div class="field f12"><label for="xSacrificeSituation">Situação e descrição do sacrifício</label><textarea id="xSacrificeSituation" rows="3" placeholder="Contexto narrativo e decisão do personagem..."></textarea></div>
+    <div class="field f12"><label class="checkline"><input id="xSacrificeApproved" type="checkbox"> Confirmo que a consequência foi aprovada pelo Narrador</label></div>
+   </div>
+   <div class="quick-actions"><button class="btn" type="button" id="saveXSacrifice">Registrar sacrifício aprovado</button></div>
+   <div class="aura-history-list" id="xSacrificeList" aria-live="polite"></div>
+   <div class="field"><label>Notas de confronto / consequências</label><textarea rows="3" data-scale-field="xEncounter" placeholder="Negociação, distração, fuga, evento narrativo, consequências..."></textarea></div>
+  </article>
+  <article class="card span-6 dossier-panel" data-scale-panel="k">
+   <div class="eyebrow">03 · Godzilla Sourcebook</div><h3>Rank K — registro kaiju</h3>
+   <p class="tiny muted">O material editorial oficial confirma regras para batalhas kaiju, perfis de Godzilla e monstros rivais, itens, mapas, sedes e veículos. O livro de referência enviado não contém as estatísticas de Rank K. Por isso, este módulo organiza a ficha e o encontro sem inventar conversões, atributos ou poderes oficiais.</p>
+   <div class="field"><label>Categoria / espécie</label><input data-scale-field="kSpecies" placeholder="Kaiju / espécie / designação"></div>
+   <div class="field"><label>Perfil oficial / referência do livro</label><input data-scale-field="kProfile" placeholder="Nome do perfil e página (preencher consultando o Sourcebook)"></div>
+   <div class="formgrid">
+    <div class="field f6"><label>Escala de tamanho (texto da fonte)</label><input data-scale-field="kSize" placeholder="Conforme o perfil oficial"></div>
+    <div class="field f6"><label>Estado do kaiju</label><select data-scale-field="kState"><option>Ativo</option><option>Adormecido</option><option>Contido</option><option>Ferido</option><option>Descontrolado</option><option>Desconhecido</option></select></div>
+   </div>
+   <div class="field"><label>Habilidades / poderes oficiais</label><textarea rows="3" data-scale-field="kPowers" placeholder="Transcrever apenas dados consultados no Godzilla Sourcebook; indicar página."></textarea></div>
+   <div class="field"><label>Regras de batalha kaiju / escala de confronto</label><textarea rows="3" data-scale-field="kBattleRules" placeholder="Anotar regras e procedimento oficiais, com referência de página."></textarea></div>
+   <div class="field"><label>Ambiente, mapa, sede ou veículo</label><textarea rows="2" data-scale-field="kEnvironment" placeholder="Mapa, terreno, sede, veículo e efeitos descritos pela fonte..."></textarea></div>
+   <div class="field"><label>Estado do encontro / dano / consequências</label><textarea rows="3" data-scale-field="kEncounter" placeholder="Registrar resultados conforme as regras oficiais consultadas..."></textarea></div>
+   <div class="form-divider">Ficha Rank K · base mecânica Rank 6</div>
+   <p class="notice info">Rank K utiliza a estrutura de criação Rank 6. O Patamar original deste personagem continua armazenado separadamente; o motor aplica Rank 6 apenas enquanto esta escala estiver ativa. Kaiju, Kaiju Tough e Animalistic são identificados como opções do Godzilla Sourcebook, sem bônus não verificados.</p>
+   <div class="formgrid">
+    <div class="field f4"><label>Rank mecânico nesta escala</label><output class="aura-output">6 · estrutura de criação</output></div>
+    <div class="field f4"><label>Patamar original preservado</label><output id="kOriginalRank" class="aura-output">—</output></div>
+    <div class="field f4"><label>Origem integrada</label><output class="aura-output">Kaiju (Kaiju)</output></div>
+    <div class="field f6"><label>Trait prevista</label><output class="aura-output">Resistência Kaiju (Kaiju Tough)</output></div>
+    <div class="field f6"><label>Tag prevista</label><output class="aura-output">Animalístico (Animalistic)</output></div>
+   </div>
+   <div class="form-divider">Escala gigantesca e deslocamento</div>
+   <div class="formgrid">
+    <div class="field f4"><label for="kMovementSpeed">Deslocamento normal por rodada</label><input id="kMovementSpeed" type="number" min="0" step="0.01" value="5"></div>
+    <div class="field f4"><label for="kGiganticDistance">Distância em espaços gigantescos</label><input id="kGiganticDistance" type="number" min="0" step="0.01" value="1"></div>
+    <div class="field f4"><label for="kMapScale">Escala do mapa</label><select id="kMapScale"><option value="normal">Convencional</option><option value="gigantic">Gigantesca · 1:20</option></select></div>
+    <div class="field f4"><label>Deslocamento convertido / rodada</label><output id="kConvertedSpeed" class="aura-output">0,25</output></div>
+    <div class="field f4"><label>Rodadas para distância definida</label><output id="kTravelRounds" class="aura-output">4</output></div>
+    <div class="field f4"><label>Fator da escala</label><output class="aura-output">1 espaço = 20 normais</output></div>
+   </div>
+   <p class="notice warn">A conversão abaixo aplica literalmente velocidade ÷ 20. A regra de ação de movimento/corrida deve ser conferida no texto integral do Godzilla Sourcebook antes de usar como adjudicação final, pois resenha pública consultada apresenta um exemplo de velocidade 5 com duração diferente.</p>
+   <div class="form-divider">Porte e redimensionamento</div>
+   <div class="formgrid">
+    <div class="field f3"><label for="kSizeClass">Porte kaiju</label><select id="kSizeClass"><option value="Gigantic">Gigantic · 100 pés</option><option value="Titanic">Titanic · 400 pés</option><option value="Gargantuan">Gargantuan · 1.600 pés</option><option value="Other">Outro / manual</option></select></div>
+    <div class="field f3"><label for="kHealthDamageMultiplier">Modificador de multiplicador de dano à Saúde</label><input id="kHealthDamageMultiplier" type="number" step="0.1" placeholder="Conferir regra"></div>
+    <div class="field f3"><label for="kHealthDamageReduction">Redução de dano à Saúde</label><input id="kHealthDamageReduction" type="number" min="0" step="1" placeholder="Conferir regra"></div>
+    <div class="field f3"><label for="kResizingNotes">Referência de redimensionamento</label><input id="kResizingNotes" placeholder="Página / seção"></div>
+   </div>
+   <div class="form-divider">Mapas e encontros</div>
+   <div class="formgrid">
+    <div class="field f4"><label for="kBattleMap">Mapa</label><select id="kBattleMap"><option>Washington, D.C.</option><option>Nova York</option><option>Tóquio</option><option>Monster Island</option><option>Mapa personalizado</option></select></div>
+    <div class="field f4"><label for="kMapEnvironment">Ambiente / terreno</label><input id="kMapEnvironment" placeholder="Urbano, costeiro, insular..."></div>
+    <div class="field f4"><label for="kMapCustom">Nome do mapa personalizado</label><input id="kMapCustom" placeholder="Opcional"></div>
+    <div class="field f6"><label for="kMapObstacles">Obstáculos / estruturas</label><textarea id="kMapObstacles" rows="2" placeholder="Obstáculos e elementos do mapa..."></textarea></div>
+    <div class="field f6"><label for="kEnvironmentalDamage">Dano ambiental / estruturas destruídas</label><textarea id="kEnvironmentalDamage" rows="2" placeholder="Registro narrativo de danos e consequências..."></textarea></div>
+    <div class="field f12"><label for="kEncounterNotes">Encontro e eventos aleatórios (registro manual)</label><textarea id="kEncounterNotes" rows="3" placeholder="Registre resultados consultados no livro ou decididos pelo Narrador. Não há tabela oficial automática nesta ficha."></textarea></div>
+   </div>
+   <div class="quick-actions"><button class="btn" type="button" id="saveKTools">Salvar ferramentas Rank K</button></div>
+   <p class="notice warn">PENDÊNCIA DOCUMENTAL: a descrição editorial confirma Rank K, Kaiju, Kaiju Tough, Animalistic e batalhas em escala gigantesca. Estatísticas específicas, redação completa de efeitos e procedimentos de mapas dependem do Godzilla Sourcebook integral. Os campos de modificadores acima são manuais e não se aplicam automaticamente.</p>
+  </article>
+  <article class="card span-12 dossier-panel">
+   <div class="eyebrow">04 · Registro persistente</div><h3>Dados deste protocolo</h3>
+   <div class="row wrap" style="gap:10px"><button class="btn primary" type="button" id="applyScaleX">Ativar modo Rank X</button><button class="btn primary" type="button" id="applyScaleK">Ativar modo Rank K</button><button class="btn" type="button" id="applyScaleStandard">Voltar ao Rank 1–6</button><button class="btn" type="button" id="scaleSave">Salvar registro</button><button class="btn" type="button" id="scaleLoad">Recarregar dados</button><span class="pill" id="scaleSaveStatus">Aguardando</span></div>
+   <p class="tiny muted">Os dados são armazenados no objeto do personagem ativo e seguem no backup JSON geral. Nenhum campo desconhecido do personagem é descartado. A escala selecionada não altera automaticamente os cálculos tradicionais do personagem.</p>
+  </article>
+  <article class="card span-12 dossier-panel">
+   <div class="eyebrow">05 · Regras documentadas e limites</div><h3>Referências de integração</h3>
+   <div class="source-record"><b>Secret Wars Expansion · Rank X</b><span>O PDF enviado resume: personagens Rank X são exclusivos do Narrador; perfis não listam atributos, Saúde ou Foco; podem usar valores ilimitados ou modo falível (habilidades 20, defesas 30, dano ×10 e limite de 100 Focus/rodada). Origens: Abstract Entity, Cosmic Being, Dominion e Primordial Being. Referência no resumo enviado: páginas 453–455.</span></div>
+   <div class="source-record"><b>Godzilla Sourcebook · Rank K</b><span>Fonte oficial: regras novas para batalhas kaiju e Rank K, 22 perfis, 4 mapas, 7 sedes e 6 veículos. O conteúdo mecânico integral não consta no PDF de 486 páginas enviado. A ficha não simula estatísticas ausentes.</span></div>
+   <div class="source-record"><b>Outras expansões</b><span>X-Men, Spider-Verse, Avengers e Secret Wars permanecem organizadas no módulo Expansões &amp; regras e nos catálogos existentes. A descrição editorial confirma os escopos de novas opções mutantes, poderes/variantes/clone/simbiontes e equipamentos/equipes, respectivamente.</span></div>
+   <p class="tiny muted">Fontes externas: <a href="https://app.demiplane.com/nexus/marvelrpg/sources/godzilla-sourcebook" target="_blank" rel="noopener noreferrer">Marvel Nexus — Godzilla Sourcebook</a> · <a href="https://www.penguinrandomhouse.com/books/842735/marvel-multiverse-role-playing-game-godzilla-by-matt-forbeck/" target="_blank" rel="noopener noreferrer">Penguin Random House — Godzilla</a> · <a href="https://www.penguinrandomhouse.com/books/825033/marvel-multiverse-role-playing-game-secret-wars-expansion-by-matt-forbeck/9781302969363/" target="_blank" rel="noopener noreferrer">Secret Wars Expansion</a>.</p>
+  </article>
+ </div>
+</section>
+<script src="/scripts/modules/scales/scale-record.js"></script>
+
+
+
+<div id="activeScaleBanner" role="status" aria-live="polite"><strong id="activeScaleTitle"></strong><span id="activeScaleDescription"></span></div>
+<script src="/scripts/modules/scales/scale-mode.js"></script>
+<script src="/scripts/modules/catalogs/rank-k-catalog.js"></script>
+<script src="/scripts/modules/presets/character-presets.js"></script>
+<script src="/scripts/modules/costumes/wardrobe.js"></script>
+<script src="/scripts/modules/inventory/item-catalog.js"></script>
+<script src="/scripts/modules/scales/rank-xk-runtime.js"></script>
+<script src="/scripts/modules/catalogs/custom-content-transfer.js"></script>
+
+
+
+
+</body></html>
